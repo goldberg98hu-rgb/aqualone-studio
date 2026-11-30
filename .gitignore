@@ -4,3 +4,4 @@ __pycache__/
 voices-v1.0.bin
 *.wav
 *.mp4
+out/
