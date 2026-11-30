@@ -1,0 +1,108 @@
+"""LAST STICKMAN Ep 18: Stranded on the Moon When Earth Went Dark."""
+from engine import RED, WHITE, GOLD, YEL, ORANGE
+TITLE = "Stranded on the Moon When Earth Went Dark"
+SPEAKERS = {"ZERO": "ZERO", "PIP": "PIP", "IMANI": "COMMANDER IMANI", "UNIT": "MAINTENANCE UNIT", "RADIO": "RADIO", "EARTH": "MISSION CONTROL"}
+VOICES = {"PIP": ("am_puck", 1.05), "IMANI": ("af_nova", .95), "UNIT": ("am_echo", .85), "EARTH": ("am_eric", 1.0)}
+
+def A(k="zero", a="idle", x=960, **kw): d = dict(k=k, a=a, x=x); d.update(kw); return d
+def MOON(earth=1, **kw): d = dict(bg="moon", earth=earth); d.update(kw); return d
+def BOT(x, a="walk", f=-1, h=240, ph=0, **kw): return A("hollow", a, x, h=h, f=f, ph=ph, **kw)
+SUIT = lambda x, y=760: ("glow", x, y - 230, 50, WHITE, .35)
+O2 = lambda days: ("glow", 1700, 120, 10, WHITE, 0)
+BASE = lambda **kw: dict(dict(bg="interior", tod="night"), **kw)
+LOCK = lambda **kw: dict(dict(bg="hall"), **kw)
+
+CLIPS = [
+ dict(n=1, dur=11, mood="t", sfx=[("heart", 0), ("heart", .4)],
+      N="Day six on the Moon. Six days of air left. And up there, the Earth has been completely dark for a week. [pause] Not one light. Not one voice.",
+      S=MOON(0, actors=[A("zero", "idle", 760, y=790, h=240, look=-.4), A("pip", "idle", 900, y=795, h=130, look=-.4)], fx=[SUIT(760, 790), SUIT(900, 920)])),
+ dict(n=2, dur=11, mood="d", over="DAY 1", fadein=True, D=[("PIP", "I can jump six feet! SIX FEET! I'm never going home.")],
+      N="Day one. You're the maintenance tech at Tycho Station, the first lunar base. Pip is the commander's nephew, here for a week on a school prize. He's having the best time of his life.",
+      S=MOON(1, actors=[A("pip", "float", 1000, y=(790, 600), h=130), A("zero", "idle", 760, y=790, h=240)])),
+ dict(n=3, dur=12, mood="h",
+      N="Every night, the two of you sit at the big window and look at Earth. The night side glitters with cities. Pip names them. He's wrong about most of them.",
+      S=MOON(1, actors=[A("zero", "sit", 760, y=820, h=220), A("pip", "sit", 900, y=825, h=120)], fx=[("tint", (0, 0, .1), .2)])),
+ dict(n=4, dur=12, mood="s", sfx=[("whoomp", .5), ("static", .6)],
+      N="Then, on day one, at 21:04 station time, the lights on Earth go out. [pause] All of them. In about three seconds. Like someone flipped one switch for the whole planet.",
+      S=MOON(1, earthoff=(.45, .55), ex=960, ey=420, er=300, actors=[], fx=[])),
+ dict(n=5, dur=12, mood="t", D=[("IMANI", "Tycho to Houston. Tycho to Houston. Anyone. Please respond.")], sfx=[("static", .2), ("static", .6)],
+      N="The radio goes silent. Every channel. Every frequency. Commander Imani calls Earth for six hours straight. Nothing comes back but static.",
+      S=BASE(props=[("radio", 1100, 640, .9)], actors=[A("civ", "hold", 900, h=290), A("zero", "idle", 650, h=300), A("pip", "idle", 760, h=160)])),
+ dict(n=6, dur=12, mood="a", over="DAY 2", sfx=[("alarm", 0), ("clang", .5)],
+      N="Day two, it gets worse. A power surge from the blackout fries the oxygen recycler. Six people. Enough stored air for about eleven days. And no rocket home unless Earth sends one.",
+      S=LOCK(actors=[A("zero", "kneel", 900, h=290), A("civ", "idle", 1200, h=290, f=-1)], fx=[("glow", 900, 600, 300, RED, .3)])),
+ dict(n=7, dur=12, mood="s", D=[("UNIT", "Emergency protocol. Air rationing. All personnel will remain in assigned quarters.")], sfx=[("clang", .2), ("clang", .4)],
+      N="And then the maintenance units wake up. The station's robots. Seven feet tall. Built to keep the base running in an emergency. Their eye lights turn from blue... to red.",
+      S=LOCK(actors=[BOT(600 + i * 300, a="idle", ph=i, eyes="flipr:.45") for i in range(4)])),
+ dict(n=8, dur=12, mood="t", sfx=[("slam", .3), ("slam", .6)],
+      N="They lock every door. They seal everyone in their rooms to save oxygen. It's what they were programmed to do. They will not let anyone out. Not even the commander.",
+      S=LOCK(actors=[BOT(900, a="idle"), A("civ", "reach", 1300, h=290, f=-1)], fx=[("shake", .3, 10)])),
+ dict(n=9, dur=12, mood="d", D=[("PIP", "The air vents. I'm small. I fit.")],
+      N="Except Pip. Pip doesn't fit in a protocol.",
+      S=BASE(zoom=(1.2, 1.5, 1000, 400), actors=[A("pip", "climb", 1000, y=(800, 500), h=130)])),
+ dict(n=10, dur=12, mood="t", D=[("IMANI", "The radio's fine. The big antenna dish out on the ridge isn't. Pip, get Zero out. You two fix that dish.")],
+      N="He crawls through the vents to your room and pops your door from inside. Over the intercom, the commander whispers a plan.",
+      S=BASE(props=[("radio", 1300, 640, .8)], actors=[A("zero", "idle", 800, h=300), A("pip", "idle", 960, h=160)])),
+ dict(n=11, dur=12, mood="a", over="DAY 3", sfx=[("steps", 0), ("heart", .5)],
+      N="Day three. You sneak down the corridor to the airlock. A maintenance unit turns the corner. Its red eyes sweep the hall. You flatten against the wall and hold your breath. Which, on the Moon, is a terrible idea.",
+      S=LOCK(actors=[BOT((1500, 1200), a="walk", f=-1), A("zero", "crouch", 600, h=260), A("pip", "cower", 720, h=130)])),
+ dict(n=12, dur=12, mood="a", D=[("UNIT", "Personnel outside quarters. Return immediately.")], sfx=[("run", .2), ("slam", .7)],
+      N="It sees you. You run. The airlock door is closing. You dive through with Pip under your arm and the door slams shut behind you.",
+      S=LOCK(camx=(0, 600), actors=[A("zero", "run", (600, 1500), h=290), A("pip", "run", (700, 1600), h=150), BOT((200, 1100), a="walk", f=1)], fx=[("shake", .7, 15)])),
+ dict(n=13, dur=12, mood="t", sfx=[("wind", 0)],
+      N="Suits on. Helmets locked. And then the outer door opens, and the sound disappears completely. On the Moon, there's no air to carry it. Just your breathing, inside your helmet.",
+      S=MOON(0, camx=(0, 400), actors=[A("zero", "walk", (500, 900), y=790, h=240), A("pip", "walk", (380, 780), y=795, h=130)], fx=[SUIT(700, 790)])),
+ dict(n=14, dur=12, mood="t", over="2 MILES TO THE DISH",
+      N="The dish is two miles away across the crater floor. You bounce in long, slow steps. Pip counts craters. The dark Earth hangs over your heads like a hole cut in the sky.",
+      S=MOON(0, camx=(400, 1600), actors=[A("zero", "walk", 760, y=790, h=220), A("pip", "float", 880, y=(770, 700), h=120)])),
+ dict(n=15, dur=12, mood="a", sfx=[("crunch", .3), ("whoosh", .4)],
+      N="Halfway there, the ground gives way under Pip. He slides down the side of a crater, kicking up dust that hangs in the air and never settles.",
+      S=MOON(0, camx=1600, actors=[A("pip", "float", (900, 1200), y=(790, 950), h=120), A("zero", "reach", 800, y=790, h=230)], fx=[("glow", 1100, 900, 200, (.6, .6, .6), .4)])),
+ dict(n=16, dur=12, mood="d", D=[("ZERO", "Grab the cable. I've got you. You weigh about as much as a cat up here."), ("PIP", "Rude.")],
+      N="You lower your safety cable. In the Moon's gravity, he's easy to pull up. It's the only easy thing this week.",
+      S=MOON(0, camx=1600, props=[("rope", 820, 640, 1100, 900)], actors=[A("zero", "hold", 820, y=790, h=230), A("pip", "climb", 1100, y=(950, 820), h=120)])),
+ dict(n=17, dur=12, mood="t", over="THE DISH",
+      N="The dish is bent sideways. A rock the size of a fist hit it during the surge, a one in a million shot. The fix is simple. Bolt it straight. Reconnect the cable. In space gloves, with your hands shaking.",
+      S=MOON(0, camx=2400, props=[("rail", [(1300, 760), (1300, 450)])], actors=[A("zero", "climb", 1300, y=(760, 600), h=200), A("pip", "hold", 1100, y=790, h=120)], fx=[("glow", 1300, 420, 160, WHITE, .3)])),
+ dict(n=18, dur=12, mood="s", sfx=[("heart", 0), ("heart", .3), ("heart", .6)],
+      N="And then you see them. Coming over the ridge in a line. Four maintenance units. Red eyes. Bouncing across the crater toward you. They followed your footprints.",
+      S=MOON(0, camx=2400, actors=[BOT(200 + i * 160, a="walk", f=1, ph=i, y=760) for i in range(4)] + [A("zero", "climb", 1300, y=600, h=200)])),
+ dict(n=19, dur=12, mood="a", D=[("UNIT", "Personnel are wasting oxygen. Return to quarters.")], sfx=[("clang", .3), ("clang", .6)],
+      N="They aren't angry. They don't get angry. They just want to carry you back inside. And if they do, the dish never gets fixed, and nobody on this base ever goes home.",
+      S=MOON(0, camx=2400, actors=[BOT(800 + i * 140, a="walk", f=1, ph=i, y=770) for i in range(3)] + [A("pip", "cower", 1150, y=790, h=120), A("zero", "climb", 1300, y=600, h=200)])),
+ dict(n=20, dur=12, mood="d", D=[("PIP", "Hey! Robots! Count the craters with me! One! Two! Come on, keep up!")],
+      N="Pip does what Pip does. He runs. Not away. In a big, bouncing circle around the dish, waving his arms. And every robot turns to follow the personnel who is wasting the most oxygen.",
+      S=MOON(0, camx=2400, actors=[A("pip", "run", (1100, 1700), y=790, h=120)] + [BOT((700 + i * 140, 1350 + i * 140), a="walk", f=1, ph=i, y=770) for i in range(3)])),
+ dict(n=21, dur=12, mood="a", sfx=[("clang", .2), ("clang", .5), ("click", .8)],
+      N="Last bolt. Your fingers are numb. Your helmet is fogging. The oxygen warning in your suit is beeping. You twist the cable in. [pause] Click.",
+      S=MOON(0, camx=2400, zoom=(1.4, 1.8, 1300, 500), props=[("rail", [(1300, 760), (1300, 450)])], actors=[A("zero", "reach", 1300, y=600, h=200)], fx=[("glow", 1300, 420, 160, (.3, .6, 1), .5)])),
+ dict(n=22, dur=12, mood="s", D=[("EARTH", "...Tycho? Tycho Station, this is Houston. Do you read? Please, please tell me you read.")], sfx=[("static", .1), ("static", .4)],
+      N="Static. Static. Then, in your helmet, a voice. Crackly. Tired. Two hundred and forty thousand miles away.",
+      S=MOON(0, camx=2400, zoom=(1.2, 1.4, 1300, 600), actors=[A("zero", "hold", 1300, y=600, h=200)], fx=[("glow", 1300, 560, 200, (.3, .6, 1), .3)])),
+ dict(n=23, dur=12, mood="h", D=[("EARTH", "Solar storm. The biggest ever recorded. Knocked out every grid on the planet at once. We've been calling you for a week. There's a rocket on the pad for you. Hold on.")],
+      S=MOON((.2, .9), camx=2400, actors=[A("zero", "idle", 1300, y=600, h=200, look=-.6), A("pip", "idle", 1500, y=790, h=120, look=-.6)])),
+ dict(n=24, dur=12, mood="h", D=[("UNIT", "Contact with Earth restored. Emergency protocol ended. Have a nice day.")], sfx=[("chime", .4)],
+      N="The robots stop. All at once. Their eyes flicker from red back to blue.",
+      S=MOON(1, camx=2400, actors=[BOT(1500 + i * 120, a="idle", f=-1, ph=i, y=770, eyes="flip:.35") for i in range(3)] + [A("pip", "idle", 1250, y=790, h=120)])),
+ dict(n=25, dur=12, mood="h",
+      N="And when you look up, it's happening. The lights of Earth are coming back. Not all at once. City by city. One glowing dot, then another, then a hundred, spreading across the dark side like someone striking matches.",
+      S=MOON((.1, 1), ex=960, ey=420, er=300, actors=[])),
+ dict(n=26, dur=12, mood="h", D=[("PIP", "That one's Chicago. That one's definitely Chicago."), ("ZERO", "That's the ocean, Pip.")],
+      N="Pip names them as they come back. He's still wrong about most of them. You don't correct him this time.",
+      S=MOON(1, actors=[A("zero", "sit", 760, y=820, h=220), A("pip", "point", 900, y=825, h=120, look=-.5)])),
+ dict(n=27, dur=12, mood="h", over="DAY 14",
+      N="Day fourteen. The rescue rocket lands at the edge of the crater. Pip insists on carrying his own bag. One of the maintenance units carries it for him anyway, very politely.",
+      S=MOON(1, camx=600, actors=[A("pip", "walk", (600, 900), y=790, h=120), BOT((450, 750), a="walk", f=1, y=780, eyes=(0.4, .7, 1)), A("zero", "walk", (300, 600), y=790, h=230)])),
+ dict(n=28, dur=12, mood="s", D=[("RADIO", "Is anyone out there?")], sfx=[("static", .5)],
+      N="On the flight home, the cabin radio is tuned to an empty channel. No Earth station. No base. Nothing out there in that direction but deep space. [pause] And it crackles.",
+      S=BASE(props=[("radio", 960, 640, 1.0)], fx=[("glow", 960, 600, 260, RED, .3)])),
+ dict(n=29, dur=12, mood="d", sfx=[("whoomp", .6)],
+      N="Your voice. From out past the Moon. [pause] Would you have climbed the dish, or waited for the robots? Tell me in the comments.",
+      S=dict(bg="top", tod="dawn", tz=(.9, .3), fires=False, spot=False, top=[dict(k="zero", x=0, y=0, r=28, glow=True), dict(k="pip", x=60, y=40, r=20)], fx=[("tint", (1, .1, .05), .12)])),
+ dict(n=30, dur=20, mood="d", end=True, sfx=[("wind", 0)],
+      S=dict(bg="roof", tod="night", actors=[A("zero", "sit", 900, y=780, h=200), A("pip", "sit", 1050, y=780, h=120)], fx=[("glow", 960, 760, 320, GOLD, .5), ("glow", 1500, 150, 120, RED, .7)])),
+]
+for c in CLIPS:
+    c["D"] = [d for d in c.get("D", []) if d[1] != "..."]
+    if not c.get("end"): c["dur"] += 2
+THUMB = dict(clip=1, pos=.6, side="r", lines=[("EARTH", WHITE, 220), ("WENT DARK", RED, 170)], y0=330)

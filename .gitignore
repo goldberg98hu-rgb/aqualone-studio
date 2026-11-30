@@ -1,0 +1,6 @@
+*_out/
+__pycache__/
+*.onnx
+voices-v1.0.bin
+*.wav
+*.mp4
