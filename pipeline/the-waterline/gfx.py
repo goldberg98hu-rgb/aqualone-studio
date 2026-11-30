@@ -696,10 +696,16 @@ def counter(c, x, y, val, size=40, col=GOLD, a=1.0):
     glow(c, x, y - size * 0.35, size * 1.6, col, 0.25 * a)
     text(c, str(val), x, y, size, col, a)
 
-def hud(c, t, water=None, flares=None, clock=None, a=1.0, flare_pulse=0.0, tide=None):
-    """Top-right HUD. water: floor number shown red; flares: count in gold; clock: string; tide: string like '+4.2 M'."""
+def hud(c, t, water=None, flares=None, clock=None, a=1.0, flare_pulse=0.0, tide=None, depth=None):
+    """Top-right HUD. water: floor number shown red; flares: count in gold; clock: string; tide: string like '+4.2 M';
+    depth: string like '1.4 M' (Season 5 depth gauge, teal)."""
     if a <= 0: return
     x = W - 40; y = 52
+    if depth is not None:
+        c.set_source_rgba(0, 0, 0, 0.45 * a); c.rectangle(x - 220, y - 34, 220, 46); c.fill()
+        text(c, "DEPTH", x - 205, y - 4, 15, (0.85, 0.85, 0.95), a, center=False, spacing=3, shadow=False)
+        text(c, depth, x - 112, y + 2, 25, (0.35, 0.92, 0.9), a, center=False, shadow=False)
+        y += 54
     if tide is not None:
         c.set_source_rgba(0, 0, 0, 0.45 * a); c.rectangle(x - 220, y - 34, 220, 46); c.fill()
         text(c, "TIDE", x - 205, y - 4, 15, (0.85, 0.85, 0.95), a, center=False, spacing=3, shadow=False)
