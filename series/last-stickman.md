@@ -7,6 +7,11 @@ Standalone second-person "What if..." survival stories. 8-10 min, 16:9 1920x1080
 - New obstacle or reveal every 60-90 s. One crisis with a real cost. A payoff that resolves the premise.
 - Ending: a radio crackles "Is anyone out there?" in Zero's own voice (series signature), then one comments question, then "Next time on Last Stickman. <next title>."
 
+## Variety rules (QA, Nov 30 2026)
+- Never reuse the old outro shot: the top-down crossroads with a red tint under the comments question repeated across EP04-18. Build the outro from a set and characters of THIS episode, with a different composition each time.
+- Every scene the narration names (a stadium, a mine, a theme park) must be drawn as that place, not a generic street.
+- Runtime at least 8:00 (mid-roll ads), so plan 34+ narrated clips.
+
 ## Cast
 - Zero: the hero ("you"), solid black, golden rim and spotlight.
 - Pip: kid sidekick, brave in odd ways, funny lines. His arc must change across episodes (not the same beat every time).
