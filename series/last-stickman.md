@@ -42,5 +42,6 @@ Thumbnail: tiny Zero facing one giant premise object/threat, 2-4 word premise te
 | 16 | Lost in the Desert. The Mirages Followed Us. | car breaks down | talking mirages, no footprints |
 | 17 | Everyone Shrank to One Inch Tall | lab accident | the lab cat, a spider |
 | 18 | Stranded on the Moon When Earth Went Dark | lunar base, solar storm | protocol robots |
+| 19 | My Town Was Erased From Every Map | small town Millbrook vanishes from maps; mail carrier Zero, postmaster Gus; Pip's hand-drawn map mailed out restores the town (Zero's undrawn house stays gone) | the Blanks erase whatever nobody remembers; edge creeps closer nightly |
 
-Ideas not used yet: a second moon appears; every animal starts walking north; the internet becomes a place; your town goes missing from every map; you can hear one stranger's thoughts; it rains upward.
+Ideas not used yet: a second moon appears; every animal starts walking north; the internet becomes a place; you can hear one stranger's thoughts; it rains upward.

@@ -114,6 +114,80 @@ def rain(c, t):
         x = (hsh(i) * W + t * 200) % W; y = (hsh(i, 2) * H + t * 1400) % H
         line(c, [(x, y), (x - 8, y + 30)], 2, (.6, .7, .9), .35)
 
+
+# --- EP19 (erased town) ---
+def blank(c, x0, y0, x1, y1, a=1.0):  # unloaded-map white with a faint grid: where the world was erased
+    if a <= 0: return
+    c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
+    c.set_source_rgba(.92, .93, .95, a); c.paint()
+    for gx in range(int(x0) - int(x0) % 60, int(x1) + 1, 60): line(c, [(gx, y0), (gx, y1)], 2, (.7, .72, .78), .6 * a)
+    for gy in range(int(y0) - int(y0) % 60, int(y1) + 1, 60): line(c, [(x0, gy), (x1, gy)], 2, (.7, .72, .78), .6 * a)
+    c.restore()
+
+def edge_wall(c, ex, t, ground=820):  # soft-edged blank from x=ex to the right, with drifting grid flakes at the seam
+    g = cairo.LinearGradient(ex - 160, 0, ex + 40, 0); g.add_color_stop_rgba(0, .92, .93, .95, 0); g.add_color_stop_rgba(1, .92, .93, .95, 1)
+    c.set_source(g); c.rectangle(ex - 160, 0, 200, H); c.fill(); blank(c, ex + 40, 0, W + 10, H)
+    for i in range(16):
+        y = (hsh(i, 21) * H - t * 30 * (1 + hsh(i, 22))) % H; x = ex - 40 - hsh(i, 23) * 220
+        rrect(c, x, y, 18, 18, 2, (.92, .93, .95), .5 + .4 * hsh(i, 24))
+
+def house(c, x, ground, s, col, tod, lit=False):
+    w, h = 300 * s, 210 * s; dk = tod in ("night", "dusk")
+    cc = mixc(col, (.08, .06, .14), .55) if dk else col
+    c.rectangle(x, ground - h, w, h); rgb(c, cc); c.fill()
+    c.move_to(x - 25 * s, ground - h); c.line_to(x + w / 2, ground - h - 120 * s); c.line_to(x + w + 25 * s, ground - h); c.close_path(); rgb(c, mixc(cc, (0, 0, 0), .35)); c.fill()
+    c.rectangle(x + w * .42, ground - 110 * s, 55 * s, 110 * s); rgb(c, mixc(cc, (0, 0, 0), .5)); c.fill()
+    for wx in (x + 30 * s, x + w - 85 * s):
+        c.rectangle(wx, ground - h + 50 * s, 55 * s, 50 * s); rgb(c, (1, .85, .5) if lit and dk else ((.12, .1, .16) if dk else (.55, .65, .8))); c.fill()
+
+HCOL = [(.75, .55, .45), (.55, .65, .7), (.8, .75, .55), (.6, .5, .65), (.5, .65, .5), (.85, .6, .5), (.65, .6, .55)]
+def town_bg(c, t, camx, tod, ground=820, gone=(), edge=None, lit=True):
+    sky(c, tod, ground)
+    for i in range(14):  # far hills
+        x = ((i * 300 - camx * .2) % 4200) - 300; circle(c, x, ground + 40, 260 + 60 * hsh(i, 31), mixc(BLDC[tod][0], (.1, .15, .1), .3))
+    street(c, camx, ground, tod)
+    for i in range(16):
+        x = ((i * 380 - camx) % 6080) - 400
+        if -400 < x < W + 100:
+            if i in gone: blank(c, x - 20, ground - 360, x + 340, ground + 4)
+            else: house(c, x, ground, 1, HCOL[i % len(HCOL)], tod, lit=lit and hsh(i, 32) > .4)
+    if edge is not None: edge_wall(c, edge, t, ground)
+
+def mailtruck(c, x, y, s=1, tod="day"):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    body = (.92, .92, .94) if tod != "night" else (.55, .55, .62)
+    rrect(c, 0, -230, 280, 200, 14, body); rrect(c, 280, -170, 120, 140, 18, body)
+    c.rectangle(300, -160, 70, 60); rgb(c, (.12, .15, .22)); c.fill()
+    c.rectangle(0, -110, 400, 16); rgb(c, (.15, .3, .7)); c.fill(); c.rectangle(0, -90, 400, 8); rgb(c, (.8, .12, .12)); c.fill()
+    for wx in (80, 330): circle(c, wx, -25, 32, (.05, .05, .07)); circle(c, wx, -25, 13, (.35, .35, .38))
+    circle(c, 395, -60, 12, (1, .95, .7)); c.restore()
+
+def wall_map(c, x, y, w, h, gone=0.0, drawn=False, t=0):  # paper map of the town; `gone` erases from the right
+    rrect(c, x - 12, y - 12, w + 24, h + 24, 6, (.25, .18, .12)); c.rectangle(x, y, w, h); rgb(c, (.93, .88, .74) if drawn else (.86, .9, .88)); c.fill()
+    for k in range(1, 5): line(c, [(x, y + h * k / 5 + (8 * math.sin(k) if drawn else 0)), (x + w, y + h * k / 5)], 6 if k == 2 else 3, (.55, .45, .4) if drawn else (.95, .8, .4))
+    for k in range(1, 6): line(c, [(x + w * k / 6, y), (x + w * k / 6 + (10 * math.sin(k * 2) if drawn else 0), y + h)], 3, (.55, .45, .4) if drawn else (.95, .8, .4))
+    for i in range(14):
+        hx = x + 20 + hsh(i, 41) * (w - 60); hy = y + 20 + hsh(i, 42) * (h - 60)
+        c.rectangle(hx, hy, 26, 22); rgb(c, (.45, .35, .3) if drawn else (.6, .62, .66)); c.fill()
+    if drawn:
+        line(c, [(x + w * .7, y + h * .25), (x + w * .76, y + h * .33)], 5, RED); line(c, [(x + w * .76, y + h * .25), (x + w * .7, y + h * .33)], 5, RED)
+        circle(c, x + w * .3, y + h * .62, 10, (.1, .1, .1)); line(c, [(x + w * .3, y + h * .62 + 8), (x + w * .3, y + h * .62 + 34)], 4, (.1, .1, .1))
+    if gone > 0: blank(c, x + w * (1 - gone), y, x + w, y + h)
+
+def town_sign(c, x, ground, txt, a=1.0):
+    for k in (-110, 110): line(c, [(x + k, ground), (x + k, ground - 220)], 12, (.3, .22, .15), a)
+    rrect(c, x - 170, ground - 330, 340, 130, 10, (.15, .35, .2), a); text(c, txt, x, ground - 250, 40, WHITE, 6, a=a)
+    text(c, "POP. 2,140", x, ground - 212, 24, (.9, .9, .8), 4, a=a)
+
+def post_office(c, t, tod="day"):
+    vgrad(c, 0, H, [(0, (.3, .25, .22)), (1, (.18, .14, .13))] if tod != "night" else [(0, (.12, .1, .12)), (1, (.07, .06, .08))])
+    for r in range(5):
+        for k in range(10): rrect(c, 120 + k * 72, 120 + r * 72, 64, 64, 4, (.42, .32, .22) if tod != "night" else (.2, .15, .12))
+    for i in range(18): rrect(c, 130 + int(hsh(i, 51) * 10) * 72, 140 + int(hsh(i, 52) * 5) * 72, 44, 26, 2, (.95, .93, .85), .9)
+    c.rectangle(0, 820, W, H); rgb(c, (.2, .15, .12) if tod != "night" else (.08, .06, .07)); c.fill()
+    rrect(c, 0, 700, W, 130, 4, (.35, .25, .18) if tod != "night" else (.15, .11, .1)); line(c, [(0, 700), (W, 700)], 12, (.45, .33, .22) if tod != "night" else (.2, .15, .12))
+    text(c, "U.S. POST OFFICE  -  MILLBROOK", 1400, 90, 40, (.95, .85, .55), 6)
+
 def draw_bg(c, S, u, D, t):
     p = u / D; bg = S.get("bg", "side"); tod = S.get("tod", "night")
     cx = S.get("camx", (0, 0)); camx = lerp(cx[0], cx[1], p) if isinstance(cx, tuple) else cx
@@ -318,6 +392,10 @@ def draw_bg(c, S, u, D, t):
             circle(c, x + 80, 760, 10, (1, .2, .1) if S.get("alarm") and math.sin(t * 6) > 0 else (.2, 1, .5))
         for i in range(25): line(c, [(hsh(i) * W, 0), (hsh(i) * W + 30, 380)], 3, (.15, .35, .15), .7)
         if S.get("alarm"): c.set_source_rgba(1, .1, .05, .15 * (math.sin(t * 6) > 0)); c.paint()
+    elif bg == "town":  # small town street; S['gone'] erased house indices, S['edge'] x of the blank wall (or (x0,x1))
+        e = S.get("edge"); e = lerp(e[0], e[1], ease(p)) if isinstance(e, tuple) else e
+        town_bg(c, t, camx, tod, gone=S.get("gone", ()), edge=e, lit=S.get("lit", True))
+    elif bg == "postoffice": post_office(c, t, tod)
     elif bg == "interior":
         vgrad(c, 0, H, [(0, (.18, .15, .2)), (1, (.1, .08, .12))]); c.rectangle(0, 820, W, H); rgb(c, (.12, .1, .12)); c.fill()
         for k in range(3): rrect(c, 200 + k * 600, 200, 360, 300, 10, (.3, .35, .5) if tod != "night" else (.08, .08, .16))
@@ -386,7 +464,24 @@ def gscene(c, u, D, t, S):
     else:
         draw_bg(c, S, u, D, t)
         for pr in S.get("props", []):
-            if pr[0] == "bus": bus(c, lerp(pr[1], pr[2], p), pr[3] if len(pr) > 3 else 826)
+            if False: pass
+            elif pr[0] == "mailtruck":  # x or (x0,x1), y, scale
+                x = lerp(pr[1][0], pr[1][1], ease(p)) if isinstance(pr[1], tuple) else pr[1]; mailtruck(c, x, pr[2], pr[3], S.get("tod", "night"))
+            elif pr[0] == "map":  # x, y, w, h, gone (num or (p0,p1,g0,g1)), drawn
+                g_ = pr[5] if len(pr) > 5 else 0
+                if isinstance(g_, tuple): g_ = lerp(g_[2], g_[3], ease(seg(p, g_[0], g_[1])))
+                wall_map(c, pr[1], pr[2], pr[3], pr[4], g_, len(pr) > 6 and pr[6], t)
+            elif pr[0] == "blank":  # x0, y0, x1, y1, alpha (num or (p0, p1) fade-in)
+                a_ = pr[5] if len(pr) > 5 else 1
+                if isinstance(a_, tuple): a_ = ease(seg(p, a_[0], a_[1]))
+                blank(c, pr[1], pr[2], pr[3], pr[4], a_)
+            elif pr[0] == "sign": town_sign(c, pr[1], pr[2] if len(pr) > 2 else 820, pr[3] if len(pr) > 3 else "MILLBROOK")
+            elif pr[0] == "mailbox":
+                line(c, [(pr[1], 820), (pr[1], 700)], 12, (.2, .2, .22)); rrect(c, pr[1] - 45, 610, 90, 100, 30, (.15, .3, .7)); line(c, [(pr[1] + 45, 640), (pr[1] + 45, 600), (pr[1] + 75, 600)], 6, RED)
+            elif pr[0] == "letter":  # x, y (or tuples), scale
+                x = lerp(pr[1][0], pr[1][1], ease(p)) if isinstance(pr[1], tuple) else pr[1]; y = lerp(pr[2][0], pr[2][1], ease(p)) if isinstance(pr[2], tuple) else pr[2]; sc = pr[3]
+                glow(c, x, y, 90 * sc, GOLD, .4); rrect(c, x - 60 * sc, y - 38 * sc, 120 * sc, 76 * sc, 4, (.96, .94, .86)); line(c, [(x - 60 * sc, y - 38 * sc), (x, y + 4 * sc), (x + 60 * sc, y - 38 * sc)], 3 * sc, (.5, .45, .4))
+            elif pr[0] == "bus": bus(c, lerp(pr[1], pr[2], p), pr[3] if len(pr) > 3 else 826)
             elif pr[0] == "clock": clock_tower(c, pr[1], pr[2], pr[3], t, hand=(pr[4] if len(pr) > 4 else None), glowc=(pr[5] if len(pr) > 5 else None))
             elif pr[0] == "bench": bench(c, pr[1])
             elif pr[0] == "cup":
