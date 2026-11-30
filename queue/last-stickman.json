@@ -28,8 +28,11 @@
    ],
    "pinned_comment": "Be honest. What would you have done differently? And whose voice is on that radio? 👀",
    "branch": "q/ls-ep02",
-   "status": "ready",
-   "thumb": "thumbnail.jpg"
+   "status": "uploaded",
+   "thumb": "thumbnail.jpg",
+   "video_id": "wwlmXwgFrf8",
+   "url": "https://youtu.be/wwlmXwgFrf8",
+   "uploaded_at": "2026-11-30T16:13:18Z"
   },
   {
    "id": "ls-ep03",
@@ -464,5 +467,5 @@
    "thumb": "thumbnail.jpg"
   }
  ],
- "last_uploaded_video_id": "a9cMvyLLsw0"
+ "last_uploaded_video_id": "wwlmXwgFrf8"
 }
