@@ -3,7 +3,7 @@
  "name": "THE ROUNDS",
  "slot": "15:00 America/New_York",
  "playlist_id": "PLVhKP7UE59xc",
- "last_uploaded_video_id": null,
+ "last_uploaded_video_id": "W9tYPzmYR1w",
  "items": [
   {
    "id": "tr-ep01",
@@ -29,8 +29,11 @@
    ],
    "pinned_comment": "Only one can leave. Who would YOU have trusted: Rook, Mara or Bull?",
    "branch": "q/tr-ep01",
-   "status": "ready",
-   "thumb": "thumbnail.jpg"
+   "status": "uploaded",
+   "thumb": "thumbnail.jpg",
+   "video_id": "W9tYPzmYR1w",
+   "url": "https://youtu.be/W9tYPzmYR1w",
+   "uploaded_at": "2026-11-30T18:03:00Z"
   },
   {
    "id": "tr-ep02",
