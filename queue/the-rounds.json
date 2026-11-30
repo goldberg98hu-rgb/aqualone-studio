@@ -1,0 +1,66 @@
+{
+ "series": "the-rounds",
+ "name": "THE ROUNDS",
+ "slot": "15:00 America/New_York",
+ "playlist_id": "PLVhKP7UE59xc",
+ "last_uploaded_video_id": null,
+ "items": [
+  {
+   "id": "tr-ep01",
+   "series": "the-rounds",
+   "ep": 1,
+   "title": "Round 13: Only One Can Leave",
+   "alt_titles": [
+    "100 Stickmen. One Door. Only One Leaves.",
+    "The Winners Don't Go Home"
+   ],
+   "description": "A hundred stickmen wake up in a stone arena with one door. The rule is simple: only one can leave. Ash promised his little sister he'd come home. Then he finds out what happens to the winners.\n\nWould you have walked through the door? Tell us in the comments.\n\nTHE ROUNDS is a serialized stickman survival series. Every round has one deadly rule. Watch in order.\nNext: Round 14, Fifty Lanterns.\n\n#stickman #animation #therounds",
+   "tags": [
+    "stickman animation",
+    "stickman story",
+    "survival game story",
+    "only one can leave",
+    "the rounds",
+    "round 13",
+    "stick figure animation",
+    "dark survival story",
+    "stickman series",
+    "animated story"
+   ],
+   "pinned_comment": "Only one can leave. Who would YOU have trusted: Rook, Mara or Bull?",
+   "branch": "q/tr-ep01",
+   "status": "ready",
+   "thumb": "thumbnail.jpg"
+  },
+  {
+   "id": "tr-ep02",
+   "series": "the-rounds",
+   "ep": 2,
+   "title": "Round 14: Fifty Lanterns, A Hundred Players",
+   "alt_titles": [
+    "50 Lanterns. 100 People. \"Lanterns Cannot Be Shared.",
+    "The Fog Turns You Into a Guard Unless You Hold a Light",
+    "He Escaped Round 13. Round 14 Took His Little Sister."
+   ],
+   "description": "One night after Round 13, a golden light switches on over a hill. Ash, Rook, Mara and Bull walk toward it to warn whoever is inside. They step over the rim, and the counter hits 100.\n\nThe rules of Round 14: fifty lanterns, a hundred people, and a tide of golden fog climbing the hill. Hold a lantern when the fog passes and you stay yourself. Get caught alone and your eyes turn red. And the Host is very clear: lanterns cannot be shared.\n\nThen Ash hears a whistle call that only one person in the world knows.\n\nWould you have shared your lantern? Tell us in the comments.\n\nNew episode of The Rounds every day. Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+   "tags": [
+    "stickman animation",
+    "stickman story",
+    "survival game story",
+    "what if animation",
+    "only one can leave",
+    "the rounds",
+    "round 14",
+    "lantern survival",
+    "stick figure animation",
+    "animated short",
+    "dark survival story",
+    "stickman series"
+   ],
+   "pinned_comment": "The Host said lanterns can't be shared. Rook counted it differently. Did you spot the two clues that Pip was in the ring before Ash did? (Hint: one is something you see, one is something you hear.) Round 15 has only one player. Who should go down the stairs with Ash?",
+   "branch": "q/tr-ep02",
+   "status": "ready",
+   "thumb": "thumbnail.jpg"
+  }
+ ]
+}
