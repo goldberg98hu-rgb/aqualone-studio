@@ -29,7 +29,7 @@
     "rooftop survival",
     "red eyes"
    ],
-   "pinned_comment": "The rules so far: 1) never go in the water, 2) light keeps them under, 3) every midnight it rises, 4) in the dark they climb. Who do you think is talking on the radio, and how do they know about Radar?",
+   "pinned_comment": "The rules so far: 1) never go in the water, 2) light keeps them under, 3) every midnight it rises, 4) in the dark they climb. The voice on the radio somehow knows about Radar. Who do you think it is?",
    "branch": "q/wl-ep01",
    "status": "ready",
    "thumb": "thumbnail.png"
@@ -87,7 +87,7 @@
     "stickman series",
     "plot twist animation"
    ],
-   "pinned_comment": "\"Not the other one.\" Why doesn't the Spire want you? And who has been ringing the clock tower bell by hand every midnight?",
+   "pinned_comment": "\"Not the other one.\" Why do you think the Spire doesn't want you?",
    "branch": "q/wl-ep03",
    "status": "ready",
    "thumb": "thumbnail.png"
@@ -101,7 +101,7 @@
     "The Clock Tower | The Waterline Ep. 4",
     "If The Bell Stops, Everything Goes Under"
    ],
-   "description": "Every midnight, the bell rings twelve times and the water rises one floor. Hale thinks that if someone rings it by hand, someone can stop it.\n\nSo you take a lifeboat and a flare gun with three shots to the clock tower on the old harbor side, climb through the gears in the dark, and meet the Keeper. Her name is Wren. She has rung the bell for six nights, and she says you have it backwards.\n\nRule seven: the bell holds them back.\n\nAnd then she recognises you.\n\nWhat came out of the water? Tell us your theory.\n\nPreviously: Episode 3, The Only Way Across Was The Cable. Next: Episode 5, The Spire.\n\n#stickman #animation #thewaterline",
+   "description": "Every midnight, the bell rings twelve times and the water rises one floor. Hale thinks that if someone rings it by hand, someone can stop it.\n\nSo you take a lifeboat and a flare gun with three shots to the clock tower on the old harbor side, climb through the gears in the dark, and meet the Keeper. Her name is Wren. She has rung the bell for six nights, and she says you have it backwards.\n\nRule seven: the bell holds them back.\n\nAnd then she recognises you.\n\nWhat came out of the water? Tell us your theory in the comments.\n\nPreviously: Episode 3, The Only Way Across Was The Cable. Next: Episode 5, The Spire.\n\n#stickman #animation #thewaterline",
    "tags": [
     "stickman animation",
     "stickman story",
@@ -130,7 +130,7 @@
     "The Spire | The Waterline Ep. 5",
     "Their Camera Says You're Not Alive"
    ],
-   "description": "Hale and Wren stay to keep the bell. You and Radar take the lifeboat to the Spire: forty floors, every window lit, and a ring of lamps that keeps the water gold.\n\nThen the guards point a thermal camera at you. Hale is warm. Radar is warm. You are the same temperature as the water.\n\nVane, the voice on the radio, explains why he turned the light off on \"the other one\". And then he shows you a recording from the Harbor Cafe, three years ago.\n\nWhy did you walk in? Tell us your theory.\n\nPreviously: Episode 4, Someone Rings The Bell Every Midnight. Next: Episode 6, The Harbor.\n\n#stickman #animation #thewaterline",
+   "description": "Hale and Wren stay to keep the bell. You and Radar take the lifeboat to the Spire: forty floors, every window lit, and a ring of lamps that keeps the water gold.\n\nThen the guards point a thermal camera at you. Hale is warm. Radar is warm. You are the same temperature as the water.\n\nVane, the voice on the radio, explains why he turned the light off on \"the other one\". And then he shows you a recording from the Harbor Cafe, three years ago.\n\nWhy did you walk in? Tell us your theory in the comments.\n\nPreviously: Episode 4, Someone Rings The Bell Every Midnight. Next: Episode 6, The Harbor.\n\n#stickman #animation #thewaterline",
    "tags": [
     "stickman animation",
     "stickman story",
@@ -159,7 +159,7 @@
     "The Harbor | The Waterline Ep. 6",
     "The Water Parted For Him"
    ],
-   "description": "The Harbor Cafe recording shows why you walked into the water three years ago: a seven-year-old girl in a yellow raincoat, running after a puppy named Radar.\n\nHer name was Lily. Her father owns the Spire.\n\nNow June's harbor camera has found something warm in the middle of a thousand cold shapes, out at the old gate house, and you have two hours before midnight puts its roof under water.\n\nRule eight: they make way for you.\n\nWhat is she guarding? Tell us your theory.\n\nPreviously: Episode 5, The Tower Kept The Light For Itself. Next: Episode 7, Lily.\n\n#stickman #animation #thewaterline",
+   "description": "The Harbor Cafe recording shows why you walked into the water three years ago: a seven-year-old girl in a yellow raincoat, running after a puppy named Radar.\n\nHer name was Lily. Her father owns the Spire.\n\nNow June's harbor camera has found something warm in the middle of a thousand cold shapes, out at the old gate house, and you have two hours before midnight puts its roof under water.\n\nRule eight: they make way for you.\n\nWhat is she guarding? Tell us your theory in the comments.\n\nPreviously: Episode 5, The Tower Kept The Light For Itself. Next: Episode 7, Lily.\n\n#stickman #animation #thewaterline",
    "tags": [
     "stickman animation",
     "stickman story",
@@ -174,7 +174,7 @@
     "the waterline",
     "stickman series"
    ],
-   "pinned_comment": "Lily's hand is on the gate's manual lever. Is she holding it closed, or trying to open it? And why do the others stand around the gate house like they're waiting?",
+   "pinned_comment": "Lily's hand is on the gate's manual lever. Is she holding it closed, or trying to open it?",
    "branch": "q/wl-ep06",
    "status": "ready",
    "thumb": "thumbnail.png"
@@ -212,9 +212,9 @@
    "id": "wl-ep08",
    "series": "the-waterline",
    "ep": 8,
-   "title": "The Twelfth Bell | The Waterline Season Finale",
+   "title": "The Gate Closes On The Twelfth Bell",
    "alt_titles": [
-    "The Gate Closes On The Twelfth Bell",
+    "The Twelfth Bell | The Waterline Season Finale",
     "What Happens When The Water Goes Down?"
    ],
    "description": "Twelve rings. One lever. Hundreds of cold hands in the water pulling with you and Lily.\n\nThe Harbor Gate closes, the water finally goes down, and Lily starts to warm up in her father's arms. But June's thermal camera still reads eleven degrees for you, and the water still knows your name.\n\nSeason 1 finale. Thank you for watching all eight nights. What did you think of the ending? Tell us in the comments.\n\nPreviously: Episode 7, She Held The Gate For Three Years. Season 2: Port Hollow.\n\n#stickman #animation #thewaterline",
@@ -496,7 +496,7 @@
     "what if animation",
     "drowned town",
     "radio station",
-    "brothers",
+    "radio horror animation",
     "emotional animation",
     "stick figure animation",
     "dark survival story",

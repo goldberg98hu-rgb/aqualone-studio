@@ -13,11 +13,12 @@ side = T.get("side", "l")
 g = cairo.LinearGradient(0 if side == "l" else W, 0, 1000 if side == "l" else W - 1000, 0)
 g.add_color_stop_rgba(0, 0, 0, 0, .8); g.add_color_stop_rgba(1, 0, 0, 0, 0); c.set_source(g); c.paint()
 y = T.get("y0", 330)
-for txt, col, size in T["lines"]:
+for i, (txt, col, size) in enumerate(T["lines"]):
+    # Step down by the NEW line's cap height (Anton ~0.86 em) + stroke, so a bigger second line never covers the first.
+    if i: y += size * .86 + 34
     c.save(); x = 80 if side == "l" else W - 80
     c.select_font_face("Anton"); c.set_font_size(size); w = c.text_extents(txt).x_advance
     c.translate(x if side == "l" else x - w, y); c.rotate(-.035); text(c, txt, 0, 0, size, col, 24, align="l"); c.restore()
-    y += size * 1.02
 if T.get("arrow"):
     ax, ay = T["arrow"]; sx, sy = T.get("arrow_from", (560, 820))
     for col, lw in (((0, 0, 0), 46), (RED, 28)):
