@@ -51,7 +51,7 @@ cd /home/claude/aqualone-studio && bash setup.sh
    - `status: "uploaded"`, `video_id`, `url: https://youtu.be/<id>`, `uploaded_at` (ISO UTC)
    - top-level `last_uploaded_video_id`
 
-   Commit + push to main. Then delete the branch: `git push origin --delete <branch>`.
+   Commit + push to main. Then free the video's space: `tools/tombstone_branch.sh <branch> https://youtu.be/<id>` (branch deletes are refused by the git proxy).
 
 ## B. Make the next episode (same series)
 Goal: keep at least 3 `ready` items in the queue. Make **one** new episode per run (two if the queue has 0 ready).
