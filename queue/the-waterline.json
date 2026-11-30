@@ -3,7 +3,7 @@
  "name": "THE WATERLINE",
  "slot": "18:00 America/New_York",
  "playlist_id": "PLZTSgCp_8Xvc",
- "last_uploaded_video_id": null,
+ "last_uploaded_video_id": "2RocYa8ezPI",
  "items": [
   {
    "id": "wl-ep01",
@@ -31,8 +31,11 @@
    ],
    "pinned_comment": "The rules so far: 1) never go in the water, 2) light keeps them under, 3) every midnight it rises, 4) in the dark they climb. The voice on the radio somehow knows about Radar. Who do you think it is?",
    "branch": "q/wl-ep01",
-   "status": "ready",
-   "thumb": "thumbnail.png"
+   "status": "uploaded",
+   "thumb": "thumbnail.png",
+   "video_id": "2RocYa8ezPI",
+   "url": "https://youtu.be/2RocYa8ezPI",
+   "uploaded_at": "2026-11-30T22:55:51Z"
   },
   {
    "id": "wl-ep02",
