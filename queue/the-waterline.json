@@ -1,623 +1,626 @@
 {
- "series": "the-waterline",
- "name": "THE WATERLINE",
- "slot": "18:00 America/New_York",
- "playlist_id": "PLZTSgCp_8Xvc",
- "last_uploaded_video_id": "2RocYa8ezPI",
- "items": [
-  {
-   "id": "wl-ep01",
-   "series": "the-waterline",
-   "ep": 1,
-   "title": "The Water Rises One Floor Every Night",
-   "alt_titles": [
-    "What If The Water Rose One Floor Every Night?",
-    "Never Go In The Water After Dark"
-   ],
-   "description": "Every midnight, the clock tower bell rings twelve times, and the flooded city's water rises exactly one floor.\n\nYou wake up on the roof of a six-floor building with no memory of climbing up. The streets are gone. Something with red eyes lives in the dark water, and it only comes up where the light doesn't reach. You have a radio that keeps repeating one message, a scruffy dog named Radar, and three road flares.\n\nWould you have left the roof? Tell us in the comments.\n\nNext: Episode 2, Don't Swim After Dark.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "what if the water rose",
-    "flood survival",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated horror story",
-    "the waterline",
-    "rooftop survival",
-    "red eyes"
-   ],
-   "pinned_comment": "The rules so far: 1) never go in the water, 2) light keeps them under, 3) every midnight it rises, 4) in the dark they climb. The voice on the radio somehow knows about Radar. Who do you think it is?",
-   "branch": "q/wl-ep01",
-   "status": "uploaded",
-   "thumb": "thumbnail.png",
-   "video_id": "2RocYa8ezPI",
-   "url": "https://youtu.be/2RocYa8ezPI",
-   "uploaded_at": "2026-11-30T22:55:51Z"
-  },
-  {
-   "id": "wl-ep02",
-   "series": "the-waterline",
-   "ep": 2,
-   "title": "Something In The Water Is Copying Voices",
-   "alt_titles": [
-    "Don't Swim After Dark | The Waterline Ep. 2",
-    "He Was Waving From Six Floors Deep"
-   ],
-   "description": "Your last flare is dying, the Spire's light just went out, and somewhere in the dark water a man you watched drown is calling for help.\n\nRule five: they use voices.\n\nThen a purple glow on a rooftop. An old man named Hale, a greenhouse full of grow lights, a generator that won't stay on, and a receipt in your pocket that should not exist.\n\nWhere were you for three years? Tell us in the comments.\n\nPreviously: Episode 1, The Water Rises One Floor Every Night. Next: Episode 3, The Bridge.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "survival story animated",
-    "voices in the water",
-    "stick figure animation",
-    "dark survival story",
-    "animated horror story",
-    "the waterline",
-    "rooftop survival",
-    "plot twist animation"
-   ],
-   "pinned_comment": "Rule five: they use voices. Radar knew before you did. Hale says he has seen Radar on the Spire's balcony, and your receipt is from the night the harbor drowned. Theories?",
-   "branch": "q/wl-ep02",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep03",
-   "series": "the-waterline",
-   "ep": 3,
-   "title": "The Only Way Across Was The Cable",
-   "alt_titles": [
-    "The Bridge | The Waterline Ep. 3",
-    "They Stopped Being Afraid Of The Light"
-   ],
-   "description": "The Spire finally answers: Hale can come, and so can the dog. \"Not the other one.\"\n\nSo the three of you go together, across the Harbor Bridge, with two flares, a purple torch with old batteries, and a broken road. The only way over is the main cable, three hundred feet above the water, and night is coming.\n\nRule six: they learn.\n\nWho rings the bell? Tell us your theory in the comments.\n\nPreviously: Episode 2, Something In The Water Is Copying Voices. Next: Episode 4, The Clock Tower.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "bridge survival",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated horror story",
-    "the waterline",
-    "stickman series",
-    "plot twist animation"
-   ],
-   "pinned_comment": "\"Not the other one.\" Why do you think the Spire doesn't want you?",
-   "branch": "q/wl-ep03",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep04",
-   "series": "the-waterline",
-   "ep": 4,
-   "title": "Someone Rings The Bell Every Midnight",
-   "alt_titles": [
-    "The Clock Tower | The Waterline Ep. 4",
-    "If The Bell Stops, Everything Goes Under"
-   ],
-   "description": "Every midnight, the bell rings twelve times and the water rises one floor. Hale thinks that if someone rings it by hand, someone can stop it.\n\nSo you take a lifeboat and a flare gun with three shots to the clock tower on the old harbor side, climb through the gears in the dark, and meet the Keeper. Her name is Wren. She has rung the bell for six nights, and she says you have it backwards.\n\nRule seven: the bell holds them back.\n\nAnd then she recognises you.\n\nWhat came out of the water? Tell us your theory in the comments.\n\nPreviously: Episode 3, The Only Way Across Was The Cable. Next: Episode 5, The Spire.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "clock tower",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "plot twist animation",
-    "the waterline",
-    "stickman series"
-   ],
-   "pinned_comment": "Rule seven: the bell holds them back. When you rang it, the water went DOWN. Wren says you went into the water three years ago. What do you think \"come home\" means?",
-   "branch": "q/wl-ep04",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep05",
-   "series": "the-waterline",
-   "ep": 5,
-   "title": "The Tower Kept The Light For Itself",
-   "alt_titles": [
-    "The Spire | The Waterline Ep. 5",
-    "Their Camera Says You're Not Alive"
-   ],
-   "description": "Hale and Wren stay to keep the bell. You and Radar take the lifeboat to the Spire: forty floors, every window lit, and a ring of lamps that keeps the water gold.\n\nThen the guards point a thermal camera at you. Hale is warm. Radar is warm. You are the same temperature as the water.\n\nVane, the voice on the radio, explains why he turned the light off on \"the other one\". And then he shows you a recording from the Harbor Cafe, three years ago.\n\nWhy did you walk in? Tell us your theory in the comments.\n\nPreviously: Episode 4, Someone Rings The Bell Every Midnight. Next: Episode 6, The Harbor.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "thermal camera",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "plot twist animation",
-    "the waterline",
-    "stickman series"
-   ],
-   "pinned_comment": "Vane says the ones who come back walk into the water one night and take someone with them. But the water went DOWN when you rang the bell. Who's right?",
-   "branch": "q/wl-ep05",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep06",
-   "series": "the-waterline",
-   "ep": 6,
-   "title": "The Girl In The Yellow Raincoat",
-   "alt_titles": [
-    "The Harbor | The Waterline Ep. 6",
-    "The Water Parted For Him"
-   ],
-   "description": "The Harbor Cafe recording shows why you walked into the water three years ago: a seven-year-old girl in a yellow raincoat, running after a puppy named Radar.\n\nHer name was Lily. Her father owns the Spire.\n\nNow June's harbor camera has found something warm in the middle of a thousand cold shapes, out at the old gate house, and you have two hours before midnight puts its roof under water.\n\nRule eight: they make way for you.\n\nWhat is she guarding? Tell us your theory in the comments.\n\nPreviously: Episode 5, The Tower Kept The Light For Itself. Next: Episode 7, Lily.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "yellow raincoat",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "plot twist animation",
-    "the waterline",
-    "stickman series"
-   ],
-   "pinned_comment": "Lily's hand is on the gate's manual lever. Is she holding it closed, or trying to open it?",
-   "branch": "q/wl-ep06",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep07",
-   "series": "the-waterline",
-   "ep": 7,
-   "title": "She Held The Gate For Three Years",
-   "alt_titles": [
-    "Lily | The Waterline Ep. 7",
-    "A Seven-Year-Old Held Back The Sea"
-   ],
-   "description": "Lily has been standing in the flooded gate house for three years, holding the sluice lever with both hands. Six nights ago she let go for one second.\n\nNow her father is on the radio from the boat outside, Wren is in the clock tower waiting to ring, Hale is counting, and the room goes under water at midnight. The gate only seals on the twelfth bell, and the lever won't move.\n\nWould you let them help? Tell us in the comments.\n\nPreviously: Episode 6, The Girl In The Yellow Raincoat. Next: the finale, Episode 8, The Twelfth Bell.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "emotional animation",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "plot twist animation",
-    "the waterline",
-    "stickman series"
-   ],
-   "pinned_comment": "Lily says the ones in the water aren't bad, just cold. Now their hands are on the lever. What happens on the twelfth bell?",
-   "branch": "q/wl-ep07",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep08",
-   "series": "the-waterline",
-   "ep": 8,
-   "title": "The Gate Closes On The Twelfth Bell",
-   "alt_titles": [
-    "The Twelfth Bell | The Waterline Season Finale",
-    "What Happens When The Water Goes Down?"
-   ],
-   "description": "Twelve rings. One lever. Hundreds of cold hands in the water pulling with you and Lily.\n\nThe Harbor Gate closes, the water finally goes down, and Lily starts to warm up in her father's arms. But June's thermal camera still reads eleven degrees for you, and the water still knows your name.\n\nSeason 1 finale. Thank you for watching all eight nights. What did you think of the ending? Tell us in the comments.\n\nPreviously: Episode 7, She Held The Gate For Three Years. Season 2: Port Hollow.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "flood survival",
-    "season finale animation",
-    "emotional animation",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "plot twist animation",
-    "the waterline",
-    "stickman series"
-   ],
-   "pinned_comment": "Season 1 is done. A new city, a new bell, a second gate. Who should we meet first in Port Hollow?",
-   "branch": "q/wl-ep08",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep09",
-   "series": "the-waterline",
-   "ep": 9,
-   "title": "The Fog Came Over The Dam",
-   "alt_titles": [
-    "Port Hollow | The Waterline Season 2",
-    "In This Town, The Fog Is Water Too"
-   ],
-   "description": "Three days after the harbor gate closed, a voice on Hale's radio asks for help: Port Hollow, a valley town under a huge dam built by the same company.\n\nYou, June and Radar go up the river. The eyes don't make way for you here. Every night at eleven, fog pours over the dam, and the fog has its own rules.\n\nWould you have kept Radar quiet? Tell us in the comments.\n\nSeason 1 recap: Episodes 1 to 8 in the playlist. Next: Episode 10, The Dam.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "fog horror animation",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 2",
-    "stickman series"
-   ],
-   "pinned_comment": "Port Hollow rules so far: fog is water too, light doesn't work in the fog, don't make a sound. What do you think rule 4 is?",
-   "branch": "q/wl-ep09",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep10",
-   "series": "the-waterline",
-   "ep": 10,
-   "title": "Someone Rings The Bell From The Dam",
-   "alt_titles": [
-    "The Dam | The Waterline Season 2",
-    "There's A Bell Under This Lake"
-   ],
-   "description": "Radar's paw prints lead up four hundred steps to the top of the Port Hollow dam. Behind it: a black lake, and the steeple of Old Hollow, the village the dam drowned thirty years ago.\n\nIn the control house, Tobias finally finds out what happened to Nell. Every midnight she rings the church bell down the old signal cable. And every midnight, something under the lake rings back.\n\nShould Nell leave the control house? Tell us in the comments.\n\nPreviously: Episode 9, The Fog Came Over The Dam. Next: Episode 11, Old Hollow.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "dam disaster animation",
-    "drowned village",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 2"
-   ],
-   "pinned_comment": "Port Hollow rule 4: they want the valley back. Who do you think is ringing the bell under the lake?",
-   "branch": "q/wl-ep10",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep11",
-   "series": "the-waterline",
-   "ep": 11,
-   "title": "I Walked Into The Lake To Find Who Rings The Bell",
-   "alt_titles": [
-    "Old Hollow | The Waterline Season 2",
-    "There's A Whole Town Under This Lake"
-   ],
-   "description": "The reservoir is at 99 percent. One more night, maybe two. Somebody has to walk down the old road into the lake and ask the drowned village of Old Hollow what it wants. You're the only one the water can't hurt.\n\nAt the bottom: street lamps, a bus stop, faces in every window, and an old woman in a shawl still holding the bell rope.\n\nWould you have walked straight at the big one? Tell us in the comments.\n\nPreviously: Episode 10, Someone Rings The Bell From The Dam. Next: Episode 12, Gate Three.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "underwater town",
-    "drowned village animation",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 2"
-   ],
-   "pinned_comment": "Port Hollow rule 5: they remember who they were. Who do you think lives in the house on the island?",
-   "branch": "q/wl-ep11",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep12",
-   "series": "the-waterline",
-   "ep": 12,
-   "title": "The Man Who Drowned A Village",
-   "alt_titles": [
-    "Gate Three | The Waterline Season 2 Finale",
-    "He Read All 200 Names Out Loud"
-   ],
-   "description": "Midnight, three things at once: you open the bottom outlet under the lake, Nell rings the bell, and Vane brings his father, the man who signed the letter that drowned Old Hollow, to the top of the dam.\n\nSeason 2 finale. Thank you for watching. Did Edmund deserve forgiveness? Tell us in the comments.\n\nPreviously: Episode 11, I Walked Into The Lake To Find Who Rings The Bell. Season 3: The First Gate.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "season finale animation",
-    "drowned village",
-    "emotional animation",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 2"
-   ],
-   "pinned_comment": "Season 2 is done. Gate one is under the sea, and it stopped answering. Where do you think it is?",
-   "branch": "q/wl-ep12",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep13",
-   "series": "the-waterline",
-   "ep": 13,
-   "title": "The Town Below The Sea",
-   "alt_titles": [
-    "Saltmarsh | The Waterline Season 3",
-    "Something Knocks On This Sea Wall Every High Tide"
-   ],
-   "description": "Saltmarsh is a town below sea level, behind a wall. At high tide the sea is four metres higher than the roofs. For a month, something has been knocking on the other side of that wall, and the lighthouse has been dark.\n\nEdmund Vane built gate one fifty years ago. Now he has to tell his son what it really is.\n\nWhat do you think rises out of the sea? Tell us in the comments.\n\nPreviously: Episode 12, The Man Who Drowned A Village (Season 2 finale). Next: Episode 14, The Keeper.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "sea wall",
-    "lighthouse horror animation",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 3"
-   ],
-   "pinned_comment": "Sea rule 1: the lighthouse must not go dark. Sea rule 2: every high tide, they knock. Who's knocking on the lighthouse door?",
-   "branch": "q/wl-ep13",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep14",
-   "series": "the-waterline",
-   "ep": 14,
-   "title": "She Lived In The Sea For Three Weeks",
-   "alt_titles": [
-    "The Keeper | The Waterline Season 3",
-    "The Sea Ones Chose Me"
-   ],
-   "description": "The knock on the lighthouse door is Maren Holt, the keeper, barefoot and soaked after three weeks living in the sea. She tells Edmund what his deal really was, fifty years ago in a storm, and takes you down to see gate one: stone arches on the sea floor, older than anything with a name.\n\nSpring tide is in three nights. And the sea ones have chosen a new keeper.\n\nWould you become the keeper? Tell us in the comments.\n\nPreviously: Episode 13, The Town Below The Sea. Next: Episode 15, Spring Tide.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "lighthouse keeper story",
-    "underwater gate",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 3"
-   ],
-   "pinned_comment": "Sea rule 3: the keeper must listen. Should you say yes, or is there another way?",
-   "branch": "q/wl-ep14",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep15",
-   "series": "the-waterline",
-   "ep": 15,
-   "title": "Forty-One Towns Got The Same Radio Call",
-   "alt_titles": [
-    "Spring Tide | The Waterline Season 3",
-    "I Stood In The Gap Under The Sea"
-   ],
-   "description": "Maren's idea: the light was never for the sea ones to see. It tells them someone is listening. One keeper was never enough, so Vane radios forty-one towns and asks every one of them to stand on their sea wall with a light at midnight on the spring tide.\n\nAnd until the lights come on, someone has to stand in the gaps under the sea.\n\nWould your town show up? Tell us in the comments.\n\nPreviously: Episode 14, She Lived In The Sea For Three Weeks. Next: the Season 3 finale, Episode 16, Forty-One Lights.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "spring tide",
-    "sea wall",
-    "survival story animated",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 3"
-   ],
-   "pinned_comment": "38 towns said yes. Three never answered. What do you think happened to them?",
-   "branch": "q/wl-ep15",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep16",
-   "series": "the-waterline",
-   "ep": 16,
-   "title": "Every Town On The Coast Turned On A Light",
-   "alt_titles": [
-    "Forty-One Lights | The Waterline Season 3 Finale",
-    "The Whole Coast Showed Up"
-   ],
-   "description": "Midnight on the spring tide. You're standing in an empty arch under the sea, eleven degrees, with the tide's eyes beside you, and the coast above is still dark. Then, one by one, the towns come.\n\nSeason 3 finale. Thank you for watching all sixteen episodes. Which light was your favourite? Tell us in the comments.\n\nPreviously: Episode 15, Forty-One Towns Got The Same Radio Call. Season 4: Marrow Sound.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "season finale animation",
-    "emotional animation",
-    "lighthouse story",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 3"
-   ],
-   "pinned_comment": "Season 3 is done. Marrow Sound went under forty years ago. So who's on the radio?",
-   "branch": "q/wl-ep16",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep17",
-   "series": "the-waterline",
-   "ep": 17,
-   "title": "A Town Comes Out Of The Mud Every Low Tide",
-   "alt_titles": [
-    "Marrow Sound | The Waterline Season 4",
-    "The Radio Station Under The Sea Is Still On Air"
-   ],
-   "description": "Two months after the spring tide, you're warm, you have a kitchen, and Lily comes for breakfast. But every night, the radio plays a cheerful voice from Marrow Sound, a town that went under forty years ago. Hale knows the voice. It's his little brother.\n\nOn the lowest tide in forty years, the town comes back out of the mud for two hours.\n\nWould you have stayed for one song? Tell us in the comments.\n\nPreviously: Season 3 finale, Every Town On The Coast Turned On A Light. Next: Episode 18, Low Water.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "drowned town",
-    "low tide",
-    "radio horror animation",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 4"
-   ],
-   "pinned_comment": "Marrow rule 1: be off the mud before the tide turns. Should Hale stay for one song?",
-   "branch": "q/wl-ep17",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep18",
-   "series": "the-waterline",
-   "ep": 18,
-   "title": "He Stayed On Air While The Sea Came Back",
-   "alt_titles": [
-    "Low Water | The Waterline Season 4",
-    "Two Brothers Read The Names Of A Drowned Town"
-   ],
-   "description": "The tide has turned on Marrow Sound and the sea is running back across the flats. Hale won't leave the microphone until he has read the names with his brother, Ray, one last time.\n\nAnd you're thirty-seven degrees now. The sea can drown you again.\n\nWould you have given Hale his five minutes? Tell us in the comments.\n\nPreviously: Episode 17, A Town Comes Out Of The Mud Every Low Tide. Next: Episode 19, The Waiting Towns.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "drowned town",
-    "radio station",
-    "radio horror animation",
-    "emotional animation",
-    "stick figure animation",
-    "dark survival story",
-    "the waterline season 4"
-   ],
-   "pinned_comment": "Three, then two: they're not drowned, they're waiting. What are the other two towns waiting for?",
-   "branch": "q/wl-ep18",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep19",
-   "series": "the-waterline",
-   "ep": 19,
-   "title": "I Dived Into A Drowned Town To Find Its Names",
-   "alt_titles": [
-    "Fenwick | The Waterline Season 4",
-    "The Sea Ones Were Guarding A Book"
-   ],
-   "description": "Ray's code means the dark towns are waiting. Hale thinks they're waiting for someone to read their names, the way Ray read Marrow Sound's for forty years. So for the first time you dive like an ordinary person, with a mask and thirty minutes of air, into drowned Fenwick to bring back its register.\n\nThe sea ones are standing in the street. Maren knows why.\n\nWould you have taken the register? Tell us in the comments.\n\nPreviously: Episode 18, He Stayed On Air While The Sea Came Back. Next: the Season 4 finale, Episode 20, Names Night.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "underwater town",
-    "diving story",
-    "drowned town",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline season 4"
-   ],
-   "pinned_comment": "Saint Bride's never flooded, but everyone on it stopped answering forty years ago. Who's sending three-then-two?",
-   "branch": "q/wl-ep19",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep20",
-   "series": "the-waterline",
-   "ep": 20,
-   "title": "The Whole Coast Read The Names Of The Drowned",
-   "alt_titles": [
-    "Names Night | The Waterline Series Finale",
-    "She Kept The Light On For 40 Years"
-   ],
-   "description": "Saint Bride's never flooded. On the night of the storm, every boat on the island went out to rescue Marrow Sound and Fenwick, and none came back. One little girl stayed home, and for forty years she kept the lighthouse on and sent three-then-two into the dark.\n\nThen the whole coast lit its walls for Names Night, and every name was read.\n\nSeries finale. Thank you for watching all twenty episodes. Which name would you read? Tell us in the comments.\n\nPreviously: Episode 19, I Dived Into A Drowned Town To Find Its Names.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "what if animation",
-    "series finale animation",
-    "emotional animation",
-    "lighthouse story",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "the waterline"
-   ],
-   "pinned_comment": "Thank you for twenty episodes. Who should get their own story next?",
-   "branch": "q/wl-ep20",
-   "status": "ready",
-   "thumb": "thumbnail.png"
-  },
-  {
-   "id": "wl-ep21",
-   "series": "the-waterline",
-   "ep": 21,
-   "title": "This Town Is Drowning In Water Nobody Can See",
-   "alt_titles": [
-    "The Flood Nobody Can See",
-    "Below The Line Is Water | The Waterline Season 5"
-   ],
-   "description": "There is no water in Dryden. It hasn't rained in two hundred days. But every wall in town has a wet line on it, and below the line, things float.\n\nJune's mother won't leave her kitchen. June's depth gauge says the kitchen is 1.4 metres deep.\n\nWould you have crossed the ladder? Tell us in the comments.\n\nThe Waterline, Season 5, Episode 1.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "the waterline",
-    "invisible flood",
-    "flood survival story",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "what if animation",
-    "the waterline season 5"
-   ],
-   "pinned_comment": "Rosa trusts her eyes. June trusts her gauge. Who would you trust when the line reaches the top of the hill?",
-   "branch": "q/wl-ep21",
-   "thumb": "thumbnail.png",
-   "status": "ready"
-  },
-  {
-   "id": "wl-ep22",
-   "series": "the-waterline",
-   "ep": 22,
-   "title": "600 People Built An Island In One Night",
-   "alt_titles": [
-    "The Water Rises Ten Centimetres An Hour",
-    "Top Water Level | The Waterline Season 5"
-   ],
-   "description": "At midnight, the invisible lake reached the top of the hill. Six hundred people had nowhere higher to go.\n\nSo they built somewhere. Out of the summer fair, one table at a time, before the water reached their waists.\n\nWould you have reached in for Teo? Tell us in the comments.\n\nThe Waterline, Season 5, Episode 2.\n\n#stickman #animation #thewaterline",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "the waterline",
-    "invisible flood",
-    "flood survival story",
-    "stick figure animation",
-    "dark survival story",
-    "animated mystery",
-    "what if animation",
-    "the waterline season 5",
-    "build an island"
-   ],
-   "pinned_comment": "The bandstand stayed dry because it isn't on the 50-year-old plan. Who do you think switched on the lamp in the drowned town hall?",
-   "branch": "q/wl-ep22",
-   "thumb": "thumbnail.png",
-   "status": "ready"
-  }
- ]
+  "series": "the-waterline",
+  "name": "THE WATERLINE",
+  "slot": "18:00 America/New_York",
+  "playlist_id": "PLZTSgCp_8Xvc",
+  "last_uploaded_video_id": "oP2CmUBBVsY",
+  "items": [
+    {
+      "id": "wl-ep01",
+      "series": "the-waterline",
+      "ep": 1,
+      "title": "The Water Rises One Floor Every Night",
+      "alt_titles": [
+        "What If The Water Rose One Floor Every Night?",
+        "Never Go In The Water After Dark"
+      ],
+      "description": "Every midnight, the clock tower bell rings twelve times, and the flooded city's water rises exactly one floor.\n\nYou wake up on the roof of a six-floor building with no memory of climbing up. The streets are gone. Something with red eyes lives in the dark water, and it only comes up where the light doesn't reach. You have a radio that keeps repeating one message, a scruffy dog named Radar, and three road flares.\n\nWould you have left the roof? Tell us in the comments.\n\nNext: Episode 2, Don't Swim After Dark.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "what if the water rose",
+        "flood survival",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated horror story",
+        "the waterline",
+        "rooftop survival",
+        "red eyes"
+      ],
+      "pinned_comment": "The rules so far: 1) never go in the water, 2) light keeps them under, 3) every midnight it rises, 4) in the dark they climb. The voice on the radio somehow knows about Radar. Who do you think it is?",
+      "branch": "q/wl-ep01",
+      "status": "uploaded",
+      "thumb": "thumbnail.png",
+      "video_id": "2RocYa8ezPI",
+      "url": "https://youtu.be/2RocYa8ezPI",
+      "uploaded_at": "2026-11-30T22:55:51Z"
+    },
+    {
+      "id": "wl-ep02",
+      "series": "the-waterline",
+      "ep": 2,
+      "title": "Something In The Water Is Copying Voices",
+      "alt_titles": [
+        "Don't Swim After Dark | The Waterline Ep. 2",
+        "He Was Waving From Six Floors Deep"
+      ],
+      "description": "Your last flare is dying, the Spire's light just went out, and somewhere in the dark water a man you watched drown is calling for help.\n\nRule five: they use voices.\n\nThen a purple glow on a rooftop. An old man named Hale, a greenhouse full of grow lights, a generator that won't stay on, and a receipt in your pocket that should not exist.\n\nWhere were you for three years? Tell us in the comments.\n\nPreviously: Episode 1, The Water Rises One Floor Every Night. Next: Episode 3, The Bridge.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "survival story animated",
+        "voices in the water",
+        "stick figure animation",
+        "dark survival story",
+        "animated horror story",
+        "the waterline",
+        "rooftop survival",
+        "plot twist animation"
+      ],
+      "pinned_comment": "Rule five: they use voices. Radar knew before you did. Hale says he has seen Radar on the Spire's balcony, and your receipt is from the night the harbor drowned. Theories?",
+      "branch": "q/wl-ep02",
+      "status": "uploaded",
+      "thumb": "thumbnail.png",
+      "video_id": "oP2CmUBBVsY",
+      "url": "https://youtu.be/oP2CmUBBVsY",
+      "uploaded_at": "2026-12-01T22:55:46Z"
+    },
+    {
+      "id": "wl-ep03",
+      "series": "the-waterline",
+      "ep": 3,
+      "title": "The Only Way Across Was The Cable",
+      "alt_titles": [
+        "The Bridge | The Waterline Ep. 3",
+        "They Stopped Being Afraid Of The Light"
+      ],
+      "description": "The Spire finally answers: Hale can come, and so can the dog. \"Not the other one.\"\n\nSo the three of you go together, across the Harbor Bridge, with two flares, a purple torch with old batteries, and a broken road. The only way over is the main cable, three hundred feet above the water, and night is coming.\n\nRule six: they learn.\n\nWho rings the bell? Tell us your theory in the comments.\n\nPreviously: Episode 2, Something In The Water Is Copying Voices. Next: Episode 4, The Clock Tower.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "bridge survival",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated horror story",
+        "the waterline",
+        "stickman series",
+        "plot twist animation"
+      ],
+      "pinned_comment": "\"Not the other one.\" Why do you think the Spire doesn't want you?",
+      "branch": "q/wl-ep03",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep04",
+      "series": "the-waterline",
+      "ep": 4,
+      "title": "Someone Rings The Bell Every Midnight",
+      "alt_titles": [
+        "The Clock Tower | The Waterline Ep. 4",
+        "If The Bell Stops, Everything Goes Under"
+      ],
+      "description": "Every midnight, the bell rings twelve times and the water rises one floor. Hale thinks that if someone rings it by hand, someone can stop it.\n\nSo you take a lifeboat and a flare gun with three shots to the clock tower on the old harbor side, climb through the gears in the dark, and meet the Keeper. Her name is Wren. She has rung the bell for six nights, and she says you have it backwards.\n\nRule seven: the bell holds them back.\n\nAnd then she recognises you.\n\nWhat came out of the water? Tell us your theory in the comments.\n\nPreviously: Episode 3, The Only Way Across Was The Cable. Next: Episode 5, The Spire.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "clock tower",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "plot twist animation",
+        "the waterline",
+        "stickman series"
+      ],
+      "pinned_comment": "Rule seven: the bell holds them back. When you rang it, the water went DOWN. Wren says you went into the water three years ago. What do you think \"come home\" means?",
+      "branch": "q/wl-ep04",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep05",
+      "series": "the-waterline",
+      "ep": 5,
+      "title": "The Tower Kept The Light For Itself",
+      "alt_titles": [
+        "The Spire | The Waterline Ep. 5",
+        "Their Camera Says You're Not Alive"
+      ],
+      "description": "Hale and Wren stay to keep the bell. You and Radar take the lifeboat to the Spire: forty floors, every window lit, and a ring of lamps that keeps the water gold.\n\nThen the guards point a thermal camera at you. Hale is warm. Radar is warm. You are the same temperature as the water.\n\nVane, the voice on the radio, explains why he turned the light off on \"the other one\". And then he shows you a recording from the Harbor Cafe, three years ago.\n\nWhy did you walk in? Tell us your theory in the comments.\n\nPreviously: Episode 4, Someone Rings The Bell Every Midnight. Next: Episode 6, The Harbor.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "thermal camera",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "plot twist animation",
+        "the waterline",
+        "stickman series"
+      ],
+      "pinned_comment": "Vane says the ones who come back walk into the water one night and take someone with them. But the water went DOWN when you rang the bell. Who's right?",
+      "branch": "q/wl-ep05",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep06",
+      "series": "the-waterline",
+      "ep": 6,
+      "title": "The Girl In The Yellow Raincoat",
+      "alt_titles": [
+        "The Harbor | The Waterline Ep. 6",
+        "The Water Parted For Him"
+      ],
+      "description": "The Harbor Cafe recording shows why you walked into the water three years ago: a seven-year-old girl in a yellow raincoat, running after a puppy named Radar.\n\nHer name was Lily. Her father owns the Spire.\n\nNow June's harbor camera has found something warm in the middle of a thousand cold shapes, out at the old gate house, and you have two hours before midnight puts its roof under water.\n\nRule eight: they make way for you.\n\nWhat is she guarding? Tell us your theory in the comments.\n\nPreviously: Episode 5, The Tower Kept The Light For Itself. Next: Episode 7, Lily.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "yellow raincoat",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "plot twist animation",
+        "the waterline",
+        "stickman series"
+      ],
+      "pinned_comment": "Lily's hand is on the gate's manual lever. Is she holding it closed, or trying to open it?",
+      "branch": "q/wl-ep06",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep07",
+      "series": "the-waterline",
+      "ep": 7,
+      "title": "She Held The Gate For Three Years",
+      "alt_titles": [
+        "Lily | The Waterline Ep. 7",
+        "A Seven-Year-Old Held Back The Sea"
+      ],
+      "description": "Lily has been standing in the flooded gate house for three years, holding the sluice lever with both hands. Six nights ago she let go for one second.\n\nNow her father is on the radio from the boat outside, Wren is in the clock tower waiting to ring, Hale is counting, and the room goes under water at midnight. The gate only seals on the twelfth bell, and the lever won't move.\n\nWould you let them help? Tell us in the comments.\n\nPreviously: Episode 6, The Girl In The Yellow Raincoat. Next: the finale, Episode 8, The Twelfth Bell.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "emotional animation",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "plot twist animation",
+        "the waterline",
+        "stickman series"
+      ],
+      "pinned_comment": "Lily says the ones in the water aren't bad, just cold. Now their hands are on the lever. What happens on the twelfth bell?",
+      "branch": "q/wl-ep07",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep08",
+      "series": "the-waterline",
+      "ep": 8,
+      "title": "The Gate Closes On The Twelfth Bell",
+      "alt_titles": [
+        "The Twelfth Bell | The Waterline Season Finale",
+        "What Happens When The Water Goes Down?"
+      ],
+      "description": "Twelve rings. One lever. Hundreds of cold hands in the water pulling with you and Lily.\n\nThe Harbor Gate closes, the water finally goes down, and Lily starts to warm up in her father's arms. But June's thermal camera still reads eleven degrees for you, and the water still knows your name.\n\nSeason 1 finale. Thank you for watching all eight nights. What did you think of the ending? Tell us in the comments.\n\nPreviously: Episode 7, She Held The Gate For Three Years. Season 2: Port Hollow.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "flood survival",
+        "season finale animation",
+        "emotional animation",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "plot twist animation",
+        "the waterline",
+        "stickman series"
+      ],
+      "pinned_comment": "Season 1 is done. A new city, a new bell, a second gate. Who should we meet first in Port Hollow?",
+      "branch": "q/wl-ep08",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep09",
+      "series": "the-waterline",
+      "ep": 9,
+      "title": "The Fog Came Over The Dam",
+      "alt_titles": [
+        "Port Hollow | The Waterline Season 2",
+        "In This Town, The Fog Is Water Too"
+      ],
+      "description": "Three days after the harbor gate closed, a voice on Hale's radio asks for help: Port Hollow, a valley town under a huge dam built by the same company.\n\nYou, June and Radar go up the river. The eyes don't make way for you here. Every night at eleven, fog pours over the dam, and the fog has its own rules.\n\nWould you have kept Radar quiet? Tell us in the comments.\n\nSeason 1 recap: Episodes 1 to 8 in the playlist. Next: Episode 10, The Dam.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "fog horror animation",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 2",
+        "stickman series"
+      ],
+      "pinned_comment": "Port Hollow rules so far: fog is water too, light doesn't work in the fog, don't make a sound. What do you think rule 4 is?",
+      "branch": "q/wl-ep09",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep10",
+      "series": "the-waterline",
+      "ep": 10,
+      "title": "Someone Rings The Bell From The Dam",
+      "alt_titles": [
+        "The Dam | The Waterline Season 2",
+        "There's A Bell Under This Lake"
+      ],
+      "description": "Radar's paw prints lead up four hundred steps to the top of the Port Hollow dam. Behind it: a black lake, and the steeple of Old Hollow, the village the dam drowned thirty years ago.\n\nIn the control house, Tobias finally finds out what happened to Nell. Every midnight she rings the church bell down the old signal cable. And every midnight, something under the lake rings back.\n\nShould Nell leave the control house? Tell us in the comments.\n\nPreviously: Episode 9, The Fog Came Over The Dam. Next: Episode 11, Old Hollow.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "dam disaster animation",
+        "drowned village",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 2"
+      ],
+      "pinned_comment": "Port Hollow rule 4: they want the valley back. Who do you think is ringing the bell under the lake?",
+      "branch": "q/wl-ep10",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep11",
+      "series": "the-waterline",
+      "ep": 11,
+      "title": "I Walked Into The Lake To Find Who Rings The Bell",
+      "alt_titles": [
+        "Old Hollow | The Waterline Season 2",
+        "There's A Whole Town Under This Lake"
+      ],
+      "description": "The reservoir is at 99 percent. One more night, maybe two. Somebody has to walk down the old road into the lake and ask the drowned village of Old Hollow what it wants. You're the only one the water can't hurt.\n\nAt the bottom: street lamps, a bus stop, faces in every window, and an old woman in a shawl still holding the bell rope.\n\nWould you have walked straight at the big one? Tell us in the comments.\n\nPreviously: Episode 10, Someone Rings The Bell From The Dam. Next: Episode 12, Gate Three.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "underwater town",
+        "drowned village animation",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 2"
+      ],
+      "pinned_comment": "Port Hollow rule 5: they remember who they were. Who do you think lives in the house on the island?",
+      "branch": "q/wl-ep11",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep12",
+      "series": "the-waterline",
+      "ep": 12,
+      "title": "The Man Who Drowned A Village",
+      "alt_titles": [
+        "Gate Three | The Waterline Season 2 Finale",
+        "He Read All 200 Names Out Loud"
+      ],
+      "description": "Midnight, three things at once: you open the bottom outlet under the lake, Nell rings the bell, and Vane brings his father, the man who signed the letter that drowned Old Hollow, to the top of the dam.\n\nSeason 2 finale. Thank you for watching. Did Edmund deserve forgiveness? Tell us in the comments.\n\nPreviously: Episode 11, I Walked Into The Lake To Find Who Rings The Bell. Season 3: The First Gate.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "season finale animation",
+        "drowned village",
+        "emotional animation",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 2"
+      ],
+      "pinned_comment": "Season 2 is done. Gate one is under the sea, and it stopped answering. Where do you think it is?",
+      "branch": "q/wl-ep12",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep13",
+      "series": "the-waterline",
+      "ep": 13,
+      "title": "The Town Below The Sea",
+      "alt_titles": [
+        "Saltmarsh | The Waterline Season 3",
+        "Something Knocks On This Sea Wall Every High Tide"
+      ],
+      "description": "Saltmarsh is a town below sea level, behind a wall. At high tide the sea is four metres higher than the roofs. For a month, something has been knocking on the other side of that wall, and the lighthouse has been dark.\n\nEdmund Vane built gate one fifty years ago. Now he has to tell his son what it really is.\n\nWhat do you think rises out of the sea? Tell us in the comments.\n\nPreviously: Episode 12, The Man Who Drowned A Village (Season 2 finale). Next: Episode 14, The Keeper.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "sea wall",
+        "lighthouse horror animation",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 3"
+      ],
+      "pinned_comment": "Sea rule 1: the lighthouse must not go dark. Sea rule 2: every high tide, they knock. Who's knocking on the lighthouse door?",
+      "branch": "q/wl-ep13",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep14",
+      "series": "the-waterline",
+      "ep": 14,
+      "title": "She Lived In The Sea For Three Weeks",
+      "alt_titles": [
+        "The Keeper | The Waterline Season 3",
+        "The Sea Ones Chose Me"
+      ],
+      "description": "The knock on the lighthouse door is Maren Holt, the keeper, barefoot and soaked after three weeks living in the sea. She tells Edmund what his deal really was, fifty years ago in a storm, and takes you down to see gate one: stone arches on the sea floor, older than anything with a name.\n\nSpring tide is in three nights. And the sea ones have chosen a new keeper.\n\nWould you become the keeper? Tell us in the comments.\n\nPreviously: Episode 13, The Town Below The Sea. Next: Episode 15, Spring Tide.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "lighthouse keeper story",
+        "underwater gate",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 3"
+      ],
+      "pinned_comment": "Sea rule 3: the keeper must listen. Should you say yes, or is there another way?",
+      "branch": "q/wl-ep14",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep15",
+      "series": "the-waterline",
+      "ep": 15,
+      "title": "Forty-One Towns Got The Same Radio Call",
+      "alt_titles": [
+        "Spring Tide | The Waterline Season 3",
+        "I Stood In The Gap Under The Sea"
+      ],
+      "description": "Maren's idea: the light was never for the sea ones to see. It tells them someone is listening. One keeper was never enough, so Vane radios forty-one towns and asks every one of them to stand on their sea wall with a light at midnight on the spring tide.\n\nAnd until the lights come on, someone has to stand in the gaps under the sea.\n\nWould your town show up? Tell us in the comments.\n\nPreviously: Episode 14, She Lived In The Sea For Three Weeks. Next: the Season 3 finale, Episode 16, Forty-One Lights.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "spring tide",
+        "sea wall",
+        "survival story animated",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 3"
+      ],
+      "pinned_comment": "38 towns said yes. Three never answered. What do you think happened to them?",
+      "branch": "q/wl-ep15",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep16",
+      "series": "the-waterline",
+      "ep": 16,
+      "title": "Every Town On The Coast Turned On A Light",
+      "alt_titles": [
+        "Forty-One Lights | The Waterline Season 3 Finale",
+        "The Whole Coast Showed Up"
+      ],
+      "description": "Midnight on the spring tide. You're standing in an empty arch under the sea, eleven degrees, with the tide's eyes beside you, and the coast above is still dark. Then, one by one, the towns come.\n\nSeason 3 finale. Thank you for watching all sixteen episodes. Which light was your favourite? Tell us in the comments.\n\nPreviously: Episode 15, Forty-One Towns Got The Same Radio Call. Season 4: Marrow Sound.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "season finale animation",
+        "emotional animation",
+        "lighthouse story",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 3"
+      ],
+      "pinned_comment": "Season 3 is done. Marrow Sound went under forty years ago. So who's on the radio?",
+      "branch": "q/wl-ep16",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep17",
+      "series": "the-waterline",
+      "ep": 17,
+      "title": "A Town Comes Out Of The Mud Every Low Tide",
+      "alt_titles": [
+        "Marrow Sound | The Waterline Season 4",
+        "The Radio Station Under The Sea Is Still On Air"
+      ],
+      "description": "Two months after the spring tide, you're warm, you have a kitchen, and Lily comes for breakfast. But every night, the radio plays a cheerful voice from Marrow Sound, a town that went under forty years ago. Hale knows the voice. It's his little brother.\n\nOn the lowest tide in forty years, the town comes back out of the mud for two hours.\n\nWould you have stayed for one song? Tell us in the comments.\n\nPreviously: Season 3 finale, Every Town On The Coast Turned On A Light. Next: Episode 18, Low Water.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "drowned town",
+        "low tide",
+        "radio horror animation",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 4"
+      ],
+      "pinned_comment": "Marrow rule 1: be off the mud before the tide turns. Should Hale stay for one song?",
+      "branch": "q/wl-ep17",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep18",
+      "series": "the-waterline",
+      "ep": 18,
+      "title": "He Stayed On Air While The Sea Came Back",
+      "alt_titles": [
+        "Low Water | The Waterline Season 4",
+        "Two Brothers Read The Names Of A Drowned Town"
+      ],
+      "description": "The tide has turned on Marrow Sound and the sea is running back across the flats. Hale won't leave the microphone until he has read the names with his brother, Ray, one last time.\n\nAnd you're thirty-seven degrees now. The sea can drown you again.\n\nWould you have given Hale his five minutes? Tell us in the comments.\n\nPreviously: Episode 17, A Town Comes Out Of The Mud Every Low Tide. Next: Episode 19, The Waiting Towns.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "drowned town",
+        "radio station",
+        "radio horror animation",
+        "emotional animation",
+        "stick figure animation",
+        "dark survival story",
+        "the waterline season 4"
+      ],
+      "pinned_comment": "Three, then two: they're not drowned, they're waiting. What are the other two towns waiting for?",
+      "branch": "q/wl-ep18",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep19",
+      "series": "the-waterline",
+      "ep": 19,
+      "title": "I Dived Into A Drowned Town To Find Its Names",
+      "alt_titles": [
+        "Fenwick | The Waterline Season 4",
+        "The Sea Ones Were Guarding A Book"
+      ],
+      "description": "Ray's code means the dark towns are waiting. Hale thinks they're waiting for someone to read their names, the way Ray read Marrow Sound's for forty years. So for the first time you dive like an ordinary person, with a mask and thirty minutes of air, into drowned Fenwick to bring back its register.\n\nThe sea ones are standing in the street. Maren knows why.\n\nWould you have taken the register? Tell us in the comments.\n\nPreviously: Episode 18, He Stayed On Air While The Sea Came Back. Next: the Season 4 finale, Episode 20, Names Night.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "underwater town",
+        "diving story",
+        "drowned town",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline season 4"
+      ],
+      "pinned_comment": "Saint Bride's never flooded, but everyone on it stopped answering forty years ago. Who's sending three-then-two?",
+      "branch": "q/wl-ep19",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep20",
+      "series": "the-waterline",
+      "ep": 20,
+      "title": "The Whole Coast Read The Names Of The Drowned",
+      "alt_titles": [
+        "Names Night | The Waterline Series Finale",
+        "She Kept The Light On For 40 Years"
+      ],
+      "description": "Saint Bride's never flooded. On the night of the storm, every boat on the island went out to rescue Marrow Sound and Fenwick, and none came back. One little girl stayed home, and for forty years she kept the lighthouse on and sent three-then-two into the dark.\n\nThen the whole coast lit its walls for Names Night, and every name was read.\n\nSeries finale. Thank you for watching all twenty episodes. Which name would you read? Tell us in the comments.\n\nPreviously: Episode 19, I Dived Into A Drowned Town To Find Its Names.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "what if animation",
+        "series finale animation",
+        "emotional animation",
+        "lighthouse story",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "the waterline"
+      ],
+      "pinned_comment": "Thank you for twenty episodes. Who should get their own story next?",
+      "branch": "q/wl-ep20",
+      "status": "ready",
+      "thumb": "thumbnail.png"
+    },
+    {
+      "id": "wl-ep21",
+      "series": "the-waterline",
+      "ep": 21,
+      "title": "This Town Is Drowning In Water Nobody Can See",
+      "alt_titles": [
+        "The Flood Nobody Can See",
+        "Below The Line Is Water | The Waterline Season 5"
+      ],
+      "description": "There is no water in Dryden. It hasn't rained in two hundred days. But every wall in town has a wet line on it, and below the line, things float.\n\nJune's mother won't leave her kitchen. June's depth gauge says the kitchen is 1.4 metres deep.\n\nWould you have crossed the ladder? Tell us in the comments.\n\nThe Waterline, Season 5, Episode 1.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "the waterline",
+        "invisible flood",
+        "flood survival story",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "what if animation",
+        "the waterline season 5"
+      ],
+      "pinned_comment": "Rosa trusts her eyes. June trusts her gauge. Who would you trust when the line reaches the top of the hill?",
+      "branch": "q/wl-ep21",
+      "thumb": "thumbnail.png",
+      "status": "ready"
+    },
+    {
+      "id": "wl-ep22",
+      "series": "the-waterline",
+      "ep": 22,
+      "title": "600 People Built An Island In One Night",
+      "alt_titles": [
+        "The Water Rises Ten Centimetres An Hour",
+        "Top Water Level | The Waterline Season 5"
+      ],
+      "description": "At midnight, the invisible lake reached the top of the hill. Six hundred people had nowhere higher to go.\n\nSo they built somewhere. Out of the summer fair, one table at a time, before the water reached their waists.\n\nWould you have reached in for Teo? Tell us in the comments.\n\nThe Waterline, Season 5, Episode 2.\n\n#stickman #animation #thewaterline",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "the waterline",
+        "invisible flood",
+        "flood survival story",
+        "stick figure animation",
+        "dark survival story",
+        "animated mystery",
+        "what if animation",
+        "the waterline season 5",
+        "build an island"
+      ],
+      "pinned_comment": "The bandstand stayed dry because it isn't on the 50-year-old plan. Who do you think switched on the lamp in the drowned town hall?",
+      "branch": "q/wl-ep22",
+      "thumb": "thumbnail.png",
+      "status": "ready"
+    }
+  ]
 }
