@@ -1,69 +1,279 @@
 {
- "series": "the-rounds",
- "name": "THE ROUNDS",
- "slot": "15:00 America/New_York",
- "playlist_id": "PLVhKP7UE59xc",
- "last_uploaded_video_id": "W9tYPzmYR1w",
- "items": [
-  {
-   "id": "tr-ep01",
-   "series": "the-rounds",
-   "ep": 1,
-   "title": "Round 13: Only One Can Leave",
-   "alt_titles": [
-    "100 Stickmen. One Door. Only One Leaves.",
-    "The Winners Don't Go Home"
-   ],
-   "description": "A hundred stickmen wake up in a stone arena with one door. The rule is simple: only one can leave. Ash promised his little sister he'd come home. Then he finds out what happens to the winners.\n\nWould you have walked through the door? Tell us in the comments.\n\nTHE ROUNDS is a serialized stickman survival series. Every round has one deadly rule. Watch in order.\nNext: Round 14, Fifty Lanterns.\n\n#stickman #animation #therounds",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "survival game story",
-    "only one can leave",
-    "the rounds",
-    "round 13",
-    "stick figure animation",
-    "dark survival story",
-    "stickman series",
-    "animated story"
-   ],
-   "pinned_comment": "Only one can leave. Who would YOU have trusted: Rook, Mara or Bull?",
-   "branch": "q/tr-ep01",
-   "status": "uploaded",
-   "thumb": "thumbnail.jpg",
-   "video_id": "W9tYPzmYR1w",
-   "url": "https://youtu.be/W9tYPzmYR1w",
-   "uploaded_at": "2026-11-30T18:03:00Z"
-  },
-  {
-   "id": "tr-ep02",
-   "series": "the-rounds",
-   "ep": 2,
-   "title": "Round 14: Fifty Lanterns, A Hundred Players",
-   "alt_titles": [
-    "50 Lanterns. 100 People. No Sharing.",
-    "The Fog Turns You Into a Guard Without a Light",
-    "He Escaped Round 13. Then They Took His Sister."
-   ],
-   "description": "One night after Round 13, a golden light switches on over a hill. Ash, Rook, Mara and Bull walk toward it to warn whoever is inside. They step over the rim, and the counter hits 100.\n\nThe rules of Round 14: fifty lanterns, a hundred people, and a tide of golden fog climbing the hill. Hold a lantern when the fog passes and you stay yourself. Get caught alone and your eyes turn red. And the Host is very clear: lanterns cannot be shared.\n\nThen Ash hears a whistle call that only one person in the world knows.\n\nWould you have shared your lantern? Tell us in the comments.\n\nNew episode of The Rounds every day. Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
-   "tags": [
-    "stickman animation",
-    "stickman story",
-    "survival game story",
-    "stickman survival game",
-    "only one can leave",
-    "the rounds",
-    "round 14",
-    "lantern survival",
-    "stick figure animation",
-    "animated short",
-    "dark survival story",
-    "stickman series"
-   ],
-   "pinned_comment": "The Host said lanterns can't be shared, and Rook counted it differently. Did you catch the two clues that Pip was in the ring before Ash found her?",
-   "branch": "q/tr-ep02",
-   "status": "ready",
-   "thumb": "thumbnail.jpg"
-  }
- ]
+  "series": "the-rounds",
+  "name": "THE ROUNDS",
+  "slot": "15:00 America/New_York",
+  "playlist_id": "PLVhKP7UE59xc",
+  "last_uploaded_video_id": "W9tYPzmYR1w",
+  "items": [
+    {
+      "id": "tr-ep01",
+      "series": "the-rounds",
+      "ep": 1,
+      "title": "Round 13: Only One Can Leave",
+      "alt_titles": [
+        "100 Stickmen. One Door. Only One Leaves.",
+        "The Winners Don't Go Home"
+      ],
+      "description": "A hundred stickmen wake up in a stone arena with one door. The rule is simple: only one can leave. Ash promised his little sister he'd come home. Then he finds out what happens to the winners.\n\nWould you have walked through the door? Tell us in the comments.\n\nTHE ROUNDS is a serialized stickman survival series. Every round has one deadly rule. Watch in order.\nNext: Round 14, Fifty Lanterns.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "only one can leave",
+        "the rounds",
+        "round 13",
+        "stick figure animation",
+        "dark survival story",
+        "stickman series",
+        "animated story"
+      ],
+      "pinned_comment": "Only one can leave. Who would YOU have trusted: Rook, Mara or Bull?",
+      "branch": "q/tr-ep01",
+      "status": "uploaded",
+      "thumb": "thumbnail.jpg",
+      "video_id": "W9tYPzmYR1w",
+      "url": "https://youtu.be/W9tYPzmYR1w",
+      "uploaded_at": "2026-11-30T18:03:00Z"
+    },
+    {
+      "id": "tr-ep02",
+      "series": "the-rounds",
+      "ep": 2,
+      "title": "Round 14: Fifty Lanterns, A Hundred Players",
+      "alt_titles": [
+        "50 Lanterns. 100 People. No Sharing.",
+        "The Fog Turns You Into a Guard Without a Light",
+        "He Escaped Round 13. Then They Took His Sister."
+      ],
+      "description": "One night after Round 13, a golden light switches on over a hill. Ash, Rook, Mara and Bull walk toward it to warn whoever is inside. They step over the rim, and the counter hits 100.\n\nThe rules of Round 14: fifty lanterns, a hundred people, and a tide of golden fog climbing the hill. Hold a lantern when the fog passes and you stay yourself. Get caught alone and your eyes turn red. And the Host is very clear: lanterns cannot be shared.\n\nThen Ash hears a whistle call that only one person in the world knows.\n\nWould you have shared your lantern? Tell us in the comments.\n\nNew episode of The Rounds every day. Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "stickman survival game",
+        "only one can leave",
+        "the rounds",
+        "round 14",
+        "lantern survival",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "The Host said lanterns can't be shared, and Rook counted it differently. Did you catch the two clues that Pip was in the ring before Ash found her?",
+      "branch": "q/tr-ep02",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep03",
+      "series": "the-rounds",
+      "ep": 3,
+      "title": "Round 15: Do Not Answer | The Rounds Ep. 3",
+      "alt_titles": [
+        "One Player. Fifteen Arches. Don't Answer the Voices.",
+        "The Tunnel Used His Little Sister's Voice. He Didn't Answer.",
+        "He Reached the End of Round 15 and Found an Empty Chair"
+      ],
+      "description": "Round 15 has only one player, and the Host built it for Ash.\n\nAt the foot of the hill, stairs lead down into a tunnel of fifteen arches. The gate slams shut behind him, and his friends are stuck outside. The rule is simple. Voices will call to you. Answer one, and you stay down here.\n\nFirst the voices belong to strangers. Then they sound like Rook, Bull and Mara. Then they sound like Pip, and she knows the whistle call.\n\nAt the end of the tunnel is a red room with a single chair, and a plate on its back with one word: HOST.\n\nWould you have answered? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 15",
+        "do not answer",
+        "voices in the tunnel",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "The fake Pip whistled long then short. The real one whistled short then long. Did you also catch the Host's voice turning into Ash's own voice at arch eleven? And how many sets of initials were carved on the wall? Count them and you'll know how big Round 16 is going to be. Which voice would have tricked you?",
+      "branch": "q/tr-ep03",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep04",
+      "series": "the-rounds",
+      "ep": 4,
+      "title": "Round 16: One Name Per Door | The Rounds Ep. 4",
+      "alt_titles": [
+        "1000 Players. 100 Doors. Each Door Opens for One Name.",
+        "The Host Locked Our Whole Street Inside Their Houses",
+        "He Had One Word to Save His Sister. It Wasn't Her Name."
+      ],
+      "description": "The chair on the hill crackles: \"That was one chair, Ash.\" Across the valley, fourteen gold beams switch on over the town where Ash and Pip grew up, and a giant lens opens on the tallest tower.\n\nRound Sixteen has one thousand players: everyone on their street, locked in their own houses, staring at nothing. The Host borrowed their names.\n\nThe rule: every door opens for one name. Say the right name and that person walks out. Say a wrong one and the door locks until dawn. One name per door. A hundred doors, a thousand people, nine minutes until sunrise.\n\nThen an old man who walks out of door number fourteen hasn't said a name yet.\n\nAnd when the last locked door is the tower, and the one inside is Pip, Ash finds out the Host built the final door for him.\n\nWhat name would you call to get someone you love out? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 16",
+        "one name per door",
+        "locked town",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "The Host told us twice before the end: \"Names are funny things. Mine wore off years ago.\" And the tower was the only door on Wren Street with a blank plate. The one name Ash needed was never a name at all: short, long. \"I'm here. Where are you?\" Did you catch the clue about who taught Rook to count? Who on your street would you call first?",
+      "branch": "q/tr-ep04",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep05",
+      "series": "the-rounds",
+      "ep": 5,
+      "title": "Round 17: Seventeen Pillars | The Rounds Ep. 5",
+      "alt_titles": [
+        "100 Players. 17 Pillars. When the Bell Stops, Get Off the Floor.",
+        "The Host of This Round Was His Missing Sister",
+        "Everyone Who Fell Was Never Supposed to Come Back"
+      ],
+      "description": "A new ring rises out of the valley: seventeen stone pillars around a bell. The Host says it's short five players, and if the five don't come, it takes five from their street.\n\nThe rule sounds simple. When the bell stops, stand on a pillar. One player per pillar. A hundred people, seventeen pillars, and the floor drops away under everyone else.\n\nBut someone is counting the bell out loud, and Rook knows that voice. \"One, two, breathe.\" That's how his big sister taught him to count. She walked into the very first ring when he was eight.\n\nThen Pip gives her pillar to a little boy, and the floor takes her too.\n\nWhat's under the floor? And why did nobody ever hit the bottom?\n\nWho would you send to sit in the chair? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 17",
+        "seventeen pillars",
+        "musical chairs survival",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "The clues were there from the first minute. The Host asked Rook if he \"still\" counts when he's scared. The counting voice said \"breathe\" between two and three. Pillar seventeen had R.V. carved on it, the same initials as the newest Host in the Round 15 tunnel. And nobody who fell ever made a sound when they landed. Which clue gave it away for you? And who are you sending to Round 18?",
+      "branch": "q/tr-ep05",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep06",
+      "series": "the-rounds",
+      "ep": 6,
+      "title": "Round 18: One of Five | The Rounds Ep. 6",
+      "alt_titles": [
+        "5 Players. 1 Chair. Someone Has to Sit by Dawn.",
+        "The Chair Shows You What You Want So You'll Sit In It",
+        "We Carried Her Up a Pipe. Chair and All."
+      ],
+      "description": "Rae broke her ring to save everyone in Round 17, and now the Host wants a replacement. A single beam stands over the valley ring. Under it: one empty chair with a blank brass plate.\n\nThe rule: a broken ring needs a Host in the centre chair by dawn. One of the five has to sit. If the chair is empty at sunrise, Ring Seventeen closes for good, with Rook's sister Rae still sealed underneath it.\n\nBull volunteers. Mara volunteers. Rook volunteers. Ash says nobody.\n\nBut the chair's lens shows each of them exactly what they want. And the cable under it doesn't run down to Rae's ring. It runs east.\n\nWho would you send to sit? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 18",
+        "one of five",
+        "empty chair",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "Two clues before the twist: the chair's cable was the only wire in the ring that didn't run down to the Under, and the Host told Ash, \"I've been sitting a long time. You have no idea how long.\" The rule only ever said \"a Host in the centre chair.\" It never said a new one. Who caught the loophole before Rook did? And who would you bring to the first chair?",
+      "branch": "q/tr-ep06",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep07",
+      "series": "the-rounds",
+      "ep": 7,
+      "title": "Round 19: No Rules | The Rounds Ep. 7",
+      "alt_titles": [
+        "On This Mountain, Whatever You Say Out Loud Becomes True",
+        "The First Round Ever Started With One Scared Sentence",
+        "No Rules, No Timer, No Lens. Just Don't Say the Wrong Thing."
+      ],
+      "description": "The cable from the empty chair leads the six east, up a mountain road of stone steps. Halfway up, a plate: Round Nineteen. A counter: six. No rule card. No timer. No lens.\n\n\"No rules this time,\" says the Host. \"Up here, there's only what you say.\"\n\nPip jokes \"left, obviously,\" and the right-hand stair falls into the mist. Rook says \"there's a bridge here,\" and one grows out of the cliff. On this mountain, words become rules. Which is great, until somebody gets tired and scared and says the wrong thing.\n\nThen the Host starts talking too.\n\nAt the top waits the very first ring, ninety-nine grey statues all running for one door, and a sentence carved above it that every player in the Rounds has heard.\n\nWhat would you say if your words came true? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 19",
+        "no rules",
+        "words come true",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "\"Only one can leave\" was the title of Episode 1, and it turns out it was never a rule anyone wrote. It was one scared sentence, said once, on a mountain where words come true. Did you spot why Ash whistled instead of talking? And what's the one sentence you'd say from the first chair?",
+      "branch": "q/tr-ep07",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep08",
+      "series": "the-rounds",
+      "ep": 8,
+      "title": "Round 20: The First Chair | The Rounds Ep. 8",
+      "alt_titles": [
+        "We Finally Met the Host. He Was Waiting for Someone to Come Back.",
+        "Whoever Sits Here Can Change Every Rule. And Never Stand Up Again.",
+        "The Host Forgot His Own Name. My Little Sister Gave It Back."
+      ],
+      "description": "At the end of the mountain hall sits the first chair, and in it, the man who started every round: tiny, grey, white-haired, with faint gold eyes. M.O.\n\nRound Twenty has one rule. Whoever sits in the first chair can out-say anything he ever said. One sentence, any sentence. And they never stand up again.\n\nBull volunteers. Mara volunteers. Rook volunteers. But Ash has noticed something in the old carvings: M.O.'s mouth is open twice. He said something else that day. Something nobody ever answered.\n\nAnd with the door open, the ninety-nine statues outside have started to fade.\n\nWould you sit in the first chair? Tell us in the comments.\n\nNew episode of The Rounds every day. Start with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 20",
+        "the first chair",
+        "host reveal",
+        "stick figure animation",
+        "animated short",
+        "dark survival story",
+        "stickman series"
+      ],
+      "pinned_comment": "Every round since Round 13 was built around one question: would Ash go back? He always did. The Host said in Round 16 that nobody had called him anything for so long it wore off, and in Round 18 that he just wanted someone to take a turn. Moss Oakley finally got both. What do you think Ash's sentence was? The finale answers it.",
+      "branch": "q/tr-ep08",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    },
+    {
+      "id": "tr-ep09",
+      "series": "the-rounds",
+      "ep": 9,
+      "title": "Round 21: The Last Sentence | The Rounds Finale",
+      "alt_titles": [
+        "One Sentence Ended Every Round. Then Someone Had to Come Back for Him.",
+        "Everyone Can Leave, as Long as Somebody Comes Back for Them",
+        "The Final Round: My Little Sister Came Back for Me"
+      ],
+      "description": "Ash is sitting in the first chair, the one you never stand up from. He gets one sentence to out-say the rule that started every round: \"Only one can leave.\"\n\nHe says: everyone can leave, as long as somebody comes back for them.\n\nAll over the country, people start coming back for each other. Bull for the ninety-nine. Rook for his sister. Families for the Wardens. Friends for the fourteen Hosts. One by one, the lenses go dark and the chairs go empty.\n\nAll except one. The rule that holds the first chair was never out-said, and the mountain is coming down.\n\nAsh asked one person to come back for him. She's already running.\n\nWho would you go back for? Tell us in the comments.\n\nThank you for watching The Rounds. Start from the beginning with Episode 1: Round 13, Only One Can Leave.\n\n#stickman #animation #therounds",
+      "tags": [
+        "stickman animation",
+        "stickman story",
+        "survival game story",
+        "what if animation",
+        "the rounds",
+        "round 21",
+        "series finale",
+        "the last sentence",
+        "stick figure animation",
+        "animated short",
+        "siblings story",
+        "plot twist animation"
+      ],
+      "pinned_comment": "The whole series in one line: \"Only one can leave\" became \"everyone can leave, as long as somebody comes back for them.\" The whistle was set up in Episode 4 (one for you, one for your sister, so you'd always find each other), the name rule on Wren Street, \"come back for me\" in Episode 8. Which moment hit hardest for you? And who would you go back for?",
+      "branch": "q/tr-ep09",
+      "status": "ready",
+      "thumb": "thumbnail.jpg"
+    }
+  ]
 }
