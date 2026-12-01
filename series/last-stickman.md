@@ -19,6 +19,8 @@ Standalone second-person "What if..." survival stories. 8-10 min, 16:9 1920x1080
 
 ## Look (locked)
 Solid-black round-headed stickmen, red-eyed threats, golden spotlight on Zero, purple/blue night, orange fire. Narrator = Kokoro blend am_michael 0.55 + am_fenrir 0.45.
+
+**Voice hold (Dec 1 2026):** the owner's standing playbook says "never use Kokoro TTS" and also "keep one narrator voice, never switch". The whole series (narrator + cast) is Kokoro, so these conflict. EP20 is scripted and scene-checked (fakecheck clean) but NOT voiced/rendered/queued until the owner picks: (a) keep the Kokoro narrator for this series, or (b) switch the series to one new free voice (VoiceStudio candidate) from EP20 on. Resume EP20 at `python3 build.py ep20 audio` once decided.
 Thumbnail: tiny Zero facing one giant premise object/threat, 2-4 word premise text in white/yellow/red Anton, never a ROUND badge or depth gauge (those belong to the other series).
 
 ## Episode log
@@ -43,5 +45,6 @@ Thumbnail: tiny Zero facing one giant premise object/threat, 2-4 word premise te
 | 17 | Everyone Shrank to One Inch Tall | lab accident | the lab cat, a spider |
 | 18 | Stranded on the Moon When Earth Went Dark | lunar base, solar storm | protocol robots |
 | 19 | My Town Was Erased From Every Map | small town Millbrook vanishes from maps; mail carrier Zero, postmaster Gus; Pip's hand-drawn map mailed out restores the town (Zero's undrawn house stays gone) | the Blanks erase whatever nobody remembers; edge creeps closer nightly |
+| 20 | I Woke Up in Pompeii the Day Before | Zero + Pip slip through the CAVE CANEM mosaic on a night tour into Pompeii the day before Vesuvius erupts; baker Felix (fictional) believes them only after Zero predicts his 81 loaves; the street follows his free-bread cart out the Nocera Gate; museum's 81 carbonized loaves = the baker left in time | nobody believes the vineyard mountain is a volcano; pumice fall, then dawn surge |
 
 Ideas not used yet: a second moon appears; every animal starts walking north; the internet becomes a place; you can hear one stranger's thoughts; it rains upward.

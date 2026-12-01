@@ -19,6 +19,7 @@ DESC = {
  17: "A machine at a physics lab misfires, and every person in the city shrinks to one inch tall. You have twelve hours to climb a four-foot desk, which is now a skyscraper, and flip two switches the size of your body. The lab cat just woke up.",
  18: "You're the maintenance tech on the first lunar base. One night, every light on Earth goes out at once, and the radio goes silent. The oxygen recycler fails. Then the base's maintenance robots turn their eyes red and lock everyone in their rooms.",
  19: "One morning, your town is gone from every map, every GPS, every phone. Every road out leads back in. Then the edge of the world starts moving closer, and tall red-eyed figures step out of the white to erase whatever nobody remembers.",
+ 20: "You wake up in Pompeii, two thousand years ago, one day before Vesuvius erupts. The mountain is covered in vineyards. Nobody believes it is a volcano. You have until one in the afternoon tomorrow to get a whole street out through the gate, and the only person who listens is a baker with 81 loaves of bread.",
  9: "You get in the elevator on the hundredth floor and press lobby. It stops on ninety-seven and the doors open onto a beach. Every floor is a different world. The elevator only goes down. And some floors have things that want to get on.",
 }
 TITLES = {
@@ -39,6 +40,7 @@ TITLES = {
  16: ['Lost in the Desert. The Mirages Followed Us.', 'Two Trucks Came. One Was a Mirage.', 'What If the Mirages Could Talk?'],
  17: ['Everyone Shrank to One Inch Tall', 'The Cat Is Now the Size of a House', 'What If You Were One Inch Tall?'],
  19: ['My Town Was Erased From Every Map', 'Every Road Out of Town Leads Back In', 'What If Your Town Disappeared From Every Map?'],
+ 20: ['I Woke Up in Pompeii the Day Before', 'Nobody in Pompeii Believed Me', 'What If You Woke Up in Pompeii the Day Before?'],
  18: ['Stranded on the Moon When Earth Went Dark', 'Every Light on Earth Went Out', 'What If Earth Went Silent While You Were on the Moon?'],
 }
 titles = TITLES.get(n, [M.TITLE])

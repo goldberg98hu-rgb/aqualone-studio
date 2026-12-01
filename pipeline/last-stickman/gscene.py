@@ -188,6 +188,115 @@ def post_office(c, t, tod="day"):
     rrect(c, 0, 700, W, 130, 4, (.35, .25, .18) if tod != "night" else (.15, .11, .1)); line(c, [(0, 700), (W, 700)], 12, (.45, .33, .22) if tod != "night" else (.2, .15, .12))
     text(c, "U.S. POST OFFICE  -  MILLBROOK", 1400, 90, 40, (.95, .85, .55), 6)
 
+def vesuvius(c, x, ground, plume, t, tod):  # twin-humped mountain; plume 0..1 grows the eruption column + umbrella cloud
+    dk = tod in ("night", "dusk", "red")
+    c.save(); c.translate(x, ground); c.scale(1.25, 1.55); c.translate(-x, -ground)
+    c.move_to(x - 900, ground); c.curve_to(x - 500, ground - 200, x - 260, ground - 420, x - 120, ground - 440)
+    c.line_to(x + 60, ground - 430); c.curve_to(x + 180, ground - 400, x + 260, ground - 360, x + 330, ground - 330)
+    c.curve_to(x + 500, ground - 250, x + 700, ground - 120, x + 950, ground); c.close_path()
+    rgb(c, (.16, .13, .18) if dk else (.36, .42, .3)); c.fill()
+    if not dk:  # vineyard rows on the slopes
+        for k in range(9): line(c, [(x - 640 + k * 150, ground - 30), (x - 560 + k * 140, ground - 150 + abs(k - 4) * 20)], 5, (.28, .36, .22), .7)
+    c.restore()
+    if plume <= 0: return
+    top = lerp(ground - 680, 40, plume); cx = x - 120
+    for i in range(26):  # column
+        f = i / 25; y = lerp(ground - 670, top + 120, f); r = 50 + 90 * f + 20 * math.sin(t * 2 + i)
+        circle(c, cx + math.sin(i * 1.3 + t) * 20 * f, y, r, mixc((.62, .5, .45), (.42, .4, .42), f), .95)
+    for i in range(14):  # umbrella-pine top
+        a_ = i / 13; circle(c, cx + (a_ - .5) * 1100 * plume + math.sin(t + i) * 15, top + 60 + 40 * math.sin(i * 2.1), 140 * plume + 40, (.38, .36, .38), .95)
+    glow(c, cx, ground - 670, 260, ORANGE, .5 * plume)
+
+ASHC = (.62, .6, .58)
+def roman_street(c, t, camx, tod, ground=820, ruin=False, ash=0.0, forum=False, outside=False, gate=None):
+    if forum:  # colonnade with a temple front
+        for i in range(12):
+            x = ((i * 190 - camx * .8) % 2400) - 200; h = 520 if not ruin else 300 + 200 * hsh(i, 61)
+            c.rectangle(x, ground - h, 46, h); rgb(c, (.86, .82, .72) if not tod in ("night", "red") else (.3, .27, .3)); c.fill()
+            if not ruin: c.rectangle(x - 14, ground - h - 26, 74, 26); c.fill()
+        if not ruin: c.rectangle(-50, ground - 546, W + 100, 34); rgb(c, (.8, .75, .65) if tod not in ("night", "red") else (.26, .23, .27)); c.fill()
+    elif outside:  # road out of town, tombs and cypress trees
+        for i in range(8):
+            x = ((i * 330 - camx) % 2640) - 300; h = 140 + 80 * hsh(i, 62)
+            rrect(c, x, ground - h, 150, h, 6, (.78, .74, .66) if tod == "day" else (.22, .2, .25))
+            c.move_to(x + 220, ground); c.curve_to(x + 190, ground - 200, x + 235, ground - 320, x + 245, ground - 340); c.curve_to(x + 255, ground - 320, x + 300, ground - 200, x + 270, ground); c.close_path(); rgb(c, (.12, .22, .12) if tod == "day" else (.05, .08, .07)); c.fill()
+    else:
+        for i in range(14):
+            x = ((i * 300 - camx) % 4200) - 300
+            if not -320 < x < W + 20: continue
+            dk = tod in ("night", "red", "dusk"); h = 300 + 50 * hsh(i, 63)
+            if ruin: h = 180 + 200 * hsh(i, 64)
+            upc = (.86, .78, .6) if not ruin else (.6, .56, .5); loc = (.62, .12, .1) if not ruin else (.45, .3, .28)
+            if dk: upc = mixc(upc, (.05, .03, .08), .65); loc = mixc(loc, (.05, .03, .08), .6)
+            c.rectangle(x, ground - h, 296, h); rgb(c, upc); c.fill(); c.rectangle(x, ground - 150, 296, 150); rgb(c, loc); c.fill()
+            if ruin:  # broken top edge
+                c.move_to(x, ground - h)
+                for k in range(7): c.line_to(x + k * 49, ground - h - 30 * hsh(i, k + 70))
+                c.line_to(x + 296, ground - h); c.close_path(); rgb(c, upc); c.fill()
+            else:
+                c.move_to(x - 16, ground - h); c.line_to(x + 148, ground - h - 50); c.line_to(x + 312, ground - h); c.close_path(); rgb(c, (.62, .28, .18) if not dk else (.2, .1, .1)); c.fill()
+            c.rectangle(x + 110, ground - 220, 76, 220); rgb(c, (.08, .05, .06)); c.fill()  # doorway
+            if not ruin and hsh(i, 65) > .45:  # painted election notice
+                for k in range(3): line(c, [(x + 30, ground - h + 70 + k * 26), (x + 30 + 60 + 140 * hsh(i, k + 80), ground - h + 70 + k * 26)], 9, (.72, .08, .06) if not dk else (.3, .05, .05), .85)
+            if hsh(i, 66) > .6 and not ruin: c.rectangle(x + 20, ground - 240, 26, 240); rgb(c, mixc(upc, WHITE, .3)); c.fill()  # column
+    if gate is not None:  # arched city gate
+        gx = gate - camx; c.rectangle(gx - 260, ground - 520, 520, 520); rgb(c, (.55, .5, .44) if tod == "day" else (.18, .16, .2)); c.fill()
+        c.move_to(gx - 110, ground); c.line_to(gx - 110, ground - 260); c.arc(gx, ground - 260, 110, math.pi, 0); c.line_to(gx + 110, ground); c.close_path(); rgb(c, (.06, .04, .06)); c.fill()
+        for k in range(8): line(c, [(gx - 260, ground - 60 - k * 58), (gx + 260, ground - 60 - k * 58)], 2, (0, 0, 0), .25)
+    # stone road, raised curbs, stepping stones
+    base = {"day": (.5, .48, .46), "dawn": (.4, .34, .36), "dusk": (.25, .18, .22), "night": (.15, .13, .18), "red": (.22, .08, .08)}[tod]
+    c.rectangle(0, ground, W, H - ground); rgb(c, base); c.fill(); c.rectangle(0, ground, W, 28); rgb(c, mixc(base, WHITE, .2)); c.fill()
+    for i in range(40):
+        x = ((i * 113 - camx) % (W + 200)) - 100; y = ground + 50 + (i % 5) * 46
+        line(c, [(x, y), (x + 60, y + 6), (x + 90, y - 10)], 3, (0, 0, 0), .3)
+    if not outside:
+        for k in range(3):
+            sx = ((900 + k * 110 - camx) % 2400) - 200; rrect(c, sx, ground + 110, 80, 50, 18, mixc(base, WHITE, .25))
+    if ash > 0:  # pumice drifts
+        top = ground + 60 - ash * 260; c.move_to(0, H); c.line_to(0, top)
+        for i in range(25): c.line_to(i * 80, top + 14 * math.sin(i * 1.9 + camx * .01))
+        c.line_to(W, H); c.close_path(); rgb(c, ASHC if tod == "day" else (.3, .29, .3)); c.fill()
+
+def pompeii_bg(c, S, t, camx, tod, p):
+    sky(c, tod, 820)
+    pl = S.get("plume", 0); pl = lerp(pl[0], pl[1], ease(p)) if isinstance(pl, tuple) else pl
+    if S.get("dark"): pass
+    vesuvius(c, S.get("mx", 1300) - camx * .08, 820, pl, t, tod)
+    a_ = S.get("ash", 0); a_ = lerp(a_[0], a_[1], ease(p)) if isinstance(a_, tuple) else a_
+    roman_street(c, t, camx, tod, ruin=S.get("ruin", False), ash=a_, forum=S.get("forum", False), outside=S.get("outside", False), gate=S.get("gate"))
+
+def bakery(c, t, tod="day", fire_on=True, loaves=8, ash=0.0):
+    vgrad(c, 0, H, [(0, (.42, .3, .22)), (1, (.26, .18, .14))] if tod == "day" else [(0, (.16, .11, .1)), (1, (.08, .06, .06))])
+    for r in range(9):
+        for k in range(14): rrect(c, k * 140 + (70 if r % 2 else 0) - 40, r * 70, 132, 62, 4, (.5, .26, .18) if tod == "day" else (.2, .11, .09), .5)
+    c.rectangle(0, 820, W, H); rgb(c, (.32, .26, .22) if tod == "day" else (.12, .1, .1)); c.fill()
+    ox = 1350; rrect(c, ox - 260, 340, 520, 480, 30, (.62, .52, .44) if tod == "day" else (.25, .2, .18))  # oven
+    c.move_to(ox - 120, 700); c.arc(ox, 700, 120, math.pi, 0); c.close_path(); rgb(c, (.05, .03, .03)); c.fill()
+    if fire_on: fire(c, ox, 700, .8, t); glow(c, ox, 650, 260, ORANGE, .45)
+    for mx in (320, 640):  # hourglass lava-stone mills
+        c.move_to(mx - 110, 820); c.line_to(mx - 40, 640); c.line_to(mx - 110, 460); c.line_to(mx + 110, 460); c.line_to(mx + 40, 640); c.line_to(mx + 110, 820); c.close_path(); rgb(c, (.2, .19, .2)); c.fill()
+        line(c, [(mx - 40, 560), (mx - 170, 560)], 14, (.35, .25, .15))
+    for i in range(loaves):  # round loaves cut in eight on a shelf
+        lx = 860 + (i % 9) * 66 - 380 * (i // 9 % 2) * 0; ly = 250 - (i // 9) * 60
+        circle(c, lx, ly, 26, (.72, .48, .24));
+        for k in range(4): a_ = k * math.pi / 4; line(c, [(lx - math.cos(a_) * 22, ly - math.sin(a_) * 22), (lx + math.cos(a_) * 22, ly + math.sin(a_) * 22)], 2, (.45, .28, .12))
+    if loaves: line(c, [(820, 282), (1460, 282)], 10, (.35, .24, .16))
+    if ash > 0: c.rectangle(0, 820 - ash * 200, W, H); rgb(c, (.32, .3, .3)); c.fill()
+
+def dog(c, x, y, s=1, f=1, t=0, a=1.0):  # small black stick dog
+    c.save(); c.translate(x, y); c.scale(s * f, s)
+    rrect(c, -60, -90, 120, 40, 20, INK, a); circle(c, 72, -110, 26, INK, a); line(c, [(84, -132), (96, -150)], 10, INK, a)
+    for k, lx in enumerate((-46, -20, 30, 52)): line(c, [(lx, -60), (lx + 10 * math.sin(t * 8 + k * 1.6), 0)], 10, INK, a)
+    line(c, [(-58, -84), (-96, -120 + 10 * math.sin(t * 10))], 8, INK, a); circle(c, 80, -114, 4, WHITE, a)
+    c.restore()
+
+def mosaic(c, x, y, w, glow_a=0.0):  # dog-and-chain floor mosaic, words CAVE CANEM
+    rrect(c, x - w / 2, y - w * .32, w, w * .64, 6, (.9, .88, .8))
+    for i in range(int(w // 18)): line(c, [(x - w / 2 + i * 18, y - w * .32), (x - w / 2 + i * 18, y + w * .32)], 1, (0, 0, 0), .15)
+    dog(c, x - w * .08, y + w * .12, w / 520, 1)
+    text(c, "CAVE CANEM", x, y + w * .27, w * .09, INK, 0)
+    if glow_a > 0: glow(c, x, y, w * .8, GOLD, glow_a)
+
 def draw_bg(c, S, u, D, t):
     p = u / D; bg = S.get("bg", "side"); tod = S.get("tod", "night")
     cx = S.get("camx", (0, 0)); camx = lerp(cx[0], cx[1], p) if isinstance(cx, tuple) else cx
@@ -396,6 +505,10 @@ def draw_bg(c, S, u, D, t):
         e = S.get("edge"); e = lerp(e[0], e[1], ease(p)) if isinstance(e, tuple) else e
         town_bg(c, t, camx, tod, gone=S.get("gone", ()), edge=e, lit=S.get("lit", True))
     elif bg == "postoffice": post_office(c, t, tod)
+    elif bg == "pompeii": pompeii_bg(c, S, t, camx, tod, p)  # S: plume, ash (num or tuple), ruin, forum, outside, gate x, mx mountain x
+    elif bg == "bakery":
+        a_ = S.get("ash", 0); a_ = lerp(a_[0], a_[1], ease(p)) if isinstance(a_, tuple) else a_
+        bakery(c, t, tod, S.get("fire", True), S.get("loaves", 9), a_)
     elif bg == "interior":
         vgrad(c, 0, H, [(0, (.18, .15, .2)), (1, (.1, .08, .12))]); c.rectangle(0, 820, W, H); rgb(c, (.12, .1, .12)); c.fill()
         for k in range(3): rrect(c, 200 + k * 600, 200, 360, 300, 10, (.3, .35, .5) if tod != "night" else (.08, .08, .16))
@@ -478,6 +591,23 @@ def gscene(c, u, D, t, S):
             elif pr[0] == "sign": town_sign(c, pr[1], pr[2] if len(pr) > 2 else 820, pr[3] if len(pr) > 3 else "MILLBROOK")
             elif pr[0] == "mailbox":
                 line(c, [(pr[1], 820), (pr[1], 700)], 12, (.2, .2, .22)); rrect(c, pr[1] - 45, 610, 90, 100, 30, (.15, .3, .7)); line(c, [(pr[1] + 45, 640), (pr[1] + 45, 600), (pr[1] + 75, 600)], 6, RED)
+            elif pr[0] == "dog":  # x (or (x0,x1)), y, scale, face
+                x = lerp(pr[1][0], pr[1][1], ease(p)) if isinstance(pr[1], tuple) else pr[1]; dog(c, x, pr[2], pr[3], pr[4] if len(pr) > 4 else 1, t)
+            elif pr[0] == "mosaic":  # x, y, w [, glow (num or (p0,p1))]
+                g_ = pr[4] if len(pr) > 4 else 0
+                if isinstance(g_, tuple): g_ = ease(seg(p, g_[0], g_[1]))
+                mosaic(c, pr[1], pr[2], pr[3], g_)
+            elif pr[0] == "loaf":  # x, y, scale (carbonized if 4th is True)
+                col = (.12, .1, .09) if len(pr) > 4 and pr[4] else (.72, .48, .24); circle(c, pr[1], pr[2], 26 * pr[3], col)
+                for k in range(4): a_ = k * math.pi / 4; line(c, [(pr[1] - math.cos(a_) * 22 * pr[3], pr[2] - math.sin(a_) * 22 * pr[3]), (pr[1] + math.cos(a_) * 22 * pr[3], pr[2] + math.sin(a_) * 22 * pr[3])], 2 * pr[3], (.3, .2, .1))
+            elif pr[0] == "case":  # museum glass case x, y, w, h
+                rrect(c, pr[1], pr[2], pr[3], pr[4], 6, (.6, .8, .9), .18); line(c, [(pr[1], pr[2]), (pr[1] + pr[3], pr[2]), (pr[1] + pr[3], pr[2] + pr[4]), (pr[1], pr[2] + pr[4]), (pr[1], pr[2])], 4, (.7, .85, .95), .6)
+            elif pr[0] == "scratch":  # wall graffiti: stick figure + small one + a loaf, x, y, scale
+                sc = pr[3]; x0, y0 = pr[1], pr[2]; col = (.15, .12, .12)
+                for fx_, hh in ((0, 1), (70, .55)):
+                    circle(c, x0 + fx_ * sc, y0 - 120 * hh * sc, 14 * hh * sc, col, .0); c.arc(x0 + fx_ * sc, y0 - 120 * hh * sc, 14 * hh * sc, 0, 2 * math.pi); c.set_line_width(3 * sc); rgb(c, col); c.stroke()
+                    line(c, [(x0 + fx_ * sc, y0 - 105 * hh * sc), (x0 + fx_ * sc, y0 - 50 * hh * sc)], 3 * sc, col); line(c, [(x0 + fx_ * sc - 20 * hh * sc, y0), (x0 + fx_ * sc, y0 - 50 * hh * sc), (x0 + fx_ * sc + 20 * hh * sc, y0)], 3 * sc, col)
+                c.arc(x0 + 140 * sc, y0 - 40 * sc, 22 * sc, 0, 2 * math.pi); c.set_line_width(3 * sc); rgb(c, col); c.stroke()
             elif pr[0] == "letter":  # x, y (or tuples), scale
                 x = lerp(pr[1][0], pr[1][1], ease(p)) if isinstance(pr[1], tuple) else pr[1]; y = lerp(pr[2][0], pr[2][1], ease(p)) if isinstance(pr[2], tuple) else pr[2]; sc = pr[3]
                 glow(c, x, y, 90 * sc, GOLD, .4); rrect(c, x - 60 * sc, y - 38 * sc, 120 * sc, 76 * sc, 4, (.96, .94, .86)); line(c, [(x - 60 * sc, y - 38 * sc), (x, y + 4 * sc), (x + 60 * sc, y - 38 * sc)], 3 * sc, (.5, .45, .4))
@@ -632,6 +762,10 @@ def gscene(c, u, D, t, S):
             for i in range(140):
                 x = (hsh(i) * W + math.sin(t + i) * 40 + t * 30) % W; y = (hsh(i, 2) * H + t * 120 * (.5 + hsh(i, 3))) % H
                 circle(c, x, y, 2 + 3 * hsh(i, 4), WHITE, .7)
+        if f[0] == "ash":  # falling pumice; f[1] density 0..1
+            for i in range(int(220 * f[1])):
+                x = (hsh(i, 91) * W + math.sin(t * .7 + i) * 30) % W; y = (hsh(i, 92) * H + t * 260 * (.6 + hsh(i, 93))) % H
+                circle(c, x, y, 2 + 5 * hsh(i, 94), (.7, .68, .66) if hsh(i, 95) > .3 else (.35, .33, .33), .85)
         if f[0] == "whiteout": c.set_source_rgba(1, 1, 1, seg(p, f[1], f[2])); c.paint()
         if f[0] == "tint": c.set_source_rgba(*f[1], f[2]); c.paint()
         if f[0] == "blink":  # eyelids close and open around p = f[1]
