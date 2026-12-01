@@ -3,7 +3,7 @@
   "name": "THE ROUNDS",
   "slot": "15:00 America/New_York",
   "playlist_id": "PLVhKP7UE59xc",
-  "last_uploaded_video_id": "W9tYPzmYR1w",
+  "last_uploaded_video_id": "ry7Uizr88BI",
   "items": [
     {
       "id": "tr-ep01",
@@ -62,8 +62,11 @@
       ],
       "pinned_comment": "The Host said lanterns can't be shared, and Rook counted it differently. Did you catch the two clues that Pip was in the ring before Ash found her?",
       "branch": "q/tr-ep02",
-      "status": "ready",
-      "thumb": "thumbnail.jpg"
+      "status": "uploaded",
+      "thumb": "thumbnail.jpg",
+      "video_id": "ry7Uizr88BI",
+      "url": "https://youtu.be/ry7Uizr88BI",
+      "uploaded_at": "2026-12-01T14:04:26Z"
     },
     {
       "id": "tr-ep03",
