@@ -1,0 +1,22 @@
+# Benson Jenckles (YouTube Shorts)
+
+Channel: Benson Jenckles (@bensonjenckles, id UCLBNdTfKNJx6izbN7mCk5KQ). Zapier YouTube app, selected_api `YouTubeV4CLIAPI`, **connection_id 0286a925-67a7-8707-8df5-f27317560371** on every Zapier call. Never use the Aqualone connection (02152f78-...). First call `find_channel` with that connection and confirm the title is "Benson Jenckles"; if not, stop and report.
+Folder: `benson/` (BIBLE.md, QUEUE.json, pipeline/). Upload prefix `q/bj-<YYYYMMDD>-<N>`. category_id 1. Runs daily about 6 AM America/Indiana/Indianapolis.
+
+## Goal
+Views and subscribers without risking monetization. YouTube's July 2026 policy makes channels ineligible for characters in the same situation over and over with the same outcome, templated storylines, generic mass-produced AI templates, and disturbing themes with no cohesive narrative. 5 Shorts a day only if all 5 are visibly different. Quality beats count: if fewer than 5 pass the checks, publish only those that pass.
+
+## First run
+If `benson/` is missing: write BIBLE.md, QUEUE.json and a small Python pipeline (pycairo + numpy + ffmpeg, frames piped raw to ffmpeg, 1080x1920, 30 fps, libx264 -preset veryfast -pix_fmt yuv420p) with a rigged character puppet driven by a JSON beat timeline (pose IDs, backgrounds, props, camera moves, SFX IDs), a pose library and 20+ backgrounds. Before designing Benson, list the channel's existing uploads and keep the existing look and tone. Reuse the pipeline in later runs.
+
+## PART A: publish yesterday's batch
+QUEUE.json holds the private videos from the previous run. Schedule each with the slots (local America/Indiana/Indianapolis): 08:15, 11:45, 15:10, 18:20, 20:50, one Short per slot, never two Shorts of the same format in adjacent slots. A passed slot moves to the next free future slot (or tomorrow's first). If scheduling fails, use the fallbacks in COMMON.md; never publish all five at once. Mark items published in QUEUE.json and the ledger. Empty queue: make today's batch first (PART B steps 1-3), upload private, schedule into today's remaining slots, then do PART B for tomorrow.
+
+## PART B: make tomorrow's batch
+1. Pick 5 different formats. Read the last 7 days of uploads, the ledger and QUEUE.json. Formats: "Can Benson survive...?" challenge; myth test; 15-second fact; mini-serial with a cliffhanger resolved next day; "Benson vs. an everyday object"; what-if; rule-breaking challenge; quick gag with a twist. Each Short has its own setting, problem and ending type (win, partial fail, twist, joke). If setup and ending match anything from the last 7 days, the ledger or the queue, rewrite it. Benson stays one recurring character with stable personality and running gags; supporting characters and places change. At least one Short a batch carries a real checkable fact. Not made for kids.
+2. Make each Short (30-60 s, 9:16). Script as a JSON beat list with ID-based poses, backgrounds and cameras. Hook: frame 1 already has Benson in motion or trouble; no title card, no logo; setup in 1-3 s; one escalation; payoff or twist at the end; loop back to the first frame when it fits. Voice: free Chatterbox Classic on CPU for short lines (cache clips by content hash); if too slow, the FreeTTS connector (`mcp tts`) or Piper. One consistent narrator voice. Word-timed captions burned in with ffmpeg libass (ASS). Simple SFX and a quiet music bed with ducking; only licensed or CC0 sounds; note licenses in the ledger. Check each video with ffprobe (1080x1920, 30-60 s, audio present) and view 4 frames; fix broken frames or cut-off captions.
+3. Package and upload as private. Title 40-60 characters, plain hook, no clickbait the video does not deliver. Description: hook line, one line of context, "Original characters and stories by Benson Jenckles; animation made with custom code and AI-assisted tools.", 2-3 hashtags including #Shorts. 5-8 tags. Not made for kids. No altered/synthetic label needed for clearly animated content. No comments. Upload per COMMON.md. Record id, title, format, ending type and planned slot in QUEUE.json.
+4. Log and clean up. Append premises, formats, endings and URLs to the BIBLE.md ledger (keep 30 days, older rows summarized weekly). Commit and push. Delete mp4s, frames and TTS temp files after upload is confirmed.
+
+## Summary line to end with
+Shorts scheduled today (titles, times); new Shorts uploaded private for tomorrow (and how many dropped by the checks, why); one thing to watch.
