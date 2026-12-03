@@ -1,7 +1,47 @@
 [
-{"branch":"q/bj-20261202-1","title":"A day on Venus is longer than its year #shorts","desc":"Venus spins once every ~243 Earth days but orbits the sun in ~225. Follow Benson for one weird fact a day. #shorts #space #facts","publish_at":"2026-12-02T15:10:00-05:00","status":"ready"},
-{"branch":"q/bj-20261202-2","title":"Goldfish do NOT have a 3 second memory #shorts","desc":"Goldfish remember for months. The 3-second memory is a myth. Follow Benson. #shorts #myth #animals","publish_at":"2026-12-02T18:20:00-05:00","status":"ready"},
-{"branch":"q/bj-20261202-3","title":"Benson vs a banana (it's radioactive) #shorts","desc":"Bananas contain potassium-40. Harmless, but technically radioactive. Follow Benson. #shorts #science #facts","publish_at":"2026-12-02T20:50:00-05:00","status":"ready"},
-{"branch":"q/bj-20261202-4","title":"What if you fell through the Earth? #shorts","desc":"Idealized fall through the planet takes about 42 minutes. Follow Benson. #shorts #whatif #science","publish_at":"2026-12-03T08:15:00-05:00","status":"ready"},
-{"branch":"q/bj-20261202-5","title":"Benson counts to a million #shorts","desc":"Counting to one million at one per second takes about 11.6 days. Follow Benson. #shorts #funny #math","publish_at":"2026-12-03T11:45:00-05:00","status":"ready"}
+ {
+  "branch": "q/bj-20261203-1",
+  "id": "gxqfJzYwv8Q",
+  "title": "Can Benson survive Mars with no space suit? #shorts",
+  "format": "survive challenge",
+  "ending": "fail + joke",
+  "publish_at": "2026-12-03T18:20:00-05:00",
+  "status": "scheduled"
+ },
+ {
+  "branch": "q/bj-20261203-2",
+  "id": "dbh67BLiTRc",
+  "title": "Try to hum while pinching your nose #shorts",
+  "format": "rule-breaking challenge",
+  "ending": "technicality win",
+  "publish_at": "2026-12-03T19:15:00-05:00",
+  "status": "scheduled"
+ },
+ {
+  "branch": "q/bj-20261203-3",
+  "id": "Sz6JuJ9YZiY",
+  "title": "An octopus heart stops when it swims #shorts",
+  "format": "15-second fact",
+  "ending": "twist + joke",
+  "publish_at": "2026-12-03T20:05:00-05:00",
+  "status": "scheduled"
+ },
+ {
+  "branch": "q/bj-20261203-4",
+  "id": "OirCHMzMCfU",
+  "title": "The 5 second rule is a lie (science says) #shorts",
+  "format": "myth gag",
+  "ending": "joke twist",
+  "publish_at": "2026-12-03T20:50:00-05:00",
+  "status": "scheduled"
+ },
+ {
+  "branch": "q/bj-20261203-5",
+  "id": "ynWFefbSh8Q",
+  "title": "Benson tries to fold paper 8 times (Part 1) #shorts",
+  "format": "mini-serial part 1",
+  "ending": "cliffhanger (Part 2 owed: Benson gets a 1.2 km strip, Gallivan 2002 12 folds)",
+  "publish_at": "2026-12-03T21:40:00-05:00",
+  "status": "scheduled"
+ }
 ]

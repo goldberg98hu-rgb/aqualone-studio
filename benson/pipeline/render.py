@@ -7,7 +7,7 @@ from scripts import SCRIPTS
 
 W, H, FPS = 1080, 1920, 30
 FONT = "Anton"
-VOICE = os.environ.get("PIPER_VOICE", "/tmp/voice/en_US-ryan-high.onnx")
+VOICE = os.environ.get("PIPER_VOICE", "/tmp/voice/en-us-ryan-high.onnx")
 GAP = 0.28
 
 def tts(text, cache="/tmp/ttscache"):
@@ -163,7 +163,128 @@ def sc_count(c, ts, p, b, t):
         draw_text(c, b.get("barlabel", ""), cx, y + 140, 90, (1, 1, 1))
     if b.get("badge"): draw_text(c, b["badge"], cx, cy + 420, 110, b.get("bc", (1, .87, .2)))
 
-SCENES = dict(venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, none=lambda *a: None)
+def badge(c, b, x, y, size=110, col=(1, .87, .2)):
+    if b.get("badge"): draw_text(c, b["badge"], x, y, size if len(b["badge"]) < 14 else int(size * .72), b.get("bc", col))
+
+def sc_mars(c, ts, p, b, t):
+    c.set_source_rgb(.62, .22, .1); c.move_to(0, 1150)
+    for x in range(0, W + 60, 60): c.line_to(x, 1150 + 40 * math.sin(x / 140 + 1) + 20 * math.sin(x / 47))
+    c.line_to(W, H); c.line_to(0, H); c.close_path(); c.fill()
+    c.set_source_rgb(.45, .14, .07); r = random.Random(7)
+    for _ in range(9): c.save(); c.translate(r.uniform(60, W - 60), r.uniform(1260, 1400)); c.scale(1, .5); c.arc(0, 0, r.uniform(18, 45), 0, 7); c.fill(); c.restore()
+    for k in range(25):  # blowing dust
+        x = (k * 97 + t * 160) % (W + 100) - 50; y = 1000 + (k * 53) % 380
+        c.set_source_rgba(1, .7, .5, .25); c.arc(x, y, 3, 0, 7); c.fill()
+    if b.get("bubbles"):
+        for k in range(6):
+            ph = (ts * .9 + k / 6) % 1
+            c.set_source_rgba(.8, .95, 1, 1 - ph); c.set_line_width(4); c.arc(540 + 60 * math.sin(k * 2.1), 760 - ph * 260, 10 + 8 * (k % 3), 0, 7); c.stroke()
+    if b.get("read"): draw_text(c, b["read"], 540, 1120, 170, (.6, .9, 1))
+    if b.get("timer") is not None:
+        sec = min(b["timer"], int(ts / max(.1, 2.2) * b["timer"]))
+        draw_text(c, f"0:{sec:02d}", 540, 1120, 200, (1, .35, .3) if sec >= b["timer"] else (1, 1, 1))
+    badge(c, b, 540, 1120 if not (b.get("read") or b.get("timer")) else 1260)
+
+def sc_octo(c, ts, p, b, t):
+    cx, cy = 540, 1180
+    sw = 120 * math.sin(t * 1.6) if b.get("swim") else 0
+    hearts = b.get("hearts", 0)
+    for i in range(hearts):
+        hx = 330 + i * 210; hy = 960
+        dead = b.get("stop") and i == 2
+        beat = 0 if dead else max(0, math.sin(t * 7 + i)) ** 6 * .18
+        c.save(); c.translate(hx, hy); c.scale(1 + beat, 1 + beat)
+        c.set_source_rgb(*((.4, .4, .45) if dead else ((.25, .5, 1) if b.get("blue") else (1, .3, .4))))
+        c.move_to(0, 30); c.curve_to(-70, -20, -40, -70, 0, -35); c.curve_to(40, -70, 70, -20, 0, 30); c.fill(); c.restore()
+        draw_text(c, "BODY" if i == 2 else "GILL", hx, hy + 80, 44, (1, 1, 1))
+    c.save(); c.translate(cx + sw, cy + 60)
+    col = (.75, .3, .7)
+    for k in range(8):
+        a = math.pi * (.15 + .7 * k / 7)
+        c.set_source_rgb(*col); c.set_line_width(26 - k % 2 * 4); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(0, 40)
+        x1, y1 = math.cos(a) * 160, math.sin(a) * 150 + 40
+        c.curve_to(x1 * .5, y1 * .6, x1 + 30 * math.sin(t * 3 + k), y1 + 30, x1 * 1.2 + 25 * math.sin(t * 2.5 + k), y1 + 90)
+        c.stroke()
+    c.set_source_rgb(*col); c.save(); c.scale(1, 1.15); c.arc(0, -30, 120, 0, 7); c.restore(); c.fill()
+    for sx in (-1, 1):
+        c.set_source_rgb(1, 1, 1); c.arc(sx * 45, -10, 22, 0, 7); c.fill(); c.set_source_rgb(0, 0, 0); c.arc(sx * 45, -6, 10, 0, 7); c.fill()
+    c.restore()
+    for k in range(10):
+        ph = (t * .3 + k / 10) % 1
+        c.set_source_rgba(1, 1, 1, .4 * (1 - ph)); c.set_line_width(3); c.arc((k * 131) % W, H - ph * 900, 8 + k % 3 * 4, 0, 7); c.stroke()
+    badge(c, b, 540, 1560 - 150)
+
+def sc_paper(c, ts, p, b, t):
+    n = b.get("folds", 0)
+    c.set_source_rgb(.35, .22, .12); c.rectangle(0, 1250, W, H); c.fill()
+    w, h = 520.0, 330.0
+    for i in range(n):
+        if i % 2 == 0: w /= 2
+        else: h /= 2
+    sh = 10 * math.sin(t * 40) if b.get("shake") else 0
+    thick = min(80, 2 * (2 ** n) ** .5)
+    x, y = 540 - w / 2 + sh, 1250 - h - thick * .2
+    for k in range(int(min(12, 2 ** n))):
+        c.set_source_rgb(.85 - k * .02, .85 - k * .02, .82 - k * .02); c.rectangle(x + k * 2, y + k * thick / 12, w, h); c.fill()
+    c.set_source_rgb(.97, .97, .94); c.rectangle(x, y, w, h); c.fill()
+    c.set_source_rgba(0, 0, 0, .25); c.set_line_width(3); c.rectangle(x, y, w, h); c.stroke()
+    draw_text(c, f"{2 ** n} LAYER{'S' if n else ''}", 540, 1380, 110, (1, .87, .2))
+    badge(c, b, 540, 1120, 110, (1, .5, .4))
+
+def sc_hum(c, ts, p, b, t):
+    cx, cy = 540, 1160
+    if not b.get("nonose"):
+        c.set_source_rgb(.95, .72, .58)
+        c.move_to(cx - 20, cy - 170); c.curve_to(cx + 40, cy - 60, cx + 110, cy + 40, cx + 60, cy + 80)
+        c.curve_to(cx + 20, cy + 110, cx - 60, cy + 100, cx - 80, cy + 60); c.curve_to(cx - 60, cy, cx - 50, cy - 100, cx - 20, cy - 170); c.fill()
+        c.set_source_rgb(.4, .2, .15)
+        for sx in (-1, 1): c.save(); c.translate(cx - 10 + sx * 38, cy + 80); c.scale(1, .55); c.arc(0, 0, 16, 0, 7); c.fill(); c.restore()
+        if b.get("pinch"):
+            c.set_source_rgb(.9, .2, .25); c.rectangle(cx - 150, cy + 10, 300, 40); c.fill()
+            c.set_source_rgb(.3, .3, .35); c.arc(cx, cy + 30, 18, 0, 7); c.fill()
+            draw_text(c, "...", cx + 250, cy - 120, 120, (.6, .6, .7))
+        if b.get("arrows"):
+            for sx in (-1, 1):
+                ph = (ts * 1.5) % 1
+                c.set_source_rgba(.6, .9, 1, 1 - ph); c.set_line_width(10)
+                c.move_to(cx - 10 + sx * 38, cy + 110 + ph * 120); c.rel_line_to(sx * 30, 60); c.stroke()
+    if b.get("notes"):
+        for k in range(5):
+            ph = (ts * .6 + k / 5) % 1
+            x = cx + 300 * math.sin(k * 1.7 + ph * 2) ; y = cy + 200 - ph * 500
+            c.set_source_rgba(1, .87, .2, 1 - ph); c.arc(x, y, 22, 0, 7); c.fill(); c.set_line_width(7); c.move_to(x + 20, y); c.rel_line_to(0, -80); c.rel_line_to(30, 20); c.stroke()
+    badge(c, b, 540, 1440, 96)
+
+def sc_floor(c, ts, p, b, t):
+    carpet = b.get("carpet")
+    fy = 1250
+    if carpet:
+        c.set_source_rgb(.45, .15, .2); c.rectangle(0, fy, W, H); c.fill(); r = random.Random(3)
+        for _ in range(500): c.set_source_rgba(.6, .25, .3, .7); c.rectangle(r.uniform(0, W), r.uniform(fy, H), 3, 10); c.fill()
+    else:
+        for i in range(0, W, 180):
+            for j in range(fy, H, 180):
+                c.set_source_rgb(*((.82, .82, .78) if ((i + j) // 180) % 2 else (.6, .62, .6))); c.rectangle(i, j, 180, 180); c.fill()
+    oy = fy - 40
+    if b.get("drop"): oy = 900 + (fy - 40 - 900) * min(1, (ts / .6) ** 2)
+    if b.get("melon"):
+        c.set_source_rgb(.15, .6, .2); c.arc(540, oy + 20, 120, math.pi, 2 * math.pi); c.fill()
+        c.set_source_rgb(1, .3, .35); c.arc(540, oy + 20, 100, math.pi, 2 * math.pi); c.fill()
+    else:
+        c.set_source_rgb(.75, .5, .25); c.save(); c.translate(540, oy); c.scale(1, .45); c.arc(0, 0, 110, 0, 7); c.restore(); c.fill()
+        c.set_source_rgb(.3, .15, .05)
+        for dx, dy in ((-40, -10), (30, -15), (0, 15), (55, 10), (-60, 12)): c.arc(540 + dx, oy + dy, 9, 0, 7); c.fill()
+    if b.get("germs"):
+        r = random.Random(11)
+        for k in range(14):
+            sx = r.uniform(150, 930); ph = (ts * .8 + r.random()) % 1
+            x = sx + (540 - sx) * ph; y = fy + 60 - 200 * math.sin(math.pi * ph)
+            c.set_source_rgb(.4, 1, .3); c.arc(x, y, 14, 0, 7); c.fill()
+    if b.get("clock"): draw_text(c, b["clock"], 540, 1120, 150)
+    badge(c, b, 540, 1090, 100)
+
+SCENES = dict(venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
 
 def build(sid, out):
     S = SCRIPTS[sid]; os.makedirs(out, exist_ok=True)
@@ -205,6 +326,8 @@ def build(sid, out):
             lines = big.split("|")
             for li, ln in enumerate(lines): draw_text(c, ln, W / 2, 300 + li * 150, 140 if len(ln) < 11 else 112, (1, 1, 1) if li == 0 else (1, .35, .35))
             c.restore()
+        z = 1 + .05 * ease(ts / max(d, .1)) if bi % 2 else 1.05 - .05 * ease(ts / max(d, .1))  # slow push/pull camera per beat
+        c.save(); c.translate(W / 2, 1100); c.scale(z, z); c.translate(-W / 2, -1100)
         c.new_path(); SCENES[b.get("scene", "none")](c, ts, ts / max(d, .1), b, t)
         c.new_path(); benson(c, 540, 720 if b.get("scene", "none") != "none" else 1000, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0))
         words = b["say"].split()
@@ -213,11 +336,14 @@ def build(sid, out):
         for i, l in enumerate(wl):
             acc += l
             if ts / max(d, .1) * sum(wl) < acc: wi = i; break
+        c.restore()
         captions(c, words, wi)
         if f == 0: surf.write_to_png(f"{out}/{sid}_f0.png")
         if f == int(1.2 * FPS): surf.write_to_png(f"{out}/{sid}_f1.png")
         ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); ff.wait()
+    tmp = mp4 + ".ln.mp4"  # loudness to -14 LUFS, video untouched
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp], check=True); os.replace(tmp, mp4)
     print(sid, "done", round(total, 1), "s")
 
 if __name__ == "__main__":
