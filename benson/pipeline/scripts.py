@@ -84,3 +84,47 @@ SCRIPTS.update({
   B("So the real rule is, drop it on the carpet. Wait. That's not the lesson.", expr="smug", big="DROP IT ON|THE CARPET?"),
  ]),
 })
+
+# ---- batch 2026-12-04 ----
+SCRIPTS.update({
+ "paper2": dict(top=(.1, .08, .06), bot=(.2, .14, .08), title="Benson folds a kilometer of paper (Part 2) #shorts", beats=[
+  B("Part two. Paper beat me at fold eight. So today I brought this.", big="PART 2", expr="smug", scene="strip", folds=0),
+  B("Over a kilometer of toilet paper. The same trick a student used in two thousand two.", expr="happy", scene="strip", folds=0, badge="1.2 KM"),
+  B("A long strip folds in one direction, so it gets shorter, not wider.", expr="neutral", scene="strip", folds=4),
+  B("Fold eight. Fold nine. Fold ten. I have been walking for an hour.", expr="worried", scene="strip", folds=10, badge="10 FOLDS"),
+  B("Fold eleven. Two thousand forty eight layers. And I don't even have arms.", expr="shock", scene="strip", folds=11, shake=True),
+  B("Fold twelve. It tore. Eleven folds. Britney Gallivan still wins. Follow Benson.", expr="sad", scene="strip", folds=11, tear=True, badge="11 / 12", bc=(1, .5, .4)),
+ ]),
+ "spin": dict(top=(.02, .04, .12), bot=(.04, .1, .2), title="What if Earth stopped spinning for one second? #shorts", beats=[
+  B("What if the Earth stopped spinning? Just for one second.", big="EARTH|STOPS?", expr="shock", scene="earth"),
+  B("At the equator, the ground moves about one thousand six hundred seventy kilometers an hour.", expr="neutral", scene="earth", badge="1,670 KM/H"),
+  B("If the planet stops, you don't. You keep flying east at that speed.", expr="worried", scene="earth", stop=True, fling=True),
+  B("So does the air. That's wind faster than any hurricane ever measured.", expr="shock", scene="earth", stop=True, fling=True, badge="WIND > HURRICANE", bc=(1, .5, .4)),
+  B("Lucky for me, I float. I'd be totally fine.", expr="smug", scene="earth", stop=True),
+  B("Wait. Wind pushes floating things too. See you next continent. Follow Benson.", expr="shock", scene="earth", stop=True, fling=True, slide=700),
+ ]),
+ "lemon": dict(top=(.12, .12, .02), bot=(.04, .08, .02), title="Benson vs a lemon: can it charge a phone? #shorts", beats=[
+  B("Benson versus a lemon. Can it charge my phone?", big="BENSON|VS LEMON", expr="smug", scene="lemon"),
+  B("Stick in a zinc nail and a copper coin, and the lemon becomes a battery.", expr="happy", scene="lemon", wires=True),
+  B("It makes just under one volt. Not bad for fruit.", expr="happy", scene="lemon", wires=True, badge="0.9 VOLTS"),
+  B("But almost no current. The phone doesn't even notice.", expr="worried", scene="lemon", wires=True, phone=True, badge="0%", bc=(1, .4, .3)),
+  B("To really charge it, you'd need thousands of lemons wired together.", expr="shock", scene="lemon", many=True, badge="THOUSANDS"),
+  B("Final score. Lemon, zero percent. Me, one lemonade. Follow Benson.", expr="happy", big="0% CHARGE|1 LEMONADE"),
+ ]),
+ "shadow": dict(top=(.35, .6, .9), bot=(.8, .85, .6), title="Benson races his own shadow #shorts", beats=[
+  B("Benson versus his own shadow. Race to the flag. Go!", big="BENSON|VS SHADOW", expr="smug", scene="shadow", run=True),
+  B("It's keeping up. Every. Single. Step.", expr="worried", scene="shadow", run=True),
+  B("Faster! It's still there. This is cheating.", expr="shock", scene="shadow", run=True, stretch=True),
+  B("Then I remembered a trick. Noon, in Hawaii.", expr="smug", scene="shadow", noon=True),
+  B("Twice a year there, the sun sits straight overhead and shadows vanish. It's called Lahaina Noon.", expr="happy", scene="shadow", noon=True, vanish=True, badge="LAHAINA NOON"),
+  B("No shadow, no opponent. Benson wins by default. Follow Benson.", expr="happy", scene="shadow", noon=True, gone=True, flag=True, badge="WINNER", bc=(.5, 1, .5)),
+ ]),
+ "bolt": dict(top=(.06, .06, .1), bot=(.12, .12, .2), title="Lightning never strikes the same place twice? #shorts", beats=[
+  B("Lightning never strikes the same place twice. Let's check.", big="NEVER|TWICE?", expr="smug", scene="storm", hit=True),
+  B("This is the Empire State Building in New York.", expr="neutral", scene="storm", badge="EMPIRE STATE"),
+  B("It gets hit by lightning about twenty times a year.", expr="shock", scene="storm", hit=True, badge="~20 HITS A YEAR"),
+  B("Lightning loves tall, pointy things. Same spot, over and over.", expr="neutral", scene="storm", hit=True),
+  B("So the myth is busted. Good thing I'm floating right next to the top.", expr="smug", scene="storm", hit=True, badge="MYTH BUSTED", bc=(.5, 1, .5)),
+  B("Note to self. Don't hang out by the tallest thing in a storm. Follow Benson.", expr="shock", scene="storm", hit=True, zap=True),
+ ]),
+})
