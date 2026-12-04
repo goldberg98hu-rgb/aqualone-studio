@@ -1,47 +1,47 @@
 [
  {
-  "branch": "q/bj-20261203-1",
-  "id": "gxqfJzYwv8Q",
-  "title": "Can Benson survive Mars with no space suit? #shorts",
-  "format": "survive challenge",
-  "ending": "fail + joke",
-  "publish_at": "2026-12-03T18:20:00-05:00",
-  "status": "scheduled"
+  "branch": "q/bj-20261204-1",
+  "id": "C-TBpQadIWo",
+  "title": "Benson vs a lemon: can it charge a phone? #shorts",
+  "format": "vs everyday object",
+  "ending": "joke (lemon loses)",
+  "publish_at": "2026-12-04T08:15:00-05:00",
+  "status": "private, schedule waits on owner's yes"
  },
  {
-  "branch": "q/bj-20261203-2",
-  "id": "dbh67BLiTRc",
-  "title": "Try to hum while pinching your nose #shorts",
-  "format": "rule-breaking challenge",
-  "ending": "technicality win",
-  "publish_at": "2026-12-03T19:15:00-05:00",
-  "status": "scheduled"
+  "branch": "q/bj-20261204-2",
+  "id": "n5S4YNRgGRw",
+  "title": "What if Earth stopped spinning for one second? #shorts",
+  "format": "what-if",
+  "ending": "fail + joke (Benson blown away)",
+  "publish_at": "2026-12-04T11:45:00-05:00",
+  "status": "private, schedule waits on owner's yes"
  },
  {
-  "branch": "q/bj-20261203-3",
-  "id": "Sz6JuJ9YZiY",
-  "title": "An octopus heart stops when it swims #shorts",
-  "format": "15-second fact",
-  "ending": "twist + joke",
-  "publish_at": "2026-12-03T20:05:00-05:00",
-  "status": "scheduled"
+  "branch": "q/bj-20261204-3",
+  "id": "m1C5FbYI4gE",
+  "title": "Lightning never strikes the same place twice? #shorts",
+  "format": "myth test",
+  "ending": "myth busted + zap joke",
+  "publish_at": "2026-12-04T15:10:00-05:00",
+  "status": "private, schedule waits on owner's yes"
  },
  {
-  "branch": "q/bj-20261203-4",
-  "id": "OirCHMzMCfU",
-  "title": "The 5 second rule is a lie (science says) #shorts",
-  "format": "myth gag",
-  "ending": "joke twist",
-  "publish_at": "2026-12-03T20:50:00-05:00",
-  "status": "scheduled"
+  "branch": "q/bj-20261204-4",
+  "id": "W9Z7wCupeGQ",
+  "title": "Benson folds a kilometer of paper (Part 2) #shorts",
+  "format": "mini-serial part 2",
+  "ending": "partial win (11 of 12, tore)",
+  "publish_at": "2026-12-04T18:20:00-05:00",
+  "status": "private, schedule waits on owner's yes"
  },
  {
-  "branch": "q/bj-20261203-5",
-  "id": "ynWFefbSh8Q",
-  "title": "Benson tries to fold paper 8 times (Part 1) #shorts",
-  "format": "mini-serial part 1",
-  "ending": "cliffhanger (Part 2 owed: Benson gets a 1.2 km strip, Gallivan 2002 12 folds)",
-  "publish_at": "2026-12-03T21:40:00-05:00",
-  "status": "scheduled"
+  "branch": "q/bj-20261204-5",
+  "id": "kMrTFXU8Lu0",
+  "title": "Benson races his own shadow #shorts",
+  "format": "quick gag with twist",
+  "ending": "twist win (Lahaina Noon)",
+  "publish_at": "2026-12-04T20:50:00-05:00",
+  "status": "private, schedule waits on owner's yes"
  }
 ]

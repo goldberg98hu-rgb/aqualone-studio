@@ -284,7 +284,129 @@ def sc_floor(c, ts, p, b, t):
     if b.get("clock"): draw_text(c, b["clock"], 540, 1120, 150)
     badge(c, b, 540, 1090, 100)
 
-SCENES = dict(venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
+def sc_strip(c, ts, p, b, t):
+    n = b.get("folds", 0); fy = 1250
+    c.set_source_rgb(.42, .3, .18); c.rectangle(0, fy, W, H); c.fill()
+    c.set_source_rgba(0, 0, 0, .25); c.set_line_width(4)
+    for k in range(-6, 7):  # hallway floor boards in perspective
+        c.move_to(540 + k * 40, fy); c.line_to(540 + k * 260, H); c.stroke()
+    L = max(90, 3000 / 2 ** n)  # strip halves in length each fold
+    th = min(170, 16 * 2 ** (n / 2))  # and doubles in layers (sqrt to keep it on screen)
+    sh = 10 * math.sin(t * 40) if b.get("shake") else 0
+    x0 = 540 - L / 2 + sh - (ts * 120 % 240 if n == 0 else 0)
+    c.set_source_rgb(.97, .97, .94); c.rectangle(x0, fy - th, L, th); c.fill()
+    c.set_source_rgba(0, 0, 0, .18); c.set_line_width(2)
+    for k in range(1, min(14, 2 ** n)): c.move_to(x0, fy - th * k / min(14, 2 ** n)); c.rel_line_to(L, 0); c.stroke()
+    if b.get("tear"):
+        c.set_source_rgb(.42, .3, .18); c.move_to(540, fy - th - 5)
+        for k in range(8): c.line_to(540 + (12 if k % 2 else -12), fy - th + k * th / 7)
+        c.line_to(560, fy); c.line_to(560, fy - th - 5); c.close_path(); c.fill()
+    draw_text(c, f"{2 ** n:,} LAYER{'S' if n else ''}", 540, 1420, 110, (1, .87, .2))
+    badge(c, b, 540, 1100, 120)
+
+def sc_earth(c, ts, p, b, t):
+    cx, cy, R = 540, 1180, 260
+    g = cairo.RadialGradient(cx - 80, cy - 90, 30, cx, cy, R); g.add_color_stop_rgb(0, .35, .65, 1); g.add_color_stop_rgb(1, .05, .22, .6)
+    c.set_source(g); c.arc(cx, cy, R, 0, 7); c.fill()
+    spin = (0 if b.get("stop") else t) * .5 + 1.3
+    c.save(); c.arc(cx, cy, R, 0, 7); c.clip(); c.set_source_rgb(.25, .7, .3)
+    for k, (yy, rr) in enumerate(((-120, 70), (10, 95), (120, 60), (-30, 50))):
+        ph = (spin + k * .8) % 3.2 - 1.6
+        c.save(); c.translate(cx + ph * R, cy + yy); c.scale(.6 + .4 * math.cos(ph), 1); c.arc(0, 0, rr, 0, 7); c.restore(); c.fill()
+    c.restore()
+    c.set_source_rgba(1, 1, 1, .5); c.set_dash([14, 12]); c.set_line_width(4); c.move_to(cx - R, cy); c.line_to(cx + R, cy); c.stroke(); c.set_dash([])
+    if not b.get("stop"):
+        c.set_source_rgb(1, .87, .2); c.set_line_width(10); c.arc(cx, cy, R + 40, math.pi * 1.15, math.pi * 1.85); c.stroke()
+        c.move_to(cx + (R + 40) * math.cos(math.pi * 1.85) + 30, cy + (R + 40) * math.sin(math.pi * 1.85) + 10); c.rel_line_to(-50, -30); c.rel_line_to(5, 55); c.close_path(); c.fill()
+    if b.get("fling"):
+        r = random.Random(5)
+        for k in range(16):
+            ph = (ts * .9 + r.random()) % 1; y = cy - R + r.uniform(0, 2 * R); x = cx - 200 + ph * 900
+            c.set_source_rgba(1, 1, 1, .6 * (1 - ph)); c.set_line_width(5); c.move_to(x - 120, y); c.line_to(x, y); c.stroke()
+            c.set_source_rgb(*((.9, .4, .3) if k % 3 == 0 else (.95, .95, .9))); c.rectangle(x, y - 14, 28, 28); c.fill()
+    badge(c, b, 540, 1560 - 120, 110)
+
+def lemon_at(c, x, y, s):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    g = cairo.RadialGradient(-40, -40, 10, 0, 0, 150); g.add_color_stop_rgb(0, 1, 1, .55); g.add_color_stop_rgb(1, .95, .8, .05)
+    c.set_source(g); c.save(); c.scale(1.45, 1); c.arc(0, 0, 110, 0, 7); c.restore(); c.fill()
+    c.move_to(150, -10); c.line_to(190, 0); c.line_to(150, 10); c.fill()
+    c.restore()
+
+def sc_lemon(c, ts, p, b, t):
+    if b.get("many"):
+        k = int(min(48, 2 + ts * 16))
+        for i in range(k): lemon_at(c, 150 + (i % 8) * 112, 990 + (i // 8) * 80, .32)
+        badge(c, b, 540, 1520 - 80, 120); return
+    cx, cy = 400, 1230
+    lemon_at(c, cx, cy, 1)
+    if b.get("wires"):
+        c.set_source_rgb(.6, .62, .65); c.rectangle(cx - 70, cy - 190, 20, 150); c.fill()
+        c.set_source_rgb(.85, .5, .25); c.arc(cx + 60, cy - 100, 38, 0, 7); c.fill()
+        for (x0, col) in ((cx - 60, (.2, .2, .2)), (cx + 60, (.9, .2, .2))):
+            c.set_source_rgb(*col); c.set_line_width(8); c.move_to(x0, cy - 190 if x0 < cx else cy - 138)
+            c.curve_to(x0, 900, 820, 900, 820, 1080); c.stroke()
+        flick = .5 + .5 * math.sin(t * 20)
+        c.set_source_rgba(1, 1, .4, .4 * flick); c.arc(cx, cy - 150, 40, 0, 7); c.fill()
+    px, py = 820, 1150
+    c.set_source_rgb(.12, .12, .14); c.rectangle(px - 80, py - 70, 160, 290); c.fill()
+    c.set_source_rgb(.2, .25, .3); c.rectangle(px - 66, py - 52, 132, 250); c.fill()
+    lvl = 0 if b.get("phone") else .02
+    c.set_source_rgb(1, 1, 1); c.set_line_width(5); c.rectangle(px - 34, py + 40, 68, 32); c.stroke()
+    c.set_source_rgb(1, .3, .3); c.rectangle(px - 31, py + 43, max(2, 62 * lvl), 26); c.fill()
+    if b.get("phone"): draw_text(c, "0%", px, py + 150, 60, (1, .4, .3))
+    badge(c, b, 540, 1520 - 80, 120)
+
+def sc_shadow(c, ts, p, b, t):
+    fy = 1250
+    noon = b.get("noon")
+    sx = 540 if noon else 160
+    c.set_source_rgb(1, .95, .6); c.arc(sx, 230 if noon else 420, 70, 0, 7); c.fill()
+    c.set_source_rgb(.85, .72, .45); c.rectangle(0, fy, W, H); c.fill()
+    off = (t * 600) % 240 if b.get("run") else 0
+    c.set_source_rgba(0, 0, 0, .15)
+    for k in range(-1, 6): c.rectangle(k * 240 - off, fy + 60, 120, 14); c.fill()
+    s = 1.0
+    if b.get("stretch"): s = 1.6 + .2 * math.sin(t * 6)
+    if noon: s = .55
+    if b.get("vanish"): s = .55 * (1 - ease(ts / 2.5))
+    if b.get("gone"): s = 0
+    if s > .01:
+        dx = 0 if noon else 120 * s
+        c.save(); c.translate(540 + dx, fy + 40); c.scale(1, .22); c.set_source_rgba(.1, .08, .05, .8); c.arc(0, 0, 150 * max(s, .3) * (1 if not noon else s / .55), 0, 7); c.restore(); c.fill()
+        if b.get("run"):
+            for sxn in (-1, 1): c.set_source_rgba(.1, .08, .05, .8); c.arc(540 + dx + sxn * 60, fy + 20, 14, 0, 7); c.fill()
+    if b.get("flag") or b.get("run"):
+        fxp = 900 if b.get("flag") else 1000 - (ts * 40)
+        c.set_source_rgb(.3, .3, .3); c.rectangle(fxp, fy - 260, 10, 260); c.fill()
+        c.set_source_rgb(1, .3, .3); c.move_to(fxp + 10, fy - 260); c.line_to(fxp + 120, fy - 225 + 8 * math.sin(t * 8)); c.line_to(fxp + 10, fy - 190); c.close_path(); c.fill()
+    badge(c, b, 540, 1100, 120)
+
+def sc_storm(c, ts, p, b, t):
+    bx, top = 820, 820
+    c.set_source_rgb(.18, .18, .22)
+    for (w, h) in ((260, 0), (190, 120), (130, 220), (80, 300)):
+        c.rectangle(bx - w / 2, top + h + 160, w, H)
+    c.fill(); c.rectangle(bx - 8, top, 16, 200); c.fill()
+    c.set_source_rgba(1, .9, .5, .5)
+    for i in range(6):
+        for j in range(10): c.rectangle(bx - 100 + i * 36, 1220 + j * 70, 14, 30)
+    c.fill()
+    r = random.Random(9)
+    for k in range(18):
+        c.set_source_rgba(.35, .35, .42, .9); c.arc(r.uniform(0, W), r.uniform(-90, 30), r.uniform(60, 120), 0, 7); c.fill()
+    period = 2.2
+    ph = (ts % period) / period
+    if b.get("hit") and ph < .18:
+        tx, ty = (540, 720) if b.get("zap") else (bx, top)
+        rr = random.Random(int(t * 30))
+        c.set_source_rgb(1, 1, .8); c.set_line_width(14); c.move_to(tx + rr.uniform(-80, 80), 0)
+        for k in range(1, 7): c.line_to(tx + rr.uniform(-70, 70) * (1 - k / 7), ty * k / 7)
+        c.line_to(tx, ty); c.stroke()
+        c.set_source_rgba(1, 1, 1, .35 * (1 - ph / .18)); c.paint()
+    badge(c, b, 540, 1100, 100)
+
+SCENES = dict(strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
 
 def build(sid, out):
     S = SCRIPTS[sid]; os.makedirs(out, exist_ok=True)
@@ -329,7 +451,7 @@ def build(sid, out):
         z = 1 + .05 * ease(ts / max(d, .1)) if bi % 2 else 1.05 - .05 * ease(ts / max(d, .1))  # slow push/pull camera per beat
         c.save(); c.translate(W / 2, 1100); c.scale(z, z); c.translate(-W / 2, -1100)
         c.new_path(); SCENES[b.get("scene", "none")](c, ts, ts / max(d, .1), b, t)
-        c.new_path(); benson(c, 540, 720 if b.get("scene", "none") != "none" else 1000, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0))
+        c.new_path(); benson(c, 540 + b.get("slide", 0) * ease(ts / max(d, .1)), 720 if b.get("scene", "none") != "none" else 1000, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0))
         words = b["say"].split()
         wi = min(len(words) - 1, int(max(0, ts) / max(d, .1) * len(words))) if ts < d else len(words) - 1
         wl = [len(w) + 1 for w in words]; acc = 0; wi = len(words) - 1
