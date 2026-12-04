@@ -18,7 +18,7 @@ Wage Ledger card; "what replaced this job" coda; Archivist's verdict + Worst Job
 - Timing: ~1,900 words -> ~11.3 min at length 1.12. Aim 2,000-2,100 words for safer 12+ min.
 
 ## Ledger (date | ep | job | era/place | worker | structure | outcome | rank | video | slot)
-- 2026-12-04 | 01 | Gong farmer | London 1480s | Wat Colley (34), crew Simkin + nephew Hob, daughter Agnes | chronological shift | thriving (returns found ring, pays daughter's apprenticeship) | #1 | see QUEUE.json | awaiting publish OK
+- 2026-12-04 | 01 | Gong farmer | London 1480s | Wat Colley (34), crew Simkin + nephew Hob, daughter Agnes | chronological shift | thriving (returns found ring, pays daughter's apprenticeship) | #1 | not uploaded yet (Zapier throttled Dec 4), files on q/ci-ep01 | awaiting upload, then publish OK
 
 ## Worst Jobs Leaderboard
 1. Gong Farmer (London, 1480s), EP01: "worst job, best-paid worst job"
