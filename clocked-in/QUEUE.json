@@ -1,0 +1,26 @@
+{
+  "series": "Clocked In",
+  "channel": "Aqualone Studios",
+  "playlist": "PLYAJ9guc7b9g",
+  "items": [
+    {
+      "ep": 1,
+      "title": "What a Shift as a Medieval Gong Farmer Was Actually Like",
+      "job": "Gong farmer",
+      "era": "London 1480s",
+      "worker": "Wat Colley",
+      "structure": "chronological",
+      "outcome": "thriving",
+      "leaderboard_rank": 1,
+      "runtime": "11:16",
+      "thumbnail_variant": "A (carry pose, PAID / PER TON); B and C kept for Test & Compare",
+      "branch": "q/ci-ep01",
+      "video_id": null,
+      "status": "upload_pending",
+      "planned_slot_utc": "2026-12-04T16:00:00Z",
+      "pending_owner_ok": "publish (schedule public, add to playlist, post pinned comment)",
+      "comment": "Next ledger is the Victorian knocker-up. Who do you think woke the knocker-up: (A) another knocker-up, or (B) nobody, they just never slept?",
+      "notes": "Dec 4: Zapier upload_video throttled 3 times (11:19-11:25 UTC); upload files stay on q/ci-ep01 for the next run."
+    }
+  ]
+}
