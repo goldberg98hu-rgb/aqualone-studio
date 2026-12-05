@@ -21,8 +21,15 @@ Piper `en-us-ryan-high` (the same Ryan voice as the Dec 2 batch). HuggingFace is
 - 2026-12-04 Lightning twice (Empire State ~20 hits/yr) | myth test | busted + zap joke | https://youtu.be/m1C5FbYI4gE
 - 2026-12-04 Fold paper Part 2 (1.2 km strip, 11 of 12, Gallivan 2002) | mini-serial part 2 | partial win | https://youtu.be/W9Z7wCupeGQ
 - 2026-12-04 Race own shadow (Lahaina Noon) | quick gag | twist win | https://youtu.be/kMrTFXU8Lu0
+- 2026-12-05 Challenger Deep (~11 km, >1,000x pressure) | survive challenge | twist joke (floats) | https://youtu.be/hkvONr1LSUY
+- 2026-12-05 Wombat cube poop (~100/night, uneven gut walls, marks turf) | 15-second fact | twist + joke | https://youtu.be/lLAHM0W1BTw
+- 2026-12-05 Egg even squeeze, Part 1 (arch/dome shell) | mini-serial | cliffhanger | https://youtu.be/MSXXv84BZaA
+- 2026-12-05 10% brain myth (2% weight, ~20% energy) | myth test | busted + joke | https://youtu.be/HA2BsBqRHC0
+- 2026-12-05 Ice on metal vs wood (conduction) | vs object | partial fail (lost bet) | https://youtu.be/vsJLF8DzpOE
 - Paper-folding serial closed (Part 2 made Dec 4).
+- OWED: Egg serial Part 2 (Benson stands on a carton of eggs; weight spread over many shells holds). Make it in the next batch and publish it the day after Part 1 goes public.
 Sounds: procedural only (sine bed + pops in render.py), no third-party audio.
 
 ## Run notes
 - 2026-12-04: 5 Shorts uploaded PRIVATE, not scheduled. Scheduling = public post; unattended runs hold it for the owner's yes. Next run: check QUEUE.json, schedule any still-private item only after the owner's yes. Zapier direct youtube_* tools default to the Aqualone channel: use execute_zapier_*_action with the Benson connection_id. New scenes: strip, earth, lemon, shadow, storm; beat key slide=px moves Benson sideways.
+- 2026-12-05: Dec 4 batch still private and unscheduled (no owner yes seen in the project chat). Made 5 more (above) and uploaded PRIVATE; 10 Shorts now wait. Unattended runs may upload private but not schedule or publish. Durations now 30-36 s: render.py has BJ_LEN (piper length scale, default 1.08) and BJ_GAP (0.34) and 7-9 beats per script. New scenes: deep, wombat, egg (spot=, pfrom=, carton=), brain (lit=, tiny=), ice (melt=, prev=). Render at most 2 at once (xargs -P 2).

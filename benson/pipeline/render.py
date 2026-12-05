@@ -8,13 +8,14 @@ from scripts import SCRIPTS
 W, H, FPS = 1080, 1920, 30
 FONT = "Anton"
 VOICE = os.environ.get("PIPER_VOICE", "/tmp/voice/en-us-ryan-high.onnx")
-GAP = 0.28
+GAP = float(os.environ.get("BJ_GAP", "0.34"))
+LEN = os.environ.get("BJ_LEN", "1.08")  # piper length scale (1.0 = default pace)
 
 def tts(text, cache="/tmp/ttscache"):
     os.makedirs(cache, exist_ok=True)
-    f = f"{cache}/{hashlib.md5((VOICE+text).encode()).hexdigest()}.wav"
+    f = f"{cache}/{hashlib.md5((VOICE+LEN+text).encode()).hexdigest()}.wav"
     if not os.path.exists(f):
-        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "-f", f], input=text.encode(), check=True, capture_output=True)
+        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "--length-scale", LEN, "-f", f], input=text.encode(), check=True, capture_output=True)
     with wave.open(f) as w:
         sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     return a, sr
@@ -406,7 +407,131 @@ def sc_storm(c, ts, p, b, t):
         c.set_source_rgba(1, 1, 1, .35 * (1 - ph / .18)); c.paint()
     badge(c, b, 540, 1100, 100)
 
-SCENES = dict(strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
+def sc_deep(c, ts, p, b, t):
+    d = b.get("depth", 0)
+    if b.get("sink"): d = d + 2500 * ease(ts / 3)
+    if b.get("rise"): d = 4000 * (1 - ease(ts / 1.5))
+    dark = min(.85, d / 11000)
+    c.set_source_rgba(0, 0, .02, dark); c.paint()
+    for k in range(12):  # bubbles rise past
+        ph = (t * .4 + k / 12) % 1
+        c.set_source_rgba(.7, .9, 1, .5 * (1 - ph)); c.set_line_width(3); c.arc(120 + (k * 173) % 840, 1500 - ph * 900, 6 + k % 3 * 5, 0, 7); c.stroke()
+    x0, y0, h = 960, 880, 560  # depth bar
+    c.set_source_rgba(1, 1, 1, .25); c.rectangle(x0 - 10, y0, 20, h); c.fill()
+    m = y0 + h * min(1, d / 11000)
+    c.set_source_rgb(1, .87, .2); c.arc(x0, m, 22, 0, 7); c.fill()
+    draw_text(c, f"{int(d):,} M", 540, 1250, 150, (.6, .9, 1))
+    if b.get("glow"):
+        for k, (x, y) in enumerate(((220, 1000), (760, 1080), (330, 1400))):
+            pulse = .5 + .5 * math.sin(t * 3 + k)
+            g = cairo.RadialGradient(x, y, 2, x, y, 60); g.add_color_stop_rgba(0, .5, 1, .9, .9 * pulse); g.add_color_stop_rgba(1, .5, 1, .9, 0)
+            c.set_source(g); c.arc(x, y, 60, 0, 7); c.fill()
+            c.set_source_rgba(.3, .5, .6, .8); c.save(); c.translate(x + 40, y + 60); c.scale(1.6, 1); c.arc(0, 0, 30, 0, 7); c.restore(); c.fill()
+    badge(c, b, 540, 1420, 110)
+
+def sc_wombat(c, ts, p, b, t):
+    fy = 1250
+    c.set_source_rgb(.35, .5, .2); c.rectangle(0, fy, W, H); c.fill()
+    if b.get("rock"):
+        c.set_source_rgb(.5, .5, .52); c.save(); c.translate(760, fy + 10); c.scale(1.6, 1); c.arc(0, 0, 90, math.pi, 2 * math.pi); c.restore(); c.fill()
+    wx, wy = 330, fy - 80  # wombat
+    c.set_source_rgb(.45, .33, .22); c.save(); c.translate(wx, wy); c.scale(1.5, 1); c.arc(0, 0, 110, 0, 7); c.restore(); c.fill()
+    c.arc(wx + 150, wy - 40, 70, 0, 7); c.fill()
+    for ex in (125, 175): c.arc(wx + ex, wy - 105, 22, 0, 7); c.fill()
+    c.set_source_rgb(.15, .1, .08); c.arc(wx + 205, wy - 30, 20, 0, 7); c.fill()
+    c.set_source_rgb(0, 0, 0); c.arc(wx + 165, wy - 55, 8, 0, 7); c.fill()
+    for lx in (-90, -30, 60, 110): c.set_source_rgb(.38, .28, .18); c.rectangle(wx + lx, wy + 70, 34, 50 + 6 * math.sin(t * 6 + lx)); c.fill()
+    n = b.get("cubes", 0); shown = min(n, 1 + int(ts * 6))
+    for i in range(shown):
+        if b.get("rock"): x, y = 680 + (i % 4) * 52, fy - 80 - (i // 4) * 52
+        else: x, y = 520 + (i % 6) * 70, fy - 50 - (i // 6) * 55
+        c.set_source_rgb(.33, .22, .12); c.rectangle(x, y, 48, 48); c.fill()
+        c.set_source_rgba(0, 0, 0, .3); c.set_line_width(3); c.rectangle(x, y, 48, 48); c.stroke()
+    badge(c, b, 540, 1440, 110)
+
+def egg_at(c, x, y, s, crack=False):
+    c.save(); c.translate(x, y); c.scale(s * .78, s)
+    g = cairo.RadialGradient(-30, -40, 10, 0, 0, 130); g.add_color_stop_rgb(0, 1, .97, .9); g.add_color_stop_rgb(1, .9, .78, .6)
+    c.set_source(g); c.arc(0, 0, 120, 0, 7); c.fill(); c.restore()
+
+def sc_egg(c, ts, p, b, t):
+    fy = 1300
+    c.set_source_rgb(.45, .3, .18); c.rectangle(0, fy, W, H); c.fill()
+    if b.get("carton"):
+        c.set_source_rgb(.75, .7, .62); c.rectangle(170, fy - 70, 740, 90); c.fill()
+        for i in range(6): egg_at(c, 230 + i * 124, fy - 100, .45)
+        c.set_source_rgb(.6, .42, .25); c.rectangle(150, fy - 190 - 8 * math.sin(t * 3), 780, 30); c.fill()
+        draw_text(c, "?", 540, fy - 260, 160, (1, .87, .2))
+    else:
+        p1 = b.get("press", 0); p0 = b.get("pfrom", p1)
+        pr = p0 + (p1 - p0) * ease(ts / .8)
+        sq = 1 - .02 * pr + .008 * math.sin(t * 30) * pr
+        ex, ey = 540, 1150
+        egg_at(c, ex, ey, sq)
+        if b.get("spot"):  # one sharp point -> crack
+            c.set_source_rgb(1, .4, .3); c.set_line_width(14); c.move_to(ex + 200, ey - 40); c.line_to(ex + 105, ey - 15); c.stroke()
+            c.move_to(ex + 95, ey - 12); c.line_to(ex + 130, ey - 40); c.line_to(ex + 130, ey + 10); c.close_path(); c.fill()
+            if ts > .6:
+                c.set_source_rgb(.35, .25, .15); c.set_line_width(5); c.move_to(ex + 88, ey - 15)
+                for k in range(5): c.line_to(ex + 88 - 18 * (k + 1), ey - 15 + (20 if k % 2 else -18))
+                c.stroke()
+        elif pr > 0:  # even squeeze: arrows all around
+            for k in range(10):
+                a0 = 2 * math.pi * k / 10; r0 = 220 - 25 * pr + 6 * math.sin(t * 12)
+                x1, y1 = ex + r0 * math.cos(a0) * .85, ey + r0 * math.sin(a0)
+                x2, y2 = ex + (r0 - 55) * math.cos(a0) * .85, ey + (r0 - 55) * math.sin(a0)
+                c.set_source_rgba(1, .55, .2, .4 + .6 * pr); c.set_line_width(10); c.move_to(x1, y1); c.line_to(x2, y2); c.stroke()
+        bx, by = 830, 1000  # squeeze meter
+        c.set_source_rgba(1, 1, 1, .25); c.rectangle(bx, by, 40, 300); c.fill()
+        c.set_source_rgb(1, .5, .25); c.rectangle(bx, by + 300 * (1 - pr), 40, 300 * pr); c.fill()
+        draw_text(c, "SQUEEZE", bx + 20, by + 350, 44, (1, 1, 1))
+    badge(c, b, 540, 1420, 100)
+
+def sc_brain(c, ts, p, b, t):
+    cx, cy = 540, 1140
+    s = .35 if b.get("tiny") else 1
+    s = s if not b.get("tiny") else 1 - .65 * ease(ts / .8)
+    lit = b.get("lit", 0)
+    c.save(); c.translate(cx, cy); c.scale(s, s)
+    c.set_source_rgb(.95, .6, .7)
+    for (x, y, r) in ((-120, -40, 120), (0, -90, 130), (120, -40, 120), (-60, 50, 110), (70, 50, 110)):
+        c.arc(x, y, r, 0, 7); c.fill()
+    c.set_source_rgba(.6, .25, .35, .7); c.set_line_width(9)
+    for k in range(7):
+        c.move_to(-200 + k * 60, -120 + (k % 2) * 40); c.curve_to(-170 + k * 60, -40, -230 + k * 60, 40, -190 + k * 60, 110); c.stroke()
+    n = 20
+    for i in range(n):
+        on = i < n * lit if lit < 1 else True
+        x = -180 + (i * 97) % 360; y = -130 + (i * 61) % 230
+        pulse = .5 + .5 * math.sin(t * 5 + i)
+        if on:
+            g = cairo.RadialGradient(x, y, 2, x, y, 50); g.add_color_stop_rgba(0, 1, 1, .5, .9 * pulse); g.add_color_stop_rgba(1, 1, 1, .5, 0)
+            c.set_source(g); c.arc(x, y, 50, 0, 7); c.fill()
+    c.restore()
+    if not b.get("tiny"): draw_text(c, f"{int(lit * 100)}%", 540, 1190, 150, (1, 1, 1))
+    badge(c, b, 540, 1435, 96)
+
+def sc_ice(c, ts, p, b, t):
+    fy = 1230
+    c.set_source_rgb(.3, .3, .32); c.rectangle(0, fy + 120, W, H); c.fill()
+    g = cairo.LinearGradient(80, 0, 500, 0); g.add_color_stop_rgb(0, .55, .58, .62); g.add_color_stop_rgb(.5, .85, .88, .9); g.add_color_stop_rgb(1, .55, .58, .62)
+    c.set_source(g); c.rectangle(80, fy, 420, 70); c.fill()
+    c.set_source_rgb(.6, .4, .22); c.rectangle(580, fy, 420, 70); c.fill()
+    c.set_source_rgba(.35, .22, .1, .6); c.set_line_width(4)
+    for k in range(4): c.move_to(580, fy + 12 + k * 15); c.curve_to(720, fy + 5 + k * 15, 860, fy + 25 + k * 15, 1000, fy + 12 + k * 15); c.stroke()
+    m0 = b.get("melt", (0, 0)); prev = b.get("prev", (max(0, m0[0] - .3), max(0, m0[1] - .08)))
+    k = ease(ts / 2)
+    for j, cx in enumerate((290, 790)):
+        m = prev[j] + (m0[j] - prev[j]) * k
+        sz = 150 * (1 - m)
+        c.set_source_rgba(.5, .75, 1, .5); c.save(); c.translate(cx, fy); c.scale(1, .18); c.arc(0, 0, 60 + 160 * m, 0, 7); c.restore(); c.fill()
+        if sz > 4:
+            c.set_source_rgba(.85, .95, 1, .9); c.rectangle(cx - sz / 2, fy - sz, sz, sz); c.fill()
+            c.set_source_rgba(1, 1, 1, .9); c.set_line_width(4); c.rectangle(cx - sz / 2, fy - sz, sz, sz); c.stroke()
+        draw_text(c, ("METAL", "WOOD")[j], cx, fy + 150, 70, (1, 1, 1))
+    badge(c, b, 540, 1060, 110)
+
+SCENES = dict(deep=sc_deep, wombat=sc_wombat, egg=sc_egg, brain=sc_brain, ice=sc_ice, strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
 
 def build(sid, out):
     S = SCRIPTS[sid]; os.makedirs(out, exist_ok=True)

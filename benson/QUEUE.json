@@ -6,7 +6,7 @@
   "format": "vs everyday object",
   "ending": "joke (lemon loses)",
   "publish_at": "2026-12-04T08:15:00-05:00",
-  "status": "private, schedule waits on owner's yes"
+  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
  },
  {
   "branch": "q/bj-20261204-2",
@@ -15,7 +15,7 @@
   "format": "what-if",
   "ending": "fail + joke (Benson blown away)",
   "publish_at": "2026-12-04T11:45:00-05:00",
-  "status": "private, schedule waits on owner's yes"
+  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
  },
  {
   "branch": "q/bj-20261204-3",
@@ -24,7 +24,7 @@
   "format": "myth test",
   "ending": "myth busted + zap joke",
   "publish_at": "2026-12-04T15:10:00-05:00",
-  "status": "private, schedule waits on owner's yes"
+  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
  },
  {
   "branch": "q/bj-20261204-4",
@@ -33,7 +33,7 @@
   "format": "mini-serial part 2",
   "ending": "partial win (11 of 12, tore)",
   "publish_at": "2026-12-04T18:20:00-05:00",
-  "status": "private, schedule waits on owner's yes"
+  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
  },
  {
   "branch": "q/bj-20261204-5",
@@ -42,6 +42,56 @@
   "format": "quick gag with twist",
   "ending": "twist win (Lahaina Noon)",
   "publish_at": "2026-12-04T20:50:00-05:00",
-  "status": "private, schedule waits on owner's yes"
+  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+ },
+ {
+  "branch": "q/bj-20261205-1",
+  "id": "hkvONr1LSUY",
+  "title": "Can Benson survive the deepest point of the ocean? #shorts",
+  "format": "survive challenge",
+  "ending": "twist joke (floats, can't sink)",
+  "script": "deep",
+  "planned_slot": "next free day after Dec 4 batch, 08:15",
+  "status": "private, unscheduled, waits on owner's yes"
+ },
+ {
+  "branch": "q/bj-20261205-2",
+  "id": "lLAHM0W1BTw",
+  "title": "Wombats poop cubes. Here's why #shorts",
+  "format": "15-second fact",
+  "ending": "twist + joke (nature's building blocks)",
+  "script": "wombat",
+  "planned_slot": "next free day after Dec 4 batch, 11:45",
+  "status": "private, unscheduled, waits on owner's yes"
+ },
+ {
+  "branch": "q/bj-20261205-3",
+  "id": "MSXXv84BZaA",
+  "title": "Benson tries to crush an egg in one squeeze (Part 1) #shorts",
+  "format": "mini-serial part 1",
+  "ending": "cliffhanger (Part 2: stand on a carton)",
+  "script": "egg",
+  "planned_slot": "next free day after Dec 4 batch, 15:10",
+  "status": "private, unscheduled, waits on owner's yes"
+ },
+ {
+  "branch": "q/bj-20261205-4",
+  "id": "HA2BsBqRHC0",
+  "title": "Do you really only use 10% of your brain? #shorts",
+  "format": "myth test",
+  "ending": "busted + joke (100% of tiny)",
+  "script": "brain",
+  "planned_slot": "next free day after Dec 4 batch, 18:20",
+  "status": "private, unscheduled, waits on owner's yes"
+ },
+ {
+  "branch": "q/bj-20261205-5",
+  "id": "vsJLF8DzpOE",
+  "title": "Ice on metal vs wood: which melts first? #shorts",
+  "format": "vs everyday object",
+  "ending": "partial fail (lost the bet)",
+  "script": "ice",
+  "planned_slot": "next free day after Dec 4 batch, 20:50",
+  "status": "private, unscheduled, waits on owner's yes"
  }
 ]

@@ -128,3 +128,58 @@ SCRIPTS.update({
   B("Note to self. Don't hang out by the tallest thing in a storm. Follow Benson.", expr="shock", scene="storm", hit=True, zap=True),
  ]),
 })
+
+# ---- batch 2026-12-05 (for Dec 6) ----
+SCRIPTS.update({
+ "deep": dict(top=(.02, .18, .35), bot=(0, .01, .05), title="Can Benson survive the deepest point of the ocean? #shorts", beats=[
+  B("Can I survive the deepest spot in the ocean? Going down!", big="11 KM|DOWN?", expr="smug", scene="deep", depth=0, sink=True),
+  B("The Challenger Deep is about eleven kilometers down. Deeper than Mount Everest is tall.", expr="neutral", scene="deep", depth=2500, sink=True, badge="~11 KM"),
+  B("Sunlight gives up after about one kilometer. Everything below is pitch black.", expr="worried", scene="deep", depth=5000, sink=True, badge="NO SUNLIGHT"),
+  B("At the bottom, the water pushes over a thousand times harder than air at the surface.", expr="shock", scene="deep", depth=8000, sink=True, badge="1,000x PRESSURE", bc=(1, .5, .4)),
+  B("It's near freezing, and the only lights are glowing fish.", expr="worried", scene="deep", depth=10900, glow=True),
+  B("Only a handful of people have ever been down here, inside thick steel subs.", expr="neutral", scene="deep", depth=10900, glow=True, badge="STEEL SUBS ONLY"),
+  B("Okay. One problem. I'm basically a balloon. I can't even sink.", expr="sad", scene="deep", depth=0, rise=True, badge="I FLOAT"),
+  B("Final depth. Zero meters. The ocean wins by default. Follow Benson.", expr="happy", big="0 METERS|OCEAN WINS"),
+ ]),
+ "wombat": dict(top=(.3, .55, .75), bot=(.25, .4, .15), title="Wombats poop cubes. Here's why #shorts", beats=[
+  B("Quick fact. Wombats poop cubes. Actual cubes.", big="CUBE|POOP", expr="shock", scene="wombat", cubes=1),
+  B("Not round. Not blobs. Little brown dice.", expr="smug", scene="wombat", cubes=4),
+  B("A wombat can make up to about a hundred of them in one night.", expr="neutral", scene="wombat", cubes=12, badge="~100 A NIGHT"),
+  B("For years, nobody knew how. Then scientists in Australia and the US checked the gut.", expr="happy", scene="wombat", cubes=12),
+  B("The end of the gut stretches unevenly, stiff in some spots, soft in others. That shapes the corners.", expr="shock", scene="wombat", cubes=12, badge="SQUARE CORNERS"),
+  B("And wombats stack them on rocks and logs to mark their turf. Cubes don't roll away.", expr="smug", scene="wombat", cubes=12, rock=True, badge="NO ROLLING"),
+  B("Their gut is also really long, so the poop dries out slowly and holds its shape.", expr="neutral", scene="wombat", cubes=12, rock=True, badge="DRY = SOLID"),
+  B("Nature invented the building block first. Follow Benson.", expr="happy", big="NATURE'S|BUILDING BLOCKS"),
+ ]),
+ "egg": dict(top=(.2, .14, .08), bot=(.08, .05, .03), title="Benson tries to crush an egg in one squeeze (Part 1) #shorts", beats=[
+  B("Benson versus one egg. I'm crushing it. One squeeze.", big="CRUSH|AN EGG", expr="smug", scene="egg", press=0),
+  B("Wrap it in one hand, fingers all around. Nice and even. Squeeze.", expr="happy", scene="egg", press=.4, pfrom=0),
+  B("Harder. Harder. Why is this so hard?", expr="worried", scene="egg", press=.8, pfrom=.4),
+  B("It won't break. The curved shell spreads the push all around, like a stone arch.", expr="shock", scene="egg", press=1, pfrom=.8, badge="ARCH SHAPE"),
+  B("Push on one tiny spot, and it cracks easily. Push evenly all around, and it holds.", expr="neutral", scene="egg", press=0, spot=True, badge="ONE SPOT = CRACK", bc=(1, .5, .4)),
+  B("Same idea as a dome roof. The shape does the heavy lifting.", expr="smug", scene="egg", press=1, badge="DOME POWER"),
+  B("That's why a hen can sit on her eggs without breaking them.", expr="happy", scene="egg", press=1, badge="HEN-PROOF"),
+  B("Fine. Tomorrow, I stand on a whole carton of eggs. Part two.", expr="smug", scene="egg", carton=True, badge="PART 2 TOMORROW", bc=(1, .5, .4)),
+ ]),
+ "brain": dict(top=(.12, .04, .14), bot=(.04, .02, .08), title="Do you really only use 10% of your brain? #shorts", beats=[
+  B("Humans only use ten percent of their brain. Let's test it.", big="ONLY|10%?", expr="smug", scene="brain", lit=.1),
+  B("If that were true, ninety percent of your head would just be sitting there.", expr="neutral", scene="brain", lit=.1),
+  B("But brain scans show activity in almost every part over a normal day.", expr="shock", scene="brain", lit=1, badge="ALMOST ALL OF IT"),
+  B("Different jobs light up different areas. Talking, seeing, moving, remembering.", expr="neutral", scene="brain", lit=1),
+  B("Even when you sleep, big parts stay busy.", expr="happy", scene="brain", lit=1, badge="EVEN ASLEEP"),
+  B("Your brain is about two percent of your weight, but burns about twenty percent of your energy.", expr="shock", scene="brain", lit=1, badge="2% WEIGHT, 20% POWER"),
+  B("Nothing that hungry gets to slack off. Myth busted.", expr="happy", scene="brain", lit=1, badge="MYTH BUSTED", bc=(.5, 1, .5)),
+  B("I use one hundred percent of mine. It's just very small. Follow Benson.", expr="smug", scene="brain", lit=1, tiny=True, badge="100% OF TINY"),
+ ]),
+ "ice": dict(top=(.1, .14, .2), bot=(.06, .08, .12), title="Ice on metal vs wood: which melts first? #shorts", beats=[
+  B("Two ice cubes. One on metal, one on wood. Which melts first?", big="METAL|OR WOOD?", expr="smug", scene="ice", melt=(0, 0), prev=(0, 0)),
+  B("Touch them. The metal feels freezing. The wood feels warm.", expr="neutral", scene="ice", melt=(.05, .02), prev=(0, 0)),
+  B("So the metal is colder, right? I bet everything on wood.", expr="happy", scene="ice", melt=(.12, .05), prev=(.05, .02), badge="BET: WOOD"),
+  B("Wait. The one on metal is shrinking way faster.", expr="worried", scene="ice", melt=(.55, .14), prev=(.12, .05)),
+  B("Both boards are the same temperature. Metal just moves heat much faster.", expr="shock", scene="ice", melt=(.8, .2), prev=(.55, .14), badge="SAME TEMP"),
+  B("It pours warmth from the room straight into the ice.", expr="neutral", scene="ice", melt=(1, .26), prev=(.8, .2), badge="METAL WINS", bc=(1, .5, .4)),
+  B("And it feels cold for the same reason. It pulls heat out of your hand.", expr="happy", scene="ice", melt=(1, .3), prev=(1, .26)),
+  B("That's why metal pans are great for thawing frozen food fast.", expr="neutral", scene="ice", melt=(1, .33), prev=(1, .3), badge="THAW TIP"),
+  B("I lost the bet. I owe the metal a dollar. Follow Benson.", expr="sad", big="BET|LOST"),
+ ]),
+})
