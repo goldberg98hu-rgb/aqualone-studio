@@ -44,7 +44,7 @@ def draw_text(c, txt, x, y, size, rgb=(1, 1, 1), center=True, stroke=True):
         c.move_to(px, y); c.text_path(txt); c.set_source_rgba(0, 0, 0, .85); c.set_line_width(size * .12); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
     c.move_to(px, y); c.set_source_rgb(*rgb); c.show_text(txt)
 
-def benson(c, cx, cy, R, expr, t, pop=0.0, look=(0, 0)):
+def benson(c, cx, cy, R, expr, t, pop=0.0, look=(0, 0), closed=False):
     c.save()
     cy += 14 * math.sin(t * 2 * math.pi * .8)
     s = 1 + .12 * pop
@@ -55,6 +55,7 @@ def benson(c, cx, cy, R, expr, t, pop=0.0, look=(0, 0)):
     g.add_color_stop_rgb(0, .72, 1, 1); g.add_color_stop_rgb(1, .0, .62, .88)
     c.set_source(g); c.arc(0, 0, R, 0, 7); c.fill()
     blink = 1 if (t % 3.2) > .12 else .1
+    if closed: blink = .08
     ex = R * .38
     for sx in (-1, 1):
         c.save(); c.translate(sx * ex, -R * .12); c.scale(1, blink)
@@ -531,7 +532,163 @@ def sc_ice(c, ts, p, b, t):
         draw_text(c, ("METAL", "WOOD")[j], cx, fy + 150, 70, (1, 1, 1))
     badge(c, b, 540, 1060, 110)
 
-SCENES = dict(deep=sc_deep, wombat=sc_wombat, egg=sc_egg, brain=sc_brain, ice=sc_ice, strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
+def sc_carton(c, ts, p, b, t):
+    fy = 1330
+    c.set_source_rgb(.4, .28, .16); c.rectangle(0, fy, W, H); c.fill()
+    c.set_source_rgb(.78, .72, .62); c.rectangle(120, fy - 120, 840, 140); c.fill()
+    c.set_source_rgba(0, 0, 0, .15)
+    for i in range(1, 6): c.rectangle(120 + i * 140, fy - 120, 6, 140)
+    c.fill()
+    for row in range(2):
+        for i in range(9 if row == 0 else 9):
+            x = 170 + i * 92 + (46 if row else 0) * 0; y = fy - 150 + row * 30
+            if row == 1: continue
+            egg_at(c, x, y, .36)
+    if b.get("cracked") and ts > .25:
+        x, y = 538, fy - 150
+        c.set_source_rgb(.35, .25, .15); c.set_line_width(5); c.move_to(x - 30, y - 30)
+        for k in range(5): c.line_to(x - 30 + 14 * (k + 1), y - 30 + (16 if k % 2 else -12))
+        c.stroke()
+        c.set_source_rgba(1, .85, .2, .9); c.save(); c.translate(x, fy - 100); c.scale(2.2, .5); c.arc(0, 0, 40 * ease((ts - .25) / .6), 0, 7); c.restore(); c.fill()
+    if b.get("share"):
+        for i in range(9):
+            x = 170 + i * 92; yy = fy - 250 + 12 * math.sin(t * 6 + i)
+            c.set_source_rgba(1, .87, .2, .9); c.set_line_width(7); c.move_to(x, yy - 50); c.line_to(x, yy); c.stroke()
+            c.move_to(x - 16, yy - 14); c.line_to(x, yy + 6); c.line_to(x + 16, yy - 14); c.stroke()
+    badge(c, b, 540, 1440, 100)
+
+def sc_sneeze(c, ts, p, b, t):
+    c.set_source_rgb(.3, .27, .32); c.rectangle(0, 1250, W, H); c.fill()
+    c.set_source_rgb(.55, .4, .3); c.rectangle(380, 1150, 320, 30); c.fill()
+    c.set_source_rgb(.15, .15, .15); c.rectangle(500, 1060, 80, 90); c.fill()  # pepper shaker
+    c.set_source_rgb(.85, .85, .85); c.arc(540, 1060, 40, math.pi, 2 * math.pi); c.fill()
+    if b.get("pepper"):
+        r = random.Random(3)
+        for k in range(30):
+            ph = (ts * .8 + k / 30) % 1
+            c.set_source_rgba(.1, .1, .1, .8); c.arc(540 + r.uniform(-60, 60) * (1 - ph), 1000 - ph * 180, 4, 0, 7); c.fill()
+    bl = b.get("build", 0)
+    if bl:
+        c.set_source_rgba(1, .4, .3, .5 * bl); c.set_line_width(8)
+        for k in range(3): c.arc(540, 720, 200 + k * 40 + 10 * math.sin(t * 9), -2.4, -.7); c.stroke()
+    if b.get("blast"):
+        k = ease(ts / .5)
+        for i in range(16):
+            a = -math.pi / 2 + (i - 8) * .12
+            rr = 200 + 450 * k
+            c.set_source_rgba(.8, .95, 1, .7 * (1 - k * .6)); c.arc(540 + rr * math.cos(a) * .9, 800 + rr * .5 + 60 * math.sin(i), 18 + i % 4 * 8, 0, 7); c.fill()
+    if b.get("tally"):
+        n = min(b["tally"], 1 + int(ts * 6))
+        c.set_source_rgb(1, 1, 1); c.set_line_width(10)
+        for i in range(n):
+            g, j = divmod(i, 5)
+            x0 = 200 + g * 220
+            if j < 4: c.move_to(x0 + j * 36, 1300); c.line_to(x0 + j * 36, 1420)
+            else: c.move_to(x0 - 20, 1400); c.line_to(x0 + 130, 1320)
+            c.stroke()
+    badge(c, b, 540, 1430, 100)
+
+def sc_moon(c, ts, p, b, t):
+    m1 = b.get("moon", 1); m0 = b.get("mfrom", m1); m = m0 + (m1 - m0) * ease(ts / 1.2)
+    c.set_source_rgba(0, 0, 0, .55 * (1 - m)); c.paint()
+    if m > .02 and not b.get("carry"):
+        g = cairo.RadialGradient(900, 560, 10, 900, 560, 230); g.add_color_stop_rgba(0, 1, 1, .9, .35 * m); g.add_color_stop_rgba(1, 1, 1, .9, 0)
+        c.set_source(g); c.arc(900, 560, 230, 0, 7); c.fill()
+        c.set_source_rgba(.92, .92, .86, m); c.arc(900, 560, 110, 0, 7); c.fill()
+        c.set_source_rgba(.7, .7, .66, m)
+        for (x, y, r) in ((870, 530, 22), (930, 590, 16), (920, 520, 10)): c.arc(x, y, r, 0, 7); c.fill()
+    elif not b.get("carry"):
+        c.set_source_rgba(1, 1, 1, .5); c.set_line_width(4); c.set_dash([14, 12]); c.arc(900, 560, 110, 0, 7); c.stroke(); c.set_dash([])
+    if b.get("carry"):
+        x = 300 + 380 * ease(ts / 1.5); y = 560 - 260 * ease(ts / 1.5)
+        c.set_source_rgb(.92, .92, .86); c.arc(x + 240, y, 90, 0, 7); c.fill()
+    td1 = b.get("tide", 1); td0 = b.get("tfrom", td1); td = td0 + (td1 - td0) * ease(ts / 1.5)
+    if b.get("tide") is not None or b.get("crab"):
+        sea = 1260 - 120 * td * (.5 + .5 * math.sin(t * 1.6))
+        c.set_source_rgb(.55, .45, .28); c.rectangle(0, 1330, W, H); c.fill()
+        c.set_source_rgba(.15, .45, .8, .9); c.move_to(0, sea)
+        for x in range(0, W + 40, 40): c.line_to(x, sea + 14 * math.sin(x / 70 + t * 3))
+        c.line_to(W, 1330); c.line_to(0, 1330); c.close_path(); c.fill()
+        if b.get("crab"):
+            cx = 300 + 160 * math.sin(t * 1.3)
+            c.set_source_rgb(.9, .3, .2); c.save(); c.translate(cx, 1370); c.scale(1.4, 1); c.arc(0, 0, 40, 0, 7); c.restore(); c.fill()
+            for sx in (-1, 1): c.arc(cx + sx * 75, 1335, 18, 0, 7); c.fill()
+            draw_text(c, "?", cx + 70, 1300, 90, (1, 1, 1))
+    if b.get("tilt"):
+        a = math.radians(23.4 + 12 * math.sin(t * 1.4))
+        c.save(); c.translate(540, 1180); c.rotate(a)
+        c.set_source_rgb(.2, .5, .9); c.arc(0, 0, 150, 0, 7); c.fill()
+        c.set_source_rgb(.3, .7, .35); c.arc(-40, -30, 60, 0, 7); c.arc(60, 50, 45, 0, 7); c.fill()
+        c.set_source_rgb(1, 1, 1); c.set_line_width(6); c.move_to(0, -220); c.line_to(0, 220); c.stroke()
+        c.restore()
+    badge(c, b, 540, 1440 if (b.get("tide") is not None or b.get("tilt")) else 1180, 100)
+
+def sc_honey(c, ts, p, b, t):
+    fy = 1340
+    if b.get("tomb"):
+        c.set_source_rgb(.55, .42, .22); c.move_to(80, fy); c.line_to(330, fy - 330); c.line_to(580, fy); c.close_path(); c.fill()
+        c.set_source_rgb(.45, .34, .18); c.move_to(520, fy); c.line_to(720, fy - 260); c.line_to(920, fy); c.close_path(); c.fill()
+    c.set_source_rgb(.35, .22, .12); c.rectangle(0, fy, W, H); c.fill()
+    jx, jy = (820, 1160) if b.get("tomb") else (540, 1150)
+    c.set_source_rgba(.95, .95, 1, .35); c.rectangle(jx - 130, jy - 160, 260, 300); c.fill()
+    lvl = jy - 120 + 6 * math.sin(t * 2)
+    g = cairo.LinearGradient(0, lvl, 0, jy + 140); g.add_color_stop_rgb(0, 1, .75, .15); g.add_color_stop_rgb(1, .8, .45, .05)
+    c.set_source(g); c.rectangle(jx - 118, lvl, 236, jy + 140 - lvl); c.fill()
+    c.set_source_rgb(.85, .3, .2); c.rectangle(jx - 140, jy - 200, 280, 44); c.fill()
+    if b.get("crystal"):
+        r = random.Random(5)
+        for _ in range(26):
+            c.set_source_rgba(1, 1, .9, .85); x = jx + r.uniform(-100, 100); y = jy + r.uniform(-90, 120)
+            c.move_to(x, y - 10); c.line_to(x + 8, y); c.line_to(x, y + 10); c.line_to(x - 8, y); c.close_path(); c.fill()
+    if b.get("germs"):
+        k = ease(ts / 2)
+        for i in range(6):
+            a = i * 1.05 + t * .6; rr = 260
+            x, y = jx + rr * math.cos(a), jy + rr * math.sin(a) * .6
+            sz = 34 * (1 - .7 * k)
+            c.set_source_rgba(.4, .9, .3, .9); c.arc(x, y, sz, 0, 7); c.fill()
+            c.set_source_rgb(0, 0, 0); c.arc(x - sz * .3, y - sz * .2, sz * .15, 0, 7); c.arc(x + sz * .3, y - sz * .2, sz * .15, 0, 7); c.fill()
+    if b.get("bee"):
+        bx, by = jx - 260 + 60 * math.sin(t * 2.3), jy - 260 + 40 * math.sin(t * 3.1)
+        c.set_source_rgba(1, 1, 1, .7); c.arc(bx - 10, by - 40 + 8 * math.sin(t * 40), 26, 0, 7); c.arc(bx + 22, by - 40 - 8 * math.sin(t * 40), 26, 0, 7); c.fill()
+        c.set_source_rgb(1, .8, .1); c.save(); c.translate(bx, by); c.scale(1.4, 1); c.arc(0, 0, 34, 0, 7); c.restore(); c.fill()
+        c.set_source_rgb(.1, .1, .1)
+        for dx in (-18, 6): c.rectangle(bx + dx, by - 32, 12, 64)
+        c.fill()
+    badge(c, b, 540, 1440, 100)
+
+def sc_dollar(c, ts, p, b, t):
+    fy = 1450
+    c.set_source_rgb(.18, .3, .2); c.rectangle(0, fy, W, H); c.fill()
+    def bill(x, y, a=0):
+        c.save(); c.translate(x, y); c.rotate(a)
+        c.set_source_rgb(.55, .75, .5); c.rectangle(-55, -125, 110, 250); c.fill()
+        c.set_source_rgb(.3, .5, .3); c.set_line_width(5); c.rectangle(-45, -115, 90, 230); c.stroke()
+        c.arc(0, 0, 30, 0, 7); c.stroke(); draw_text(c, "$1", 0, 18, 44, (.2, .4, .2), stroke=False)
+        c.restore()
+    if b.get("hand"):
+        c.set_source_rgb(.95, .78, .62)
+        c.rectangle(700, 1100, 140, 90); c.fill()
+        for k, dy in enumerate((-34, 34)):
+            gap = 70 if not b.get("miss") else 70 - 45 * ease((ts - .35) / .2)
+            c.arc(760 if k == 0 else 760, 1145 + (dy * gap / 70), 26, 0, 7); c.fill()
+            c.rectangle(600, 1145 + (dy * gap / 70) - 22, 160, 44); c.fill()
+    if b.get("drop"):
+        y = 1050 + .5 * 9.81 * 900 * max(0, ts - .1) ** 2
+        if y < fy + 200: bill(600, min(y, fy - 125))
+    elif b.get("bill") is not None and not b.get("stack"):
+        bill(600 if b["bill"] == 0 else 930, 1050 if b["bill"] == 0 else 1320, 0 if b["bill"] == 0 else 1.45)
+    if b.get("timer") is not None:
+        sec = b["timer"] * ease(ts / 1.2)
+        c.set_source_rgba(1, 1, 1, .2); c.arc(540, 1150, 170, 0, 7); c.fill()
+        c.set_source_rgb(1, .87, .2); c.move_to(540, 1150); c.arc(540, 1150, 170, -math.pi / 2, -math.pi / 2 + 2 * math.pi * sec / .3); c.close_path(); c.fill()
+        draw_text(c, f"{sec:.2f} S", 540, 1180, 90, (1, 1, 1))
+    if b.get("stack"):
+        n = min(b["stack"], 1 + int(ts * 5))
+        for i in range(n): bill(240 + i * 72, 1180 - 8 * (i % 2), .12 * math.sin(i))
+    badge(c, b, 540, 1430, 100)
+
+SCENES = dict(carton=sc_carton, sneeze=sc_sneeze, moon=sc_moon, honey=sc_honey, dollar=sc_dollar, deep=sc_deep, wombat=sc_wombat, egg=sc_egg, brain=sc_brain, ice=sc_ice, strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
 
 def build(sid, out):
     S = SCRIPTS[sid]; os.makedirs(out, exist_ok=True)
@@ -576,7 +733,14 @@ def build(sid, out):
         z = 1 + .05 * ease(ts / max(d, .1)) if bi % 2 else 1.05 - .05 * ease(ts / max(d, .1))  # slow push/pull camera per beat
         c.save(); c.translate(W / 2, 1100); c.scale(z, z); c.translate(-W / 2, -1100)
         c.new_path(); SCENES[b.get("scene", "none")](c, ts, ts / max(d, .1), b, t)
-        c.new_path(); benson(c, 540 + b.get("slide", 0) * ease(ts / max(d, .1)), 720 if b.get("scene", "none") != "none" else 1000, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0))
+        by = 720 if b.get("scene", "none") != "none" else 1000
+        if "h" in b:  # stand height above carton (1 = hovering, 0 = standing)
+            h1 = b["h"]; h0 = b.get("hfrom", h1); by = 985 - 260 * (h0 + (h1 - h0) * ease(ts / 1.2))
+        if b.get("hop"): by = 985 - 300 * math.sin(math.pi * min(1, ts / 1.1))
+        if b.get("cracked"): by = 1000
+        bx = 540 + b.get("slide", 0) * ease(ts / max(d, .1))
+        if b.get("shake"): bx += 14 * math.sin(t * 70)
+        c.new_path(); benson(c, bx, by, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0), closed=(b.get("eye") == 0))
         words = b["say"].split()
         wi = min(len(words) - 1, int(max(0, ts) / max(d, .1) * len(words))) if ts < d else len(words) - 1
         wl = [len(w) + 1 for w in words]; acc = 0; wi = len(words) - 1

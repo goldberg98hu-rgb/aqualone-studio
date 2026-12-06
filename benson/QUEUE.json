@@ -6,7 +6,7 @@
   "format": "vs everyday object",
   "ending": "joke (lemon loses)",
   "publish_at": "2026-12-04T08:15:00-05:00",
-  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261204-2",
@@ -15,7 +15,7 @@
   "format": "what-if",
   "ending": "fail + joke (Benson blown away)",
   "publish_at": "2026-12-04T11:45:00-05:00",
-  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261204-3",
@@ -24,7 +24,7 @@
   "format": "myth test",
   "ending": "myth busted + zap joke",
   "publish_at": "2026-12-04T15:10:00-05:00",
-  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261204-4",
@@ -33,7 +33,7 @@
   "format": "mini-serial part 2",
   "ending": "partial win (11 of 12, tore)",
   "publish_at": "2026-12-04T18:20:00-05:00",
-  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261204-5",
@@ -42,7 +42,7 @@
   "format": "quick gag with twist",
   "ending": "twist win (Lahaina Noon)",
   "publish_at": "2026-12-04T20:50:00-05:00",
-  "status": "private, unscheduled (Dec 5 run: still waits on owner's yes to schedule)"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261205-1",
@@ -52,7 +52,7 @@
   "ending": "twist joke (floats, can't sink)",
   "script": "deep",
   "planned_slot": "next free day after Dec 4 batch, 08:15",
-  "status": "private, unscheduled, waits on owner's yes"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261205-2",
@@ -62,7 +62,7 @@
   "ending": "twist + joke (nature's building blocks)",
   "script": "wombat",
   "planned_slot": "next free day after Dec 4 batch, 11:45",
-  "status": "private, unscheduled, waits on owner's yes"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261205-3",
@@ -72,7 +72,7 @@
   "ending": "cliffhanger (Part 2: stand on a carton)",
   "script": "egg",
   "planned_slot": "next free day after Dec 4 batch, 15:10",
-  "status": "private, unscheduled, waits on owner's yes"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261205-4",
@@ -82,7 +82,7 @@
   "ending": "busted + joke (100% of tiny)",
   "script": "brain",
   "planned_slot": "next free day after Dec 4 batch, 18:20",
-  "status": "private, unscheduled, waits on owner's yes"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  },
  {
   "branch": "q/bj-20261205-5",
@@ -92,6 +92,56 @@
   "ending": "partial fail (lost the bet)",
   "script": "ice",
   "planned_slot": "next free day after Dec 4 batch, 20:50",
-  "status": "private, unscheduled, waits on owner's yes"
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
+ },
+ {
+  "branch": "q/bj-20261206-1",
+  "id": "TK9IV3Z6sJQ",
+  "title": "Benson stands on a carton of eggs (Part 2) #shorts",
+  "format": "mini-serial part 2",
+  "ending": "partial win (17 of 18, hop cracks one)",
+  "script": "carton",
+  "planned_slot": "next free day after Dec 5 batch, day after egg Part 1 (MSXXv84BZaA) goes public, 08:15",
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
+ },
+ {
+  "branch": "q/bj-20261206-2",
+  "id": "WrgtyhLQsYg",
+  "title": "Benson tries to sneeze with his eyes open #shorts",
+  "format": "rule-breaking challenge",
+  "ending": "fail + joke (Reflex 13, Benson 0)",
+  "script": "sneeze",
+  "planned_slot": "next free day after Dec 5 batch, 11:45",
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
+ },
+ {
+  "branch": "q/bj-20261206-3",
+  "id": "9MghEmu5sCY",
+  "title": "What if the Moon disappeared tonight? #shorts",
+  "format": "what-if",
+  "ending": "twist joke (puts it back, wanted a night light)",
+  "script": "moon",
+  "planned_slot": "next free day after Dec 5 batch, 15:10",
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
+ },
+ {
+  "branch": "q/bj-20261206-4",
+  "id": "aLKgY99sNfI",
+  "title": "Honey from ancient tombs is still edible #shorts",
+  "format": "15-second fact",
+  "ending": "joke (lunchbox lost)",
+  "script": "honey",
+  "planned_slot": "next free day after Dec 5 batch, 18:20",
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
+ },
+ {
+  "branch": "q/bj-20261206-5",
+  "id": "C9YfLeTEcU0",
+  "title": "Catch this dollar and you can keep it #shorts",
+  "format": "quick gag with twist",
+  "ending": "twist win (Benson makes $9)",
+  "script": "dollar",
+  "planned_slot": "next free day after Dec 5 batch, 20:50",
+  "status": "private, unscheduled, waits on owner's yes (Dec 6 run: no yes seen)"
  }
 ]
