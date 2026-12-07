@@ -192,6 +192,6 @@
   "ending": "twist joke (delay robot works, no off switch)",
   "script": "tickle",
   "planned_slot": "next free day after Dec 6 batch, 20:50",
-  "status": "NOT UPLOADED: Zapier upload_video throttled 3x on Dec 7; video still on branch q/bj-20261207-5 (raw URL 200). Retry upload first thing next run."
+  "status": "NOT UPLOADED. Owner cancelled YouTube videos permanently on Dec 7; do not retry."
  }
 ]
