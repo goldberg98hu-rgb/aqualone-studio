@@ -64,6 +64,34 @@ def sfx(name):
         return o * np.minimum(1, t(5)) * np.minimum(1, 5 - t(5))
     if name == "hum":
         x = t(6); return (np.sin(2 * np.pi * 55 * x) * .08 + lp(noise(len(x)), 300) * .2) * np.minimum(1, x) * np.minimum(1, 6 - x)
+    if name == "buzz":  # phone vibration pattern
+        x = t(3.0); g = ((x % .6) < .35).astype(np.float32)
+        return (np.sign(np.sin(2 * np.pi * 150 * x)) * .25 + np.sin(2 * np.pi * 300 * x) * .1) * lp(g, 200) * .35
+    if name == "tap":  # wire tip rattling on glass
+        out = np.zeros(int(2.4 * SR), np.float32)
+        for k in range(6):
+            i = int((k * .32 + (.05 if k % 2 else 0)) * SR); x = t(.08); n = len(x)
+            out[i:i + n] += (np.sin(2 * np.pi * 3900 * x) + .6 * np.sin(2 * np.pi * 5200 * x) + .5 * noise(n)) * np.exp(-x / .012) * .22
+        return out
+    if name == "ring":  # tin alarm clock bell
+        x = t(2.2); trem = (np.sin(2 * np.pi * 18 * x) > 0).astype(np.float32)
+        return (np.sin(2 * np.pi * 2350 * x) + .5 * np.sin(2 * np.pi * 3350 * x)) * lp(trem, 60) * .16 * np.minimum(1, (2.2 - x) * 4)
+    if name == "clogs":
+        out = np.zeros(int(3.2 * SR), np.float32)
+        for k in range(8):
+            i = int(k * .38 * SR); x = t(.09); n = len(x)
+            out[i:i + n] += (lp(noise(n), 6) * .5 + np.sin(2 * np.pi * (900 + 80 * (k % 2)) * x) * .5) * np.exp(-x / .018) * .45
+        return out
+    if name == "knock":
+        out = np.zeros(int(1.6 * SR), np.float32)
+        for k in range(4):
+            i = int(k * .28 * SR); n = int(.2 * SR)
+            out[i:i + n] += (lp(noise(n), 25) * .7 + np.sin(2 * np.pi * 110 * t(.2)) * .6) * env(n, .001, .04) * .8
+        return out
+    if name == "hooter":
+        x = t(3.5); f = 220 + 8 * np.sin(2 * np.pi * .5 * x)
+        ph = np.cumsum(2 * np.pi * f / SR)
+        return (np.sin(ph) + .4 * np.sin(2 * ph) + .2 * np.sin(3 * ph)) * np.minimum(1, x / .4) * np.minimum(1, (3.5 - x) / .6) * .18
     return np.zeros(1, np.float32)
 
 def score(total):

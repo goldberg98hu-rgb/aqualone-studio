@@ -86,6 +86,7 @@ def clock(c, hour, k):
     c.move_to(cx, cy); c.line_to(cx + math.sin(a) * R * .6, cy - math.cos(a) * R * .6); c.stroke()
     c.set_source_rgb(*INK); c.arc(cx, cy, 6, 0, 7); c.fill()
     h12 = hour % 12 or 12
+    c.set_source_rgba(.96, .9, .74, .95); c.rectangle(cx - 52, cy + R + 8, 104, 46); c.fill()
     text(c, f"{h12} {'AM' if hour < 12 else 'PM'}", cx, cy + R + 44, 36, INK, font="Anton", bold=False)
 
 def panel_border(c):
@@ -113,7 +114,7 @@ def card(c, kind, lt, dur, ep, paper):
             text(c, f"LEDGER {ep['ledger_no']}", W / 2 - 310, 380, 52, INK, alpha=a)
             text(c, ep["job"], W / 2 - 310, 520, 70, INK, font="Anton", bold=False, alpha=a)
             text(c, f"{ep['place']}, {ep['era']}", W / 2 - 310, 610, 50, INK, italic=True, alpha=a)
-            text(c, "Shift: 9 PM to 5 AM", W / 2 + 300, 640, 46, INK, italic=True, alpha=k(3.0, 3.6))
+            text(c, ep.get("shift", "Shift: 9 PM to 5 AM"), W / 2 + 300, 640, 46, INK, italic=True, alpha=k(3.0, 3.6))
         return
     if kind in ("myth0", "myth", "myth2"):
         stamp(c, "MYTH vs. LEDGER", W / 2, 190, 100, 1 if kind != "myth0" else k(.2, 1.0), rot=-.03)
@@ -121,45 +122,48 @@ def card(c, kind, lt, dur, ep, paper):
         c.set_source_rgb(*INK); c.set_line_width(4); c.move_to(W / 2, 270); c.line_to(W / 2, 930); c.stroke()
         text(c, "THE MYTH", W / 4, 340, 60, INK, font="Anton", bold=False)
         text(c, "THE LEDGER", 3 * W / 4, 340, 60, INK, font="Anton", bold=False)
-        text(c, "“Paid in scraps.”", W / 4, 470, 64, INK, italic=True)
-        text(c, "“The poorest in the city.”", W / 4, 560, 52, INK, italic=True)
+        my = ep.get("myth")
+        left = my["left"] if my else ["“Paid in scraps.”", "“The poorest in the city.”"]
+        for i, l in enumerate(left): text(c, l, W / 4, 470 + i * 90, 64 if (not my and i == 0) else 56, INK, italic=True)
         sk = 1 if kind == "myth2" else k(dur * .25, dur * .4)
         if sk > 0:
             c.set_source_rgba(*RED, .9); c.set_line_width(10)
-            for yy in (450, 540): c.move_to(W / 4 - 300, yy); c.line_to(W / 4 - 300 + 600 * sk, yy - 10); c.stroke()
-        lines = ["2 shillings per ton", "(late 1400s)", "builder: about 6d a day", "1 ton = 4 days' wages"]
+            for i in range(len(left)): yy = 450 + i * 90; c.move_to(W / 4 - 300, yy); c.line_to(W / 4 - 300 + 600 * sk, yy - 10); c.stroke()
+        lines = my["right"] if my else ["2 shillings per ton", "(late 1400s)", "builder: about 6d a day", "1 ton = 4 days' wages"]
         pen = quill_lines(c, lines, W / 2 + 120, 470, 54, 1 if kind == "myth2" else k(dur * .35, dur * .9), box=False)
         if pen and kind == "myth": draw_quill(c, *pen, lt)
         if kind == "myth2":
-            text(c, "Outcasts? Yes.   Poor? No.", W / 2, 880, 70, RED, font="Anton", bold=False, alpha=k(.3, 1.2))
+            text(c, my["verdict"] if my else "Outcasts? Yes.   Poor? No.", W / 2, 880, 70, RED, font="Anton", bold=False, alpha=k(.3, 1.2))
         return
     if kind in ("wage0", "wage"):
         stamp(c, "WAGE LEDGER", W / 2, 180, 100, 1 if kind == "wage" else k(.2, 1.0), rot=-.03)
         if kind == "wage0": return
-        lines = ["3 tons x 2s = 6s for the crew", "Wat 3s   Simkin 2s   Hob 1s", "+ 1s for returning the ring",
+        wg = ep.get("wage")
+        lines = wg["lines"] if wg else ["3 tons x 2s = 6s for the crew", "Wat 3s   Simkin 2s   Hob 1s", "+ 1s for returning the ring",
                  "Builder's wage: 6d a day", "Wat's 4s = 8 days' wages", "Today: roughly $2,000*"]
-        pen = quill_lines(c, lines, 420, 340, 62, k(.3, dur * .85), box=False)
+        pen = quill_lines(c, lines, 420, 340, wg.get("size", 62) if wg else 62, k(.3, dur * .85), box=False)
         if pen: draw_quill(c, *pen, lt)
-        text(c, "*measured by a skilled tradesperson's day rate today", W / 2, 1000, 30, INK, italic=True, alpha=k(dur * .8, dur * .9))
+        text(c, wg["foot"] if wg else "*measured by a skilled tradesperson's day rate today", W / 2, 1000, 30, INK, italic=True, alpha=k(dur * .8, dur * .9))
         return
     if kind == "verdict0":
         stamp(c, "ARCHIVIST'S VERDICT", W / 2, H / 2, 110, k(.2, 1.0), rot=-.04); return
     if kind == "board":
         text(c, "WORST JOBS LEADERBOARD", W / 2, 200, 90, INK, font="Anton", bold=False)
-        rows = [("1", "Gong Farmer", "London, 1480s")] + [(str(i), "...", "") for i in range(2, 6)]
+        rows = list(ep.get("board", [("1", "Gong Farmer", "London, 1480s")])); nb = ep.get("board_new", 0)
+        rows += [(str(i), "...", "") for i in range(len(rows) + 1, 6)]
         for i, (n, j, p) in enumerate(rows):
             y = 340 + i * 120; a = k(.3 + i * .25, .8 + i * .25)
             c.set_source_rgba(*INK, .4 * a); c.set_line_width(2); c.move_to(400, y + 30); c.line_to(1520, y + 30); c.stroke()
-            text(c, n, 460, y, 70, RED if i == 0 else INK, font="Anton", bold=False, alpha=a)
+            text(c, n, 460, y, 70, RED if i == nb else INK, font="Anton", bold=False, alpha=a)
             text(c, j, 560, y, 64, INK, center=False, alpha=a); text(c, p, 1160, y, 44, INK, italic=True, center=False, alpha=a)
-        stamp(c, "No. 1", 1640, 470, 70, k(1.2, 2.0), rot=.12)
+        stamp(c, f"No. {nb + 1}", 1640, 470 + nb * 120, 70, k(1.2, 2.0), rot=.12)
         return
     if kind == "sources":
         text(c, "Sources consulted", W / 2, 170, 80, INK, font="Anton", bold=False)
         for i, s in enumerate(ep["sources"]):
             text(c, s, W / 2, 290 + i * 78, 40, INK, italic=True, alpha=k(.2 + i * .2, .6 + i * .2))
         text(c, "Characters and story are original. Facts from the sources above.", W / 2, 820, 34, INK, alpha=k(2, 2.5))
-        stamp(c, "NEXT LEDGER: THE KNOCKER-UPPER", W / 2, 960, 64, k(2.5, 3.3), rot=-.02)
+        stamp(c, ep.get("next_ledger", "NEXT LEDGER: THE KNOCKER-UPPER"), W / 2, 960, 64, k(2.5, 3.3), rot=-.02)
 
 # ---------- timeline ----------
 def build(ep_mod, cache):
@@ -202,6 +206,7 @@ def frame(cx, bi, lt, surf):
         if b["s"] == "pit":
             prev = next((cx.beats[j].get("fill") for j in range(bi - 1, -1, -1) if "fill" in cx.beats[j]), b.get("fill", .9))
             cur_fill = prev + (b.get("fill", prev) - prev) * ease(min(1, lt / 1.5)); scenes.pit_fill(c, cur_fill)
+        scenes.CUR = b
         scenes.animate(c, b["s"], b["start"] + lt)
         gs = scenes.FIGSCALE.get(b["s"], 1.2)
         for f in b.get("figs", []):
@@ -215,7 +220,7 @@ def frame(cx, bi, lt, surf):
         if b.get("ink"):
             pen = quill_lines(c, b["ink"], 90, 240, 52, min(1, max(0, (lt - .6) / max(1, dur * .45))))
             if pen and lt < dur * .5 + .6: draw_quill(c, *pen, lt)
-    if b.get("cur_hour") is not None and "card" not in b and "d" not in b and b["s"] not in ("modern", "archive", "sewer"):
+    if b.get("cur_hour") is not None and "card" not in b and "d" not in b and b["s"] not in cx.ep.get("noclock", ("modern", "archive", "sewer")):
         kk = 1.0 if b.get("prev_hour") == b["cur_hour"] or "hour" not in b else min(1, lt / .8)
         clock(c, b["cur_hour"], kk)
     panel_border(c)

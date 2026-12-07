@@ -243,3 +243,197 @@ def front(c, name, t):
         poly(c, [(600, 760), (640, 760), (640, 1000), (600, 1000)], (.4, .25, .13), .97, 5)
         poly(c, [(1280, 760), (1320, 760), (1320, 1000), (1280, 1000)], (.4, .25, .13), .97, 5)
         poly(c, [(760, 720), (950, 700), (1140, 720), (950, 712)], (.97, .93, .8), 1, 4)
+
+# ======================= EP02: the knocker-up (Lancashire, 1899) =======================
+CUR = {}  # current beat (set by render.frame) so animate/front can read per-beat keys like "win"
+HX = [100, 460, 820, 1180, 1540]  # terrace house x; each 340 wide
+def win_xy(i): return HX[i] + 170, 235  # centre of upstairs window i
+
+def brick_wall(c, x0, y0, x1, y1, col=(.62, .3, .22), seed=0):
+    poly(c, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], col, .95, 6)
+    c.set_source_rgba(*INK, .22); c.set_line_width(2)
+    for i, y in enumerate(range(int(y0) + 22, int(y1), 22)):
+        c.move_to(x0, y); c.line_to(x1, y); c.stroke()
+        off = 0 if i % 2 else 30
+        for x in range(int(x0) + off, int(x1), 60): c.move_to(x, y - 22); c.line_to(x, y); c.stroke()
+
+def terrace(c, day=False, lit=(), seed=0):
+    if day:
+        wash(c, (.62, .66, .7), .55, 0, 800)
+    else:
+        night_sky(c, 12, 800)
+    poly(c, [(1700, 800), (1700, 40), (1770, 40), (1770, 800)], (.4, .25, .2), .9, 5)  # mill chimney behind
+    for i, x in enumerate(HX):
+        brick_wall(c, x, 130, x + 340, 800, (.6 - .03 * (i % 2), .3, .22), i)
+        poly(c, [(x - 10, 130), (x + 350, 130), (x + 350, 108), (x - 10, 108)], (.3, .3, .34), .95, 5)  # roof line
+        poly(c, [(x + 250, 108), (x + 300, 108), (x + 300, 50), (x + 250, 50)], (.55, .28, .2), .95, 4)  # chimney pot
+        wx, wy = win_xy(i)
+        poly(c, [(wx - 60, wy - 60), (wx + 60, wy - 60), (wx + 60, wy + 60), (wx - 60, wy + 60)], (1, .85, .5) if i in lit else ((.55, .62, .7) if day else (.12, .14, .24)), .95, 6)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.move_to(wx, wy - 60); c.line_to(wx, wy + 60); c.stroke(); c.move_to(wx - 60, wy); c.line_to(wx + 60, wy); c.stroke()
+        poly(c, [(wx - 75, wy + 60), (wx + 75, wy + 60), (wx + 75, wy + 74), (wx - 75, wy + 74)], (.85, .82, .75), .95, 4)  # stone sill
+        poly(c, [(x + 40, 800), (x + 40, 600), (x + 130, 600), (x + 130, 800)], (.25, .3, .22), .95, 5)  # door
+        c.set_source_rgb(.85, .75, .4); c.arc(x + 115, 705, 6, 0, 7); c.fill()
+        poly(c, [(x + 190, 560), (x + 300, 560), (x + 300, 680), (x + 190, 680)], (.55, .62, .7) if day else (.12, .14, .24), .95, 5)
+        poly(c, [(x + 30, 800), (x + 140, 800), (x + 140, 812), (x + 30, 812)], (.85, .82, .75), .95, 3)  # step
+        label(c, str(27 + 2 * i), x + 62, 640, 26)
+    # gas lamp
+    c.set_source_rgb(*INK); c.rectangle(1500, 470, 12, 330); c.fill()
+    poly(c, [(1480, 470), (1532, 470), (1540, 410), (1472, 410)], (1, .88, .5) if not day else (.8, .8, .75), .95, 4)
+    cobbles(c, 800, 21, dark=not day)
+
+def s_terrace(c): terrace(c, False, lit=())
+def s_terrace_day(c): terrace(c, True)
+
+def s_backs(c):
+    night_sky(c, 14, 800)
+    poly(c, [(1300, 800), (1300, 60), (1380, 60), (1380, 800)], (.4, .25, .2), .9, 5)  # mill chimney
+    poly(c, [(980, 800), (980, 380), (1820, 380), (1820, 800)], (.45, .32, .28), .9, 5)  # mill block far
+    for x in range(1010, 1800, 70):
+        for y in (420, 520, 620):
+            c.set_source_rgba(1, .85, .45, .9); c.rectangle(x, y, 40, 60); c.fill()
+    brick_wall(c, 0, 420, 900, 800, (.55, .28, .2), 3)  # back-yard walls
+    for x in range(60, 900, 220): poly(c, [(x, 800), (x, 640), (x + 80, 640), (x + 80, 800)], (.3, .25, .2), .95, 5)
+    c.set_source_rgb(*INK); c.rectangle(940, 480, 12, 320); c.fill()  # lamp post
+    poly(c, [(920, 480), (972, 480), (980, 420), (912, 420)], (1, .88, .5), .95, 4)
+    cobbles(c, 800, 23)
+    r = random.Random(4)
+    for _ in range(120):  # frost sparkle
+        c.set_source_rgba(.9, .95, 1, r.uniform(.3, .8)); c.arc(r.uniform(20, W - 20), r.uniform(810, H - 20), r.uniform(1, 2.5), 0, 7); c.fill()
+    label(c, "THE BACKS", 70, 110, 40)
+
+def s_mill(c):
+    night_sky(c, 16, 800)
+    poly(c, [(1500, 800), (1500, 30), (1600, 30), (1600, 800)], (.42, .26, .2), .95, 6)
+    poly(c, [(200, 800), (200, 260), (1450, 260), (1450, 800)], (.5, .3, .24), .95, 7)  # mill
+    for x in range(250, 1420, 80):
+        for y in (300, 400, 500):
+            c.set_source_rgba(1, .85, .45, .95); c.rectangle(x, y, 44, 64); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(3); c.rectangle(x, y, 44, 64); c.stroke()
+    poly(c, [(620, 800), (620, 610), (1050, 610), (1050, 800)], (.15, .1, .08), .95, 7)  # gate arch
+    poly(c, [(760, 610), (760, 470), (910, 470), (910, 610)], (.55, .35, .28), .95, 5)  # clock tower
+    c.arc(835, 535, 48, 0, 7); c.set_source_rgb(.96, .93, .82); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    c.set_line_width(6); c.move_to(835, 535); c.line_to(835, 497); c.stroke(); c.move_to(835, 535); c.line_to(835, 568); c.stroke()  # 6:00
+    label(c, "CROWN MILL", 600, 245, 48)
+    cobbles(c, 800, 25)
+
+def s_kitchen(c):
+    wash(c, (.42, .34, .3), .6, 0, 800)
+    c.set_source_rgba(*INK, .25); c.set_line_width(2)
+    for y in range(40, 800, 60): c.move_to(0, y); c.line_to(W, y); c.stroke()
+    poly(c, [(150, 800), (150, 430), (560, 430), (560, 800)], (.2, .2, .22), .95, 7)  # black range
+    poly(c, [(220, 800), (220, 600), (490, 600), (490, 800)], (.1, .07, .06), .95, 5)
+    poly(c, [(110, 430), (600, 430), (600, 400), (110, 400)], (.5, .34, .2), .95, 6)  # mantel shelf
+    # the alarm clock on the mantel (planted from the first kitchen shot)
+    c.set_source_rgb(.75, .72, .6); c.arc(355, 345, 42, 0, 7); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    for bx in (325, 385): c.arc(bx, 300, 14, math.pi, 2 * math.pi); c.set_source_rgb(.75, .72, .6); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
+    c.move_to(330, 388); c.line_to(322, 402); c.move_to(380, 388); c.line_to(388, 402); c.stroke()
+    poly(c, [(1350, 200), (1600, 200), (1600, 460), (1350, 460)], (.08, .12, .3), .95, 7)  # window
+    c.set_source_rgb(*INK); c.set_line_width(6); c.move_to(1475, 200); c.line_to(1475, 460); c.stroke(); c.move_to(1350, 330); c.line_to(1600, 330); c.stroke()
+    c.set_source_rgb(.82, .72, .42); c.set_line_width(9); c.move_to(1720, 800); c.line_to(1800, 120); c.stroke()  # pole by the door
+    poly(c, [(1650, 800), (1650, 330), (1880, 330), (1880, 800)], (.36, .26, .18), .6, 5)  # door
+    wash(c, (.5, .4, .3), .85, 800, H)
+    c.set_source_rgba(*INK, .35); c.set_line_width(3)
+    for y in range(830, H, 50): c.move_to(0, y); c.line_to(W, y); c.stroke()
+    poly(c, [(700, 760), (1080, 760), (1080, 790), (700, 790)], (.55, .38, .2), .95, 5)  # table
+    poly(c, [(730, 790), (750, 790), (750, 900), (730, 900)], (.45, .3, .16), .95, 4); poly(c, [(1030, 790), (1050, 790), (1050, 900), (1030, 900)], (.45, .3, .16), .95, 4)
+    poly(c, [(860, 760), (930, 760), (930, 730), (860, 730)], (.92, .9, .8), .95, 3)  # ledger book
+
+def s_shop(c):
+    wash(c, (.66, .68, .7), .5, 0, 800)
+    poly(c, [(250, 800), (250, 150), (1700, 150), (1700, 800)], (.3, .22, .2), .95, 7)  # shopfront
+    poly(c, [(250, 150), (1700, 150), (1700, 250), (250, 250)], (.15, .25, .2), .95, 6)
+    c.select_font_face("Anton"); c.set_font_size(70); c.set_source_rgb(.95, .85, .5); c.move_to(520, 228); c.show_text("J. HOLT, WATCHMAKER")
+    poly(c, [(320, 300), (1250, 300), (1250, 720), (320, 720)], (.78, .84, .88), .9, 7)  # window glass
+    r = random.Random(9)
+    for row in range(3):  # stacked alarm clocks
+        for col in range(7 - row):
+            x = 400 + col * 120 + row * 60; y = 660 - row * 110
+            c.set_source_rgb(.72 + r.uniform(-.05, .05), .7, .6); c.arc(x, y, 44, 0, 7); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+            c.set_source_rgb(.96, .95, .9); c.arc(x, y, 32, 0, 7); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(3); c.move_to(x, y); c.line_to(x, y - 22); c.stroke(); c.move_to(x, y); c.line_to(x + 15, y + 6); c.stroke()
+            for bx in (x - 28, x + 28): c.arc(bx, y - 42, 12, math.pi, 2 * math.pi); c.set_source_rgb(.72, .7, .6); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
+    poly(c, [(960, 340), (1220, 340), (1220, 420), (960, 420)], (.97, .94, .82), .95, 4)
+    c.select_font_face("FreeSerif", cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD); c.set_font_size(30); c.set_source_rgb(*INK)
+    c.move_to(975, 372); c.show_text("AMERICAN ALARMS"); c.move_to(975, 406); c.show_text("never oversleep!")
+    poly(c, [(1330, 800), (1330, 330), (1620, 330), (1620, 800)], (.3, .2, .14), .95, 6)  # shop door
+    cobbles(c, 800, 27, dark=False)
+    label(c, "MARKET STREET", 70, 110, 40)
+
+def s_today(c):
+    wash(c, (.05, .06, .12), .85)
+    poly(c, [(1250, 150), (1700, 150), (1700, 560), (1250, 560)], (.12, .16, .3), .95, 6)  # window, city lights
+    r = random.Random(3)
+    for _ in range(40):
+        c.set_source_rgba(1, .85, .5, r.uniform(.4, .9)); c.rectangle(r.uniform(1270, 1680), r.uniform(330, 540), 8, 12); c.fill()
+    c.set_source_rgb(*INK); c.set_line_width(5); c.move_to(1475, 150); c.line_to(1475, 560); c.stroke()
+    poly(c, [(200, 860), (200, 640), (1100, 640), (1100, 860)], (.25, .27, .35), .95, 6)  # empty bed
+    poly(c, [(200, 640), (200, 500), (260, 500), (260, 640)], (.22, .22, .3), .95, 5)
+    poly(c, [(260, 600), (520, 600), (520, 650), (260, 650)], (.75, .76, .82), .95, 5)  # pillow
+    poly(c, [(560, 640), (1100, 640), (1100, 700), (560, 700)], (.35, .4, .55), .95, 5)  # duvet folded back
+    poly(c, [(1150, 860), (1150, 700), (1380, 700), (1380, 860)], (.3, .24, .2), .95, 5)  # nightstand
+    wash(c, (.12, .12, .16), .9, 860, H)
+    label(c, "TODAY", 70, 110, 44)
+
+def _face(c, x, y, who, t):
+    """a sleepy face appearing at an upstairs window (who = colour key)"""
+    col = {"baker": (.95, .94, .9), "nellie": (.6, .55, .45), "tom": (.3, .28, .26)}.get(who, (.5, .5, .5))
+    c.set_source_rgba(1, .85, .5, .8); c.rectangle(x - 58, y - 58, 116, 116); c.fill()
+    c.set_source_rgb(*INK); c.set_line_width(5); c.move_to(x, y - 58); c.line_to(x, y + 58); c.stroke(); c.move_to(x - 60, y); c.line_to(x + 60, y); c.stroke()
+    c.set_source_rgb(.93, .76, .6); c.arc(x, y + 8, 30, 0, 7); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+    c.move_to(x - 12, y + 2); c.line_to(x - 4, y + 2); c.move_to(x + 6, y + 2); c.line_to(x + 14, y + 2); c.stroke()
+    c.arc(x, y - 12, 32, math.pi * 1.05, math.pi * 1.95); c.set_source_rgb(*col); c.set_line_width(10); c.stroke()
+
+def animate2(c, name, t):
+    b = CUR
+    if name in ("terrace", "terrace_day", "backs", "mill") and name != "terrace_day":
+        pass
+    if name == "terrace" and b.get("win"):
+        i, who = b["win"]; x, y = win_xy(i)
+        if (t - b.get("start", 0)) > b.get("win_at", 0): _face(c, x, y, who, t)
+    if name == "terrace" and b.get("lit"):
+        for i in b["lit"]:
+            x, y = win_xy(i); c.set_source_rgba(1, .85, .5, .85); c.rectangle(x - 58, y - 58, 116, 116); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(5); c.move_to(x, y - 58); c.line_to(x, y + 58); c.stroke(); c.move_to(x - 60, y); c.line_to(x + 60, y); c.stroke()
+    if name in ("terrace", "backs"):  # breath / frost mist drifting
+        for k in range(5):
+            x = (t * 30 + k * 420) % (W + 300) - 150
+            g = cairo.RadialGradient(x, 760, 10, x, 760, 260); g.add_color_stop_rgba(0, .85, .9, 1, .12); g.add_color_stop_rgba(1, .85, .9, 1, 0)
+            c.set_source(g); c.arc(x, 760, 260, 0, 7); c.fill()
+        lx, ly = (1506, 440) if name == "terrace" else (946, 450)
+        g = cairo.RadialGradient(lx, ly, 5, lx, ly, 300); g.add_color_stop_rgba(0, 1, .9, .55, .35 + .03 * math.sin(t * 9)); g.add_color_stop_rgba(1, 1, .9, .55, 0)
+        c.set_source(g); c.arc(lx, ly, 300, 0, 7); c.fill()
+    if name == "kitchen":
+        fl = .8 + .2 * math.sin(t * 11) * math.sin(t * 7.3)
+        g = cairo.RadialGradient(355, 700, 5, 355, 700, 480); g.add_color_stop_rgba(0, 1, .6, .25, .4 * fl); g.add_color_stop_rgba(1, 1, .6, .25, 0)
+        c.set_source(g); c.arc(355, 700, 480, 0, 7); c.fill()
+        for k in range(3):
+            h = 70 + 30 * math.sin(t * (6 + k) + k); c.move_to(280 + k * 55, 800); c.curve_to(260 + k * 55, 800 - h, 330 + k * 55, 800 - h * .7, 305 + k * 55, 800 - h * 1.2)
+            c.line_to(340 + k * 55, 800); c.close_path(); c.set_source_rgba(1, .5 + .1 * k, .15, .85); c.fill()
+        # clock hands tick; ring wobble when beat says so
+        sec = int(t) % 60; a = sec / 60 * 2 * math.pi
+        c.set_source_rgb(*INK); c.set_line_width(3); c.move_to(355, 345); c.line_to(355 + 26 * math.sin(a), 345 - 26 * math.cos(a)); c.stroke()
+        if "ring" in b.get("sfx", []):
+            wob = 6 * math.sin(t * 60)
+            c.set_source_rgba(*INK, .7); c.set_line_width(4)
+            for r0 in (60, 80): c.arc(355 + wob, 330, r0, -2.4, -.7); c.stroke()
+        if b.get("hl_clock"):
+            c.set_source_rgba(.7, .08, .06, .9); c.set_line_width(9); c.arc(355, 345, 85 + 4 * math.sin(t * 4), 0, 7); c.stroke()
+    if name == "today":
+        on = (t * 2) % 1 < .6
+        c.set_source_rgb(.1, .1, .12); c.rectangle(1215, 670, 100, 26); c.fill()
+        c.set_source_rgba(.75, .85, 1, .95 if on else .5); c.rectangle(1222, 673, 86, 20); c.fill()
+        if on:
+            c.set_source_rgba(.75, .85, 1, .35); c.set_line_width(3)
+            for r0 in (60, 85): c.arc(1265, 683, r0, -2.6, -.5); c.stroke()
+        g = cairo.RadialGradient(1265, 683, 5, 1265, 683, 330); g.add_color_stop_rgba(0, .7, .8, 1, .25 if on else .12); g.add_color_stop_rgba(1, .7, .8, 1, 0)
+        c.set_source(g); c.arc(1265, 683, 330, 0, 7); c.fill()
+    if name == "mill":
+        for k in range(4):  # smoke from the chimney
+            y = 30 - ((t * 25 + k * 70) % 280); x = 1550 + 30 * math.sin(t * .7 + k) + (30 - y) * .4
+            c.set_source_rgba(.3, .3, .32, .35 * (1 - (30 - y) / 300)); c.arc(x, y, 40 + (30 - y) * .15, 0, 7); c.fill()
+
+SCENES.update(terrace=s_terrace, terrace_day=s_terrace_day, backs=s_backs, mill=s_mill, kitchen=s_kitchen, shop=s_shop, today=s_today)
+FIGSCALE.update(terrace=1.0, terrace_day=1.0)
+_animate1 = animate
+def animate(c, name, t):
+    _animate1(c, name, t); animate2(c, name, t)

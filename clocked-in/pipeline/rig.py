@@ -13,6 +13,13 @@ CAST = {
     "hob":    dict(tunic=(.3, .42, .62), legs=(.35, .3, .25), hat="cap", hatc=(.72, .2, .16), apron=None, beard=False, small=True),
     "agnes":  dict(tunic=(.28, .4, .66), legs=(.28, .4, .66), hat="coif", hatc=(.97, .96, .92), dress=True, beard=False),
     "fenn":   dict(tunic=(.42, .17, .38), legs=(.2, .14, .2), hat="hat", hatc=(.15, .12, .14), gown=True, beard=True, bc=(.35, .25, .18)),
+    # EP02 (Lancashire 1899)
+    "ada":    dict(tunic=(.32, .26, .3), legs=(.22, .2, .22), hat="shawl", hatc=(.46, .3, .26), dress=True, apron=(.78, .74, .66), beard=False),
+    "tom":    dict(tunic=(.4, .36, .3), legs=(.25, .24, .3), hat="cap", hatc=(.3, .28, .26), apron=None, beard=False, small=True),
+    "nellie": dict(tunic=(.36, .44, .56), legs=(.36, .44, .56), hat="shawl", hatc=(.6, .55, .45), dress=True, apron=(.92, .9, .84), beard=False),
+    "baker":  dict(tunic=(.95, .94, .9), legs=(.4, .36, .3), hat="cap", hatc=(.95, .94, .9), apron=None, beard=True, bc=(.35, .25, .18)),
+    "bobby":  dict(tunic=(.12, .14, .26), legs=(.12, .14, .26), hat="bobby", hatc=(.1, .12, .22), gown=True, beard=True, bc=(.3, .22, .15), buttons=True),
+    "shopman": dict(tunic=(.3, .3, .32), legs=(.22, .22, .24), hat="bowler", hatc=(.12, .1, .1), apron=None, beard=False, specs=True, waistcoat=(.55, .2, .15)),
     "clerk":  dict(tunic=(.16, .17, .22), legs=(.12, .12, .15), hat="clerk", hatc=(.12, .12, .16), gown=True, beard=False, specs=True),
 }
 U = 100  # px per unit at scale 1
@@ -53,6 +60,14 @@ def _pose(pose, t, lt):
         P.update(lean=.25, shL=.7 + .3 * k, elL=.3, shR=.5 + .3 * k, elR=.2, prop="broom", broom=.5 + .35 * k)
     elif pose == "cheer":
         k = abs(math.sin(t * 2 * math.pi * .9)); P.update(shL=2.7, shR=2.8, elL=-.2, elR=-.2, bob=-18 * k)
+    elif pose == "tap":  # long pole up to an upper window, tapping
+        k = abs(math.sin(t * 2 * math.pi * 1.6)) ** 3
+        P.update(shR=2.45 + .05 * k, elR=-.15, shL=2.2 + .05 * k, elL=.15, lean=-.08, head=-.25, prop="pole", pole=.39 - .04 * k)
+    elif pose == "knock":
+        k = abs(math.sin(t * 2 * math.pi * 1.8)) ** 2
+        P.update(shR=1.0 + .7 * k, elR=.3 + .6 * k, lean=.12, prop="stick")
+    elif pose == "run":
+        w = s(t * 2 * math.pi * 2.2); P.update(hipL=.7 * w, kneeL=max(0, -.9 * w), hipR=-.7 * w, kneeR=max(0, .9 * w), shL=-.7 * w, elL=.9, shR=.7 * w, elR=.9, lean=.22, bob=-10 * abs(w))
     elif pose == "write":
         k = math.sin(t * 7); P.update(sit=True, hipL=1.5, kneeL=1.5, hipR=1.5, kneeR=1.5, lean=.25, shR=1.0 + .08 * k, elR=.9, shL=.9, elL=1.1, prop="quill")
     return P
@@ -68,6 +83,7 @@ def _limb(c, x, y, a1, l1, a2, l2, w, col):
 def draw_fig(c, who, pose, x, y, sc, face, t, lt, absolute_top=150):
     cs = CAST[who]; P = _pose(pose, t + hash(who) % 7, lt)
     if pose in ("walk", "carry", "lantern"): x += face * min(lt, 8) * 6
+    if pose == "run": x += face * min(lt, 6) * 22
     c.save(); c.translate(x, y); s = sc * (0.78 if cs.get("small") else 1.0); c.scale(s * face, s)
     leg, th, arm = 1.0 * U, .95 * U, .42 * U
     # pelvis height from the lowest foot
@@ -97,11 +113,19 @@ def draw_fig(c, who, pose, x, y, sc, face, t, lt, absolute_top=150):
     c.set_source_rgb(*cs["tunic"]); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
     if cs.get("apron"):
         c.rectangle(-26, -th * .55, 52, th * .6); c.set_source_rgb(*cs["apron"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+    if cs.get("waistcoat"):
+        c.rectangle(-22, -th, 44, th * .7); c.set_source_rgb(*cs["waistcoat"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+    if cs.get("buttons"):
+        c.set_source_rgb(.85, .8, .55)
+        for k in range(4): c.arc(0, -th * .85 + k * 22, 5, 0, 7); c.fill()
     c.set_source_rgb(*INK); c.rectangle(-37, -th * .42, 74, 9); c.fill()  # belt
     # head
     c.save(); c.translate(0, -th - .3 * U); c.rotate(P["head"]); R = .27 * U
     if cs["hat"] == "hood":
         c.move_to(-R * 1.25, R * 1.1); c.curve_to(-R * 1.5, -R * 1.2, R * .2, -R * 2.0, R * 1.1, -R * .7); c.line_to(R * 1.15, R * 1.1); c.close_path()
+        c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+    if cs["hat"] == "shawl":
+        c.move_to(-R * 1.35, R * 1.5); c.curve_to(-R * 1.7, -R * 1.3, R * .4, -R * 2.1, R * 1.2, -R * .8); c.curve_to(R * 1.3, R * .2, R * 1.0, R * .9, R * 1.4, R * 1.6); c.close_path()
         c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
     if cs["hat"] == "coif":
         c.arc(R * .1, -R * .05, R * 1.3, 0, 7); c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
@@ -116,6 +140,13 @@ def draw_fig(c, who, pose, x, y, sc, face, t, lt, absolute_top=150):
     if cs["hat"] == "cap":
         c.move_to(-R * .9, -R * .4); c.curve_to(-R * .8, -R * 1.5, R * 1.1, -R * 1.5, R * 1.2, -R * .4); c.close_path()
         c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    elif cs["hat"] == "bobby":
+        c.move_to(-R * 1.0, -R * .55); c.curve_to(-R * 1.0, -R * 2.6, R * 1.3, -R * 2.6, R * 1.3, -R * .55); c.close_path()
+        c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+        c.set_source_rgb(.85, .8, .55); c.arc(R * .15, -R * 1.25, R * .22, 0, 7); c.fill()
+    elif cs["hat"] == "bowler":
+        c.rectangle(-R * 1.25, -R * .8, R * 2.8, R * .22); c.set_source_rgb(*cs["hatc"]); c.fill()
+        c.arc(R * .15, -R * .8, R * 1.0, math.pi, 2 * math.pi); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
     elif cs["hat"] in ("hat", "clerk"):
         c.rectangle(-R * 1.3, -R * .95, R * 2.9, R * .3); c.rectangle(-R * .8, -R * 1.9, R * 1.9, R * 1.0)
         c.set_source_rgb(*cs["hatc"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
@@ -156,5 +187,20 @@ def _prop(c, P, hx, hy, t):
     elif p == "ring":
         c.set_source_rgb(.85, .85, .9); c.set_line_width(6); c.arc(hx + 18, hy - 8, 11, 0, 7); c.stroke()
         c.set_source_rgba(1, 1, 1, .5 + .5 * math.sin(t * 6)); c.arc(hx + 22, hy - 14, 3, 0, 7); c.fill()
+    elif p == "pole":  # bamboo pole, rattling wires at the tip
+        a = P.get("pole", .4); L = 215
+        tx, ty = hx + math.sin(a) * L, hy - math.cos(a) * L
+        c.set_source_rgb(*INK); c.set_line_width(13); c.move_to(hx - math.sin(a) * 60, hy + math.cos(a) * 60); c.line_to(tx, ty); c.stroke()
+        c.set_source_rgb(.82, .72, .42); c.set_line_width(7); c.move_to(hx - math.sin(a) * 60, hy + math.cos(a) * 60); c.line_to(tx, ty); c.stroke()
+        for j in range(1, 6):
+            px, py = hx + math.sin(a) * L * j / 6, hy - math.cos(a) * L * j / 6
+            c.set_source_rgb(*INK); c.set_line_width(3); c.move_to(px - 6, py - 2); c.line_to(px + 6, py + 2); c.stroke()
+        c.set_line_width(3)
+        for j in range(4):
+            jit = 6 * math.sin(t * 40 + j)
+            c.move_to(tx, ty); c.line_to(tx + 18 + jit, ty - 10 + j * 8); c.stroke()
+    elif p == "stick":
+        c.save(); c.translate(hx, hy); c.rotate(-.6)
+        c.set_source_rgb(.4, .26, .14); c.rectangle(-6, -100, 12, 120); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke(); c.restore()
     elif p == "quill":
         c.set_source_rgb(.95, .93, .88); c.move_to(hx, hy); c.curve_to(hx + 20, hy - 50, hx + 50, hy - 110, hx + 30, hy - 160); c.curve_to(hx + 10, hy - 110, hx - 5, hy - 50, hx, hy); c.fill()
