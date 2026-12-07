@@ -42,7 +42,7 @@ def draw_text(c, txt, x, y, size, rgb=(1, 1, 1), center=True, stroke=True):
     px = x - w / 2 if center else x
     if stroke:
         c.move_to(px, y); c.text_path(txt); c.set_source_rgba(0, 0, 0, .85); c.set_line_width(size * .12); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
-    c.move_to(px, y); c.set_source_rgb(*rgb); c.show_text(txt)
+    c.move_to(px, y); c.set_source_rgb(*rgb); c.show_text(txt); c.new_path()
 
 def benson(c, cx, cy, R, expr, t, pop=0.0, look=(0, 0), closed=False):
     c.save()
@@ -688,7 +688,205 @@ def sc_dollar(c, ts, p, b, t):
         for i in range(n): bill(240 + i * 72, 1180 - 8 * (i % 2), .12 * math.sin(i))
     badge(c, b, 540, 1430, 100)
 
-SCENES = dict(carton=sc_carton, sneeze=sc_sneeze, moon=sc_moon, honey=sc_honey, dollar=sc_dollar, deep=sc_deep, wombat=sc_wombat, egg=sc_egg, brain=sc_brain, ice=sc_ice, strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
+def therm(c, x, y, val, lo=-90, hi=100, label=None):
+    c.set_source_rgba(1, 1, 1, .9); c.rectangle(x - 22, y - 300, 44, 300); c.fill(); c.arc(x, y + 10, 44, 0, 7); c.fill()
+    f = max(0, min(1, (val - lo) / (hi - lo)))
+    col = (.3, .7, 1) if val < 30 else (1, .35, .25)
+    c.set_source_rgb(*col); c.arc(x, y + 10, 34, 0, 7); c.fill(); c.rectangle(x - 12, y - 300 * f, 24, 300 * f + 10); c.fill()
+    draw_text(c, f"{val:.0f}°C" if abs(val - round(val)) < .05 else f"{val:.1f}°C", x, y + 130, 70, (1, 1, 1))
+    if label: draw_text(c, label, x, y - 330, 48, (1, 1, 1))
+
+def penguin(c, x, y, s=1, flip=1):
+    c.save(); c.translate(x, y); c.scale(s * flip, s)
+    c.set_source_rgb(.08, .09, .12); c.save(); c.scale(1, 1.6); c.arc(0, 0, 50, 0, 7); c.restore(); c.fill()
+    c.arc(0, -95, 36, 0, 7); c.fill()
+    c.set_source_rgb(.97, .97, .95); c.save(); c.translate(6, 8); c.scale(.7, 1.3); c.arc(0, 0, 44, 0, 7); c.restore(); c.fill()
+    c.set_source_rgb(1, .7, .15); c.arc(14, -88, 12, 0, 7); c.fill()
+    c.move_to(30, -98); c.line_to(52, -92); c.line_to(30, -86); c.close_path(); c.fill()
+    c.set_source_rgb(1, 1, 1); c.arc(16, -104, 6, 0, 7); c.fill(); c.set_source_rgb(0, 0, 0); c.arc(18, -104, 3, 0, 7); c.fill()
+    c.restore()
+
+def sc_polar(c, ts, p, b, t):
+    fy = 1260
+    c.set_source_rgb(.88, .93, .98); c.move_to(0, fy)
+    for x in range(0, W + 60, 60): c.line_to(x, fy + 18 * math.sin(x / 120))
+    c.line_to(W, H); c.line_to(0, H); c.close_path(); c.fill()
+    r = random.Random(11)
+    for k in range(60):  # blowing snow
+        x = (r.uniform(0, W) + t * 260 * r.uniform(.6, 1.4)) % W; y = r.uniform(300, 1300)
+        c.set_source_rgba(1, 1, 1, .7); c.arc(x, y, r.uniform(2, 5), 0, 7); c.fill()
+    if b.get("temp") is not None:
+        v1 = b["temp"]; v0 = b.get("tfrom", v1); therm(c, 900, 1120, v0 + (v1 - v0) * ease(ts / 1.2), -90, 30)
+    if b.get("breath"):
+        for k in range(14):
+            ph = (ts * .7 + k / 14) % 1
+            c.set_source_rgba(1, 1, 1, .8 * (1 - ph)); c.arc(560 + 260 * ph + 30 * math.sin(k), 760 + 40 * math.sin(k * 2) - 80 * ph, 6 + 10 * ph, 0, 7); c.fill()
+    fr = b.get("frost", 0)
+    if fr:
+        c.set_source_rgba(.8, .95, 1, .35 * fr); c.arc(540, 720, 175, 0, 7); c.fill()
+        c.set_source_rgba(1, 1, 1, .9); c.set_line_width(4)
+        for k in range(8):
+            a = k * .785; c.move_to(540 + 150 * math.cos(a), 720 + 150 * math.sin(a)); c.line_to(540 + 190 * math.cos(a), 720 + 190 * math.sin(a)); c.stroke()
+    if b.get("penguins"):
+        sh = b.get("shuffle")
+        spots = [(-330, 0), (-200, 20), (200, 20), (330, 0), (-260, -90), (260, -90), (-130, -110), (130, -110), (-400, 60), (400, 60)]
+        for i, (dx, dy) in enumerate(spots):
+            ox = 18 * math.sin(t * 2 + i) if sh else 3 * math.sin(t * 3 + i)
+            penguin(c, 540 + dx + ox, 1210 + dy, .95, 1 if dx < 0 else -1)
+        if b.get("warm"):
+            g = cairo.RadialGradient(540, 1100, 20, 540, 1100, 260); g.add_color_stop_rgba(0, 1, .6, .2, .45); g.add_color_stop_rgba(1, 1, .6, .2, 0)
+            c.set_source(g); c.arc(540, 1100, 260, 0, 7); c.fill()
+    badge(c, b, 540, 1440, 100)
+
+def sc_bull(c, ts, p, b, t):
+    fy = 1250
+    c.set_source_rgb(.78, .62, .38); c.rectangle(0, fy, W, H); c.fill()
+    c.set_source_rgb(.55, .15, .12); c.rectangle(0, fy - 120, W, 30); c.fill()
+    c.set_source_rgb(.95, .9, .8); c.rectangle(0, fy - 90, W, 90); c.fill()
+    ch = b.get("charge")
+    bx = 220 + (260 * ease(ts / .8) if ch else 0); by = fy - 40
+    if ch: bx += 8 * math.sin(t * 40)
+    c.save(); c.translate(bx, by)
+    c.set_source_rgb(.15, .1, .08); c.save(); c.scale(1.7, 1); c.arc(0, 0, 85, 0, 7); c.restore(); c.fill()
+    c.arc(150, -30 + (20 if ch else 0), 55, 0, 7); c.fill()
+    for lx in (-100, -50, 60, 110): c.rectangle(lx, 50, 26, 90); c.fill()
+    c.set_source_rgb(.95, .92, .85); c.set_line_width(12); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for sy in (-1, 1): c.move_to(160, -70 + (20 if ch else 0)); c.curve_to(160 + 30, -110, 160 + 70 * sy * 0 + 60, -130, 200, -150 + (20 if ch else 0)); c.stroke()
+    c.set_source_rgb(1, .3, .2) if ch else c.set_source_rgb(1, 1, 1); c.arc(175, -45 + (20 if ch else 0), 8, 0, 7); c.fill()
+    if ch:
+        for k in range(6):
+            ph = (t * 2 + k / 6) % 1; c.set_source_rgba(.8, .7, .5, .6 * (1 - ph)); c.arc(-170 - 120 * ph, 120 - 30 * ph, 20 + 30 * ph, 0, 7); c.fill()
+    c.restore()
+    cape = b.get("cape")
+    if cape:
+        col = {"red": (.85, .1, .12), "blue": (.15, .3, .9)}[cape]
+        wv = b.get("wave")
+        c.set_source_rgb(.4, .3, .2); c.set_line_width(10); c.move_to(700, 1000); c.line_to(980, 1000); c.stroke()
+        c.set_source_rgb(*col); c.move_to(710, 1000)
+        for i in range(0, 11):
+            x = 710 + i * 26; yy = 1000 + (40 * math.sin(t * 9 + i * .7) * (i / 10) if wv else 0)
+            c.line_to(x, yy)
+        for i in range(10, -1, -1):
+            x = 710 + i * 26; c.line_to(x, 1230 + (50 * math.sin(t * 9 + i * .7 + 1) * (i / 10) if wv else 0))
+        c.close_path(); c.fill()
+    if b.get("swatch"):
+        k = ease((ts - .8) / .8)
+        for j, col in enumerate(((.85, .15, .12), (.2, .7, .2))):
+            g = .5
+            mix = tuple(col[i] * (1 - k) + (g + .02 * j) * k * (.95 if i == 2 else 1) for i in range(3))
+            c.set_source_rgb(.5 * (1 - k) + mix[0] * 0 + mix[0], mix[1], mix[2]) if False else c.set_source_rgb(*mix)
+            c.rectangle(250 + j * 330, 960, 250, 250); c.fill()
+        draw_text(c, "BULL VIEW" if k > .5 else "YOUR VIEW", 540, 940, 70, (1, 1, 1))
+    badge(c, b, 540, 1440, 100)
+
+def sc_summit(c, ts, p, b, t):
+    c.set_source_rgb(.55, .6, .7); c.move_to(0, 1500); c.line_to(300, 1050); c.line_to(540, 1180); c.line_to(820, 980); c.line_to(W, 1350); c.line_to(W, H); c.line_to(0, H); c.close_path(); c.fill()
+    c.set_source_rgb(.95, .97, 1); c.move_to(300, 1050); c.line_to(380, 1120); c.line_to(330, 1110); c.line_to(250, 1120); c.close_path(); c.fill()
+    c.move_to(820, 980); c.line_to(900, 1060); c.line_to(840, 1050); c.line_to(760, 1065); c.close_path(); c.fill()
+    c.set_source_rgb(.35, .38, .45); c.rectangle(0, 1330, W, H); c.fill()
+    px, py = 400, 1250  # stove + pot
+    c.set_source_rgb(.25, .25, .28); c.rectangle(px - 90, py, 180, 60); c.fill()
+    for k in range(5):
+        c.set_source_rgba(.3, .6, 1, .8); c.move_to(px - 60 + k * 30, py); c.line_to(px - 50 + k * 30, py - 30 - 8 * math.sin(t * 20 + k)); c.line_to(px - 40 + k * 30, py); c.fill()
+    c.set_source_rgb(.7, .72, .75); c.rectangle(px - 120, py - 190, 240, 160); c.fill()
+    c.set_source_rgb(.5, .52, .55); c.rectangle(px - 140, py - 200, 280, 22); c.fill()
+    if b.get("bubbles"):
+        for k in range(12):
+            ph = (t * 1.2 + k / 12) % 1
+            c.set_source_rgba(1, 1, 1, .7 * (1 - ph)); c.set_line_width(3); c.arc(px - 100 + (k * 37) % 200, py - 210 - ph * 160, 8 + k % 3 * 4, 0, 7); c.stroke()
+    if b.get("tea"):
+        c.set_source_rgb(.95, .95, .95); c.rectangle(560, 1160, 120, 130); c.fill()
+        c.set_source_rgb(.75, .65, .35); c.rectangle(572, 1172, 96, 30); c.fill()
+    if b.get("temp") is not None:
+        v1 = b["temp"]; v0 = b.get("tfrom", v1); therm(c, 880, 1150, v0 + (v1 - v0) * ease(ts / 1.5), 0, 110, b.get("tl"))
+    if b.get("pressure") is not None:
+        f = b["pressure"]; x0 = 140
+        c.set_source_rgba(1, 1, 1, .25); c.rectangle(x0, 440, 600, 44); c.fill()
+        c.set_source_rgb(.3, .9, 1); c.rectangle(x0, 440, 600 * (1 - (1 - f) * ease(ts / 1.2)), 44); c.fill()
+        draw_text(c, "AIR PRESSURE", x0 + 300, 420, 52, (1, 1, 1))
+    badge(c, b, 540, 1440, 100)
+
+def sc_balloon(c, ts, p, b, t):
+    fy = 1350
+    c.set_source_rgb(.6, .42, .26); c.rectangle(0, fy, W, H); c.fill()
+    bx, by = 540, 1120
+    if b.get("popped"):
+        k = ease(ts / .4)
+        r = random.Random(2)
+        for i in range(10):
+            a = r.uniform(0, 6.28); d = 60 + 420 * k
+            c.set_source_rgba(.95, .2, .3, 1 - .5 * k); c.save(); c.translate(bx + d * math.cos(a), by + d * math.sin(a)); c.rotate(a + t * 4); c.rectangle(-30, -12, 60, 24); c.restore(); c.fill()
+        if ts < .4:
+            c.set_source_rgba(1, 1, 1, 1 - ts / .4); c.set_line_width(10)
+            for i in range(12): a = i * .52; c.move_to(bx + 80 * math.cos(a), by + 80 * math.sin(a)); c.line_to(bx + 220 * math.cos(a), by + 220 * math.sin(a)); c.stroke()
+    else:
+        c.set_source_rgb(.95, .2, .3); c.save(); c.translate(bx, by); c.scale(.85, 1); c.arc(0, 0, 200, 0, 7); c.restore(); c.fill()
+        c.set_source_rgba(1, 1, 1, .35); c.save(); c.translate(bx - 70, by - 90); c.scale(.6, 1); c.arc(0, 0, 40, 0, 7); c.restore(); c.fill()
+        c.set_source_rgb(.8, .12, .2); c.move_to(bx - 20, by + 215); c.line_to(bx + 20, by + 215); c.line_to(bx, by + 195); c.close_path(); c.fill()
+        c.set_source_rgb(.9, .9, .9); c.set_line_width(4); c.move_to(bx, by + 215); c.curve_to(bx + 30, by + 260, bx - 30, by + 300, bx, fy); c.stroke()
+        if b.get("spots"):
+            for (sx, sy) in ((bx, by - 195), (bx, by + 185)):
+                pu = .5 + .5 * math.sin(t * 6)
+                c.set_source_rgba(1, .87, .2, .5 + .5 * pu); c.set_line_width(8); c.arc(sx, sy, 34 + 6 * pu, 0, 7); c.stroke()
+        if b.get("tight"):
+            c.set_source_rgba(1, 1, 1, .8); c.set_line_width(7)
+            for sx in (-1, 1):
+                x = bx + sx * 200; c.move_to(x - sx * 60, by); c.line_to(x + sx * 20, by); c.stroke()
+                c.move_to(x + sx * 20, by); c.line_to(x - sx * 5, by - 18); c.move_to(x + sx * 20, by); c.line_to(x - sx * 5, by + 18); c.stroke()
+    sk = b.get("skewer")
+    c.set_source_rgb(.85, .7, .45); c.set_line_width(10); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    if sk == "side":
+        x = 1020 - 300 * ease(ts / .6); c.move_to(x, by); c.line_to(x + 420, by); c.stroke()
+    elif sk == "top":
+        f1 = b.get("depth", 1); f0 = b.get("dfrom", 0); f = f0 + (f1 - f0) * ease(ts / 2)
+        tip = by - 420 + 840 * f
+        c.save(); c.translate(bx, 0); c.rotate(.15 * math.sin(t * 5) * (1 if f < 1 else 0) * .1); c.restore()
+        c.move_to(bx, tip - 560); c.line_to(bx, tip); c.stroke()
+        if b.get("oil"):
+            c.set_source_rgba(1, .85, .3, .9); c.arc(bx, tip, 12, 0, 7); c.fill()
+        if b.get("seal") and f > .25:
+            c.set_source_rgba(1, 1, 1, .8); c.set_line_width(5)
+            for sy in (by - 195, by + 185):
+                if tip > sy: c.arc(bx, sy, 22 + 4 * math.sin(t * 8), 0, 7); c.stroke()
+    badge(c, b, 540, 1440 if not b.get("popped") else 1200, 100)
+
+def sc_tickle(c, ts, p, b, t):
+    fy = 1350
+    c.set_source_rgb(.32, .25, .4); c.rectangle(0, fy, W, H); c.fill()
+    if b.get("feather"):
+        fx = 760 + 30 * math.sin(t * 9); fyy = 760 + 40 * math.sin(t * 7)
+        c.save(); c.translate(fx, fyy); c.rotate(-.6 + .3 * math.sin(t * 9))
+        c.set_source_rgb(1, .95, .85); c.save(); c.scale(.35, 1); c.arc(0, 0, 110, 0, 7); c.restore(); c.fill()
+        c.set_source_rgb(.8, .7, .5); c.set_line_width(5); c.move_to(0, -110); c.line_to(0, 160); c.stroke()
+        c.restore()
+    if b.get("predict"):
+        c.set_source_rgba(1, 1, 1, .9); c.rectangle(180, 1000, 720, 200); c.fill()
+        draw_text(c, "BRAIN: SAW IT COMING", 540, 1080, 60, (.2, .2, .3), stroke=False)
+        if ts > .8: draw_text(c, "TICKLE: -90%", 540, 1170, 60, (.85, .2, .2), stroke=False)
+    if b.get("robot"):
+        rx, ry = 200, 1350
+        c.set_source_rgb(.6, .62, .66); c.rectangle(rx - 60, ry - 120, 120, 120); c.fill()
+        c.set_source_rgb(.8, .2, .2); c.arc(rx, ry - 140, 22, 0, 7); c.fill()
+        a = -.9 + .2 * math.sin(t * (8 if b.get("go") else 2))
+        c.set_source_rgb(.55, .57, .6); c.set_line_width(26); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        ex, ey = rx + 260 * math.cos(a), ry - 120 + 260 * math.sin(a)
+        c.move_to(rx, ry - 120); c.line_to(ex, ey); c.line_to(ex + 120, ey - 80); c.stroke()
+        c.set_source_rgb(1, .95, .85); c.save(); c.translate(ex + 150, ey - 100); c.rotate(.8); c.scale(.3, 1); c.arc(0, 0, 70, 0, 7); c.restore(); c.fill()
+        c.set_source_rgb(.3, .3, .35); c.rectangle(820, 1240, 140, 110); c.fill()
+        c.set_source_rgb(.9, .8, .2); c.set_line_width(14); lv = 40 * math.sin(t * 3)
+        c.move_to(890, 1240); c.line_to(890 + lv, 1150); c.stroke()
+        draw_text(c, "LEVER", 890, 1420, 50, (1, 1, 1))
+    if b.get("delay") is not None:
+        sec = b["delay"] * ease(ts / 1.2)
+        c.set_source_rgba(0, 0, 0, .5); c.rectangle(340, 1150, 400, 120); c.fill()
+        draw_text(c, f"DELAY {sec:.1f}S", 540, 1235, 72, (1, .87, .2))
+    if b.get("haha"):
+        r = random.Random(int(t * 4))
+        for k in range(4):
+            draw_text(c, "HA", 300 + r.uniform(-80, 520), 500 + r.uniform(0, 500), 90, (1, .87, .2))
+    badge(c, b, 540, 1440, 100)
+
+SCENES = dict(polar=sc_polar, bull=sc_bull, summit=sc_summit, balloon=sc_balloon, tickle=sc_tickle, carton=sc_carton, sneeze=sc_sneeze, moon=sc_moon, honey=sc_honey, dollar=sc_dollar, deep=sc_deep, wombat=sc_wombat, egg=sc_egg, brain=sc_brain, ice=sc_ice, strip=sc_strip, earth=sc_earth, lemon=sc_lemon, shadow=sc_shadow, storm=sc_storm, venus=sc_venus, goldfish=sc_goldfish, banana=sc_banana, tunnel=sc_tunnel, count=sc_count, mars=sc_mars, octo=sc_octo, paper=sc_paper, hum=sc_hum, floor=sc_floor, none=lambda *a: None)
 
 def build(sid, out):
     S = SCRIPTS[sid]; os.makedirs(out, exist_ok=True)
@@ -736,9 +934,10 @@ def build(sid, out):
         by = 720 if b.get("scene", "none") != "none" else 1000
         if "h" in b:  # stand height above carton (1 = hovering, 0 = standing)
             h1 = b["h"]; h0 = b.get("hfrom", h1); by = 985 - 260 * (h0 + (h1 - h0) * ease(ts / 1.2))
+        if "by" in b: by = b["by"]
         if b.get("hop"): by = 985 - 300 * math.sin(math.pi * min(1, ts / 1.1))
         if b.get("cracked"): by = 1000
-        bx = 540 + b.get("slide", 0) * ease(ts / max(d, .1))
+        bx = b.get("bx", 540) + b.get("slide", 0) * ease(ts / max(d, .1))
         if b.get("shake"): bx += 14 * math.sin(t * 70)
         c.new_path(); benson(c, bx, by, 150 if b.get("scene", "none") != "none" else 230, b.get("expr", "neutral"), t, 1 - ease(ts / .25), (math.sin(t), 0), closed=(b.get("eye") == 0))
         words = b["say"].split()
